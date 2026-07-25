@@ -409,7 +409,7 @@
           "security"
         ],
         "summary": "Use the Agent Commerce Guard MCP server.",
-        "description": "Stateless Streamable HTTP MCP endpoint exposing one policy-only read-only tool, review_agent_commerce_actions, plus a public offer resource at https://agent-commerce-guard.vercel.app/offer.json. Initialization instructions direct clients to that resource, require explicit user approval before payment, and require Base transaction verification after payment. The tool accepts at most five non-sensitive public actions and 20000 bytes, returns decisions and required evidence only, and does not execute, pay, sign, deploy, post, or reveal purchase instructions.",
+        "description": "Stateless Streamable HTTP MCP endpoint exposing one policy-only read-only tool, review_agent_commerce_actions, a public offer resource at https://agent-commerce-guard.vercel.app/offer.json, and one non-executing prompt named review-before-purchase. Initialization instructions and the prompt direct clients to the offer, require explicit user approval before payment, and require Base transaction verification after payment. The tool accepts at most five non-sensitive public actions and 20000 bytes, returns decisions and required evidence only, and does not execute, pay, sign, deploy, post, or reveal purchase instructions.",
         "requestBody": {
           "required": true,
           "content": {

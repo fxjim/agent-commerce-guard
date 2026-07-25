@@ -63,6 +63,7 @@ Codex MCP command: `codex mcp add agent-commerce-guard --url https://agent-comme
 Claude Code MCP command: `claude mcp add --transport http agent-commerce-guard https://agent-commerce-guard.vercel.app/api/mcp`
 MCP offer resource: https://agent-commerce-guard.vercel.app/offer.json
 MCP initialization instructions: inspect the public offer resource, require explicit user approval before payment, and verify the Base USDC transaction after payment.
+MCP guided prompt: `review-before-purchase` performs a non-executing policy and offer handoff, stops for explicit approval, and requires transaction verification before success.
 MCP Registry metadata: https://agent-commerce-guard.vercel.app/server.json
 Official MCP Registry listing: https://registry.modelcontextprotocol.io/?search=agent-commerce-guard
 Stable GitHub Action: `fxjim/agent-commerce-guard@v1`
