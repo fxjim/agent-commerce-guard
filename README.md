@@ -28,6 +28,8 @@ tested without writing a manifest first.
 The checkout links to the full sample report, Base MCP purchase recipe, and
 support before payment, then verifies the Base USDC transaction server-side.
 Pending receipts are retried automatically before the private package unlocks.
+A submitted transaction hash is preserved in the checkout URL so a refresh
+resumes verification instead of losing the unlock path.
 
 The public package proof shows the exact CLI report format and file inventory
 before payment. Canonical tests compare the samples to the current policy
@@ -173,7 +175,7 @@ The launch pass is available for `1 USDC` on Base.
 - GitHub Pages launch page: https://fxjim.github.io/agent-commerce-guard/
 - Public Gist buyer brief: https://gist.github.com/fxjim/869cada8014dc52f520cccbce655f0eb
 - Short Base checkout: https://agent-commerce-guard.vercel.app/pay
-- One-tap Base Account checkout: the official `/pay` page leads with a user-confirmed 1 USDC Base Account payment, automatically waits for a pending receipt, and verifies the returned transaction server-side before unlock.
+- One-tap Base Account checkout: the official `/pay` page leads with a user-confirmed 1 USDC Base Account payment, automatically waits for a pending receipt, preserves the returned transaction hash across refreshes, and verifies it server-side before unlock.
 - Checkout alias: https://agent-commerce-guard.vercel.app/checkout
 - Short payment verifier: https://agent-commerce-guard.vercel.app/verify?tx={tx}
 - Success unlock page: https://agent-commerce-guard.vercel.app/success?tx={tx}
@@ -305,7 +307,7 @@ Agent commerce is moving faster than agent governance. This tool blocks or escal
 1. Read `https://agent-commerce-guard.vercel.app/offer.json`.
 2. Open `https://agent-commerce-guard.vercel.app/pay` and use the official Base Account control to review and confirm `1 USDC` on Base mainnet.
 3. Or load `https://agent-commerce-guard.vercel.app/base-mcp.json` in an authorized Base MCP assistant, read `https://agent-commerce-guard.vercel.app/pay.json` for the exact manual Base payment request, or scan `https://agent-commerce-guard.vercel.app/qr`.
-4. Verify the transaction at `/verify?tx={tx}`, `/success?tx={tx}`, or `/api/base-payment-status?tx={tx}`. The browser verifier automatically retries a pending Base receipt.
+4. Verify the transaction at `/verify?tx={tx}`, `/success?tx={tx}`, or `/api/base-payment-status?tx={tx}`. The browser verifier automatically retries a pending Base receipt and resumes from the URL after a refresh.
 5. Download the package from `/success?tx={tx}` or `/api/base-download?tx={tx}`.
 
 Agent buyers can also call `https://agent-commerce-guard.vercel.app/api/x402-download` directly and satisfy the returned x402 payment requirement.

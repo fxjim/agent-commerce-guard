@@ -112,8 +112,9 @@ npx awal@2.0.3 x402 pay https://agent-commerce-guard.vercel.app/api/x402-downloa
 
 The official checkout leads with the Base Account payment control for a one-tap
 1 USDC payment on Base mainnet. Review and confirm the payment in Base Account;
-the checkout automatically waits for a pending receipt, and the package unlocks
-only after the returned transaction is verified server-side.
+the checkout automatically waits for a pending receipt, preserves the returned
+transaction hash across refreshes, and unlocks the package only after that
+transaction is verified server-side.
 
 ```text
 https://agent-commerce-guard.vercel.app/pay
