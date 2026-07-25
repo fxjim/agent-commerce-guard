@@ -180,6 +180,11 @@ https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}
 https://agent-commerce-guard.vercel.app/api/base-download?tx={tx}
 ```
 
+The browser verifier and success page retry a pending Base receipt
+automatically, preserve a valid transaction hash in the URL across refreshes,
+and expose the named Agent Commerce Guard download only after server-side
+verification succeeds.
+
 ## Free Probe
 
 ```bash
