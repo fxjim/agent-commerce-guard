@@ -37,9 +37,15 @@ jobs:
           ACG_DENY: ${{ steps.guard.outputs.deny }}
           ACG_CHECKOUT_URL: ${{ steps.guard.outputs.checkout-url }}
           ACG_X402_EVALUATE_URL: ${{ steps.guard.outputs.x402-evaluate-url }}
+          ACG_SAMPLE_REPORT_URL: ${{ steps.guard.outputs.sample-report-url }}
+          ACG_PACKAGE_METADATA_URL: ${{ steps.guard.outputs.package-metadata-url }}
+          ACG_BASE_MCP_RECIPE_URL: ${{ steps.guard.outputs.base-mcp-recipe-url }}
         run: |
           test "$ACG_ALLOW" = "1"
           test "$ACG_REVIEW" = "0"
           test "$ACG_DENY" = "0"
           test "$ACG_CHECKOUT_URL" = "https://agent-commerce-guard.vercel.app/pay"
           test "$ACG_X402_EVALUATE_URL" = "https://agent-commerce-guard.vercel.app/api/x402-evaluate"
+          test "$ACG_SAMPLE_REPORT_URL" = "https://agent-commerce-guard.vercel.app/sample-report"
+          test "$ACG_PACKAGE_METADATA_URL" = "https://agent-commerce-guard.vercel.app/package-metadata.json"
+          test "$ACG_BASE_MCP_RECIPE_URL" = "https://agent-commerce-guard.vercel.app/base-mcp.json"

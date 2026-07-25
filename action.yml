@@ -28,6 +28,15 @@ outputs:
   x402-evaluate-url:
     description: Paid x402 workflow-evaluation API.
     value: ${{ steps.evaluate.outputs.x402-evaluate-url }}
+  sample-report-url:
+    description: Full sample CLI report for inspecting the package before buying.
+    value: ${{ steps.evaluate.outputs.sample-report-url }}
+  package-metadata-url:
+    description: Machine-readable inventory of the private local package.
+    value: ${{ steps.evaluate.outputs.package-metadata-url }}
+  base-mcp-recipe-url:
+    description: Base MCP purchase recipe for the 1 USDC private package.
+    value: ${{ steps.evaluate.outputs.base-mcp-recipe-url }}
 
 runs:
   using: composite

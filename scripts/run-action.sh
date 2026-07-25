@@ -4,6 +4,9 @@ set -euo pipefail
 readonly endpoint="https://agent-commerce-guard.vercel.app/api/demo-evaluate"
 readonly checkout_url="https://agent-commerce-guard.vercel.app/pay"
 readonly x402_evaluate_url="https://agent-commerce-guard.vercel.app/api/x402-evaluate"
+readonly sample_report_url="https://agent-commerce-guard.vercel.app/sample-report"
+readonly package_metadata_url="https://agent-commerce-guard.vercel.app/package-metadata.json"
+readonly base_mcp_recipe_url="https://agent-commerce-guard.vercel.app/base-mcp.json"
 readonly max_body_bytes=20000
 readonly max_actions=5
 
@@ -110,6 +113,9 @@ if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
     printf 'deny=%s\n' "$deny"
     printf 'checkout-url=%s\n' "$checkout_url"
     printf 'x402-evaluate-url=%s\n' "$x402_evaluate_url"
+    printf 'sample-report-url=%s\n' "$sample_report_url"
+    printf 'package-metadata-url=%s\n' "$package_metadata_url"
+    printf 'base-mcp-recipe-url=%s\n' "$base_mcp_recipe_url"
   } >> "$GITHUB_OUTPUT"
 fi
 
@@ -121,8 +127,10 @@ if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
     printf '| Allow | %s |\n' "$allow"
     printf '| Review | %s |\n' "$review"
     printf '| Deny | %s |\n\n' "$deny"
-    printf '[Buy the private local package for 1 USDC](%s) | [Use the paid x402 evaluator](%s)\n' \
-      "$checkout_url" "$x402_evaluate_url"
+    printf '**Inspect before buying:** [Sample CLI report](%s) | [Package inventory](%s)\n\n' \
+      "$sample_report_url" "$package_metadata_url"
+    printf '**Purchase:** [Buy the private local package for 1 USDC](%s) | [Base MCP recipe](%s) | [Paid x402 evaluator](%s)\n' \
+      "$checkout_url" "$base_mcp_recipe_url" "$x402_evaluate_url"
   } >> "$GITHUB_STEP_SUMMARY"
 fi
 
