@@ -62,6 +62,7 @@ GitHub Pages MCP setup mirror: https://fxjim.github.io/agent-commerce-guard/mcp/
 Codex MCP command: `codex mcp add agent-commerce-guard --url https://agent-commerce-guard.vercel.app/api/mcp`
 Claude Code MCP command: `claude mcp add --transport http agent-commerce-guard https://agent-commerce-guard.vercel.app/api/mcp`
 MCP offer resource: https://agent-commerce-guard.vercel.app/offer.json
+MCP initialization instructions: inspect the public offer resource, require explicit user approval before payment, and verify the Base USDC transaction after payment.
 MCP Registry metadata: https://agent-commerce-guard.vercel.app/server.json
 Official MCP Registry listing: https://registry.modelcontextprotocol.io/?search=agent-commerce-guard
 Stable GitHub Action: `fxjim/agent-commerce-guard@v1`
