@@ -22,6 +22,15 @@
   "mcpInstallGuide": "https://agent-commerce-guard.vercel.app/mcp",
   "mcpRegistry": "https://registry.modelcontextprotocol.io/?search=agent-commerce-guard",
   "githubPagesMcpInstallGuide": "https://fxjim.github.io/agent-commerce-guard/mcp/",
+  "githubAction": {
+    "uses": "fxjim/agent-commerce-guard@v1",
+    "stableRef": "v1",
+    "latestRelease": "v1.0.2",
+    "actionUrl": "https://github.com/fxjim/agent-commerce-guard/blob/v1/action.yml",
+    "releaseUrl": "https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2",
+    "smokeRunUrl": "https://github.com/fxjim/agent-commerce-guard/actions/runs/30139660040",
+    "sampleWorkflowUrl": "https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions"
+  },
   "offer": "https://agent-commerce-guard.vercel.app/offer.json",
   "purchase": "https://agent-commerce-guard.vercel.app/purchase.json",
   "paymentRequest": "https://agent-commerce-guard.vercel.app/payment-request.json",

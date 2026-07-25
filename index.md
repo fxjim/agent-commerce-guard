@@ -31,6 +31,9 @@ Preview the regression-tested CLI report and tarball-backed file inventory at ht
 - Pages well-known Base MCP purchase recipe: https://fxjim.github.io/agent-commerce-guard/.well-known/base-mcp.json
 - Remote MCP setup: https://agent-commerce-guard.vercel.app/mcp
 - Pages MCP setup mirror: https://fxjim.github.io/agent-commerce-guard/mcp/
+- Stable GitHub Action: `fxjim/agent-commerce-guard@v1`
+- Latest GitHub Action release: https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2
+- GitHub Action sample workflow: https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions
 - Short scan-to-pay QR: https://agent-commerce-guard.vercel.app/qr
 - Vercel LLM summary: https://agent-commerce-guard.vercel.app/llms.txt
 - Vercel well-known LLM summary: https://agent-commerce-guard.vercel.app/.well-known/llms.txt

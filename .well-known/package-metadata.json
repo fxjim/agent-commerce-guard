@@ -99,6 +99,15 @@
     "wellKnownAgentJson": "https://agent-commerce-guard.vercel.app/.well-known/agent.json",
     "llms": "https://agent-commerce-guard.vercel.app/llms.txt",
     "wellKnownLlms": "https://agent-commerce-guard.vercel.app/.well-known/llms.txt",
+    "githubAction": {
+      "uses": "fxjim/agent-commerce-guard@v1",
+      "stableRef": "v1",
+      "latestRelease": "v1.0.2",
+      "actionUrl": "https://github.com/fxjim/agent-commerce-guard/blob/v1/action.yml",
+      "releaseUrl": "https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2",
+      "smokeRunUrl": "https://github.com/fxjim/agent-commerce-guard/actions/runs/30139660040",
+      "sampleWorkflowUrl": "https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions"
+    },
     "status": "https://agent-commerce-guard.vercel.app/status.json",
     "wellKnownStatus": "https://agent-commerce-guard.vercel.app/.well-known/status.json",
     "license": "https://agent-commerce-guard.vercel.app/LICENSE.md",

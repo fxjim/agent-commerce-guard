@@ -64,6 +64,9 @@ Claude Code MCP command: `claude mcp add --transport http agent-commerce-guard h
 MCP offer resource: https://agent-commerce-guard.vercel.app/offer.json
 MCP Registry metadata: https://agent-commerce-guard.vercel.app/server.json
 Official MCP Registry listing: https://registry.modelcontextprotocol.io/?search=agent-commerce-guard
+Stable GitHub Action: `fxjim/agent-commerce-guard@v1`
+Latest GitHub Action release: https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2
+GitHub Action sample workflow: https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions
 GitHub launch repo: https://github.com/fxjim/agent-commerce-guard
 Pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1
 Launch discussion: https://github.com/fxjim/agent-commerce-guard/discussions/2
@@ -74,6 +77,7 @@ The Base Launch Pass costs 1 USDC on Base mainnet.
 
 - Install the free evaluator skill: `npx skills add https://agent-commerce-guard.vercel.app --skill try-agent-commerce-guard`
 - Install the buyer skill: `npx skills add https://agent-commerce-guard.vercel.app --skill buy-agent-commerce-guard`
+- Guard a GitHub workflow: `uses: fxjim/agent-commerce-guard@v1` with `manifest: agent-commerce-actions.json` and `fail-on: deny`
 - Receiver: 0xc356556Bc6025aA3536df188BD72A5F4E0fE214f
 - USDC contract: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
 - Chain ID: 8453

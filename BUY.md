@@ -52,6 +52,22 @@ npx skills add https://agent-commerce-guard.vercel.app --skill buy-agent-commerc
 npx skills add https://fxjim.github.io/agent-commerce-guard --skill buy-agent-commerce-guard
 ```
 
+Guard a GitHub workflow with the stable free Action:
+
+```yaml
+- uses: fxjim/agent-commerce-guard@v1
+  with:
+    manifest: agent-commerce-actions.json
+    fail-on: deny
+```
+
+Current release and sample workflow:
+
+```text
+https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2
+https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions
+```
+
 Buyer skill discovery:
 
 ```text
