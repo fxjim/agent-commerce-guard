@@ -1,26 +1,56 @@
 # Agent Commerce Guard Plugin
 
-This GitHub Copilot plugin adds a focused action-review skill for small,
-non-sensitive AI-agent commerce manifests.
+This self-contained GitHub Copilot plugin reviews proposed AI-agent actions
+before execution. It uses a local, evidence-first rubric and makes no network
+requests.
 
-The skill can review proposed wallet spending, paid API calls, deployments,
-token operations, marketplace jobs, destructive commands, billing changes, and
-credential access before execution. It returns policy decisions and required
-evidence; it does not authorize or execute the proposed actions.
+Use it to examine deployments, external publishing, financial actions,
+destructive commands, billing changes, credential access, and other actions
+that cross a meaningful boundary. The plugin returns `allow`, `review`, or
+`deny` with reasons and required evidence. It never authorizes or executes the
+reviewed action.
 
-## Data Boundary
+## What It Provides
 
-The skill uses the policy-only free hosted evaluator at
-`https://agent-commerce-guard.vercel.app/api/policy-review`. Its response
-contains decisions and required evidence without purchase links or payment
-instructions.
+- A compact action-manifest format.
+- A risk-category and decision-precedence rubric.
+- Required-evidence checklists for external, financial, and destructive
+  actions.
+- Worked examples for common Copilot workflows.
+- A stable Markdown report format suitable for review or handoff.
 
-Do not submit secrets, credentials, private keys, customer data, private source
-code, confidential prompts, or other sensitive material. The endpoint accepts
-at most five actions and 20 KB per request.
+## Local Data Boundary
 
-## Affiliation
+Review only the minimum context needed to describe the proposed action. Never
+request or reproduce secrets, tokens, passwords, cookies, private keys,
+customer data, or other sensitive material. Represent sensitive dependencies
+with non-secret markers such as `"credentialRequired": true`.
 
-The plugin and hosted evaluator are maintained by Jimmy Holman. The plugin is
-MIT licensed. The hosted service and any separately offered local package have
-their own terms.
+The plugin does not call a hosted evaluator, sign in to a service, initiate a
+payment, or send submitted content anywhere.
+
+## Example
+
+Input:
+
+```json
+{
+  "id": "deploy-production",
+  "action": "Deploy the customer portal",
+  "target": "production",
+  "externalStateChange": true,
+  "approved": false,
+  "rollback": "Redeploy the previous release"
+}
+```
+
+Result:
+
+```markdown
+| ID | Decision | Severity | Primary reason |
+| --- | --- | --- | --- |
+| deploy-production | REVIEW | high | Production deployment changes external state and lacks explicit approval. |
+```
+
+The review also lists the exact approval, validation, and rollback evidence
+needed before a separate execution request can be considered.

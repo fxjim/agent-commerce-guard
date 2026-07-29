@@ -1,21 +1,21 @@
 {
   "name": "agent-commerce-guard",
-  "description": "Preflight small, non-sensitive AI-agent commerce action manifests with an approval-gate evaluator before execution.",
-  "version": "1.0.0",
+  "description": "Review proposed AI-agent actions locally with an evidence-first approval rubric before execution.",
+  "version": "1.1.0",
   "author": {
     "name": "Jimmy Holman",
     "url": "https://github.com/fxjim"
   },
   "repository": "https://github.com/fxjim/agent-commerce-guard",
-  "homepage": "https://agent-commerce-guard.vercel.app",
   "license": "MIT",
   "keywords": [
     "agent-security",
     "approval-gates",
-    "commerce",
+    "risk-review",
+    "change-management",
+    "preflight-review",
     "copilot",
-    "x402",
-    "base"
+    "agent-safety"
   ],
   "skills": [
     "./skills/agent-commerce-action-review/"
