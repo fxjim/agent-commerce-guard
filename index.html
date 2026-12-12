@@ -180,6 +180,17 @@
           grid-template-columns: 1fr;
         }
       }
+      .agency {
+        margin: 22px 0 26px;
+        border-left: 5px solid var(--accent);
+        padding: 4px 0 4px 18px;
+      }
+
+      .agency h2 { margin: 0 0 6px; }
+      .hero > div, .grid > section { min-width: 0; overflow-wrap: anywhere; }
+      @media (max-width: 980px) {
+        h1 { font-size: clamp(34px, 9vw, 64px); }
+      }
     </style>
   </head>
   <body>
@@ -188,6 +199,11 @@
         <div>
           <h1>Agent Commerce Guard</h1>
           <p>Approval gates and receipts for AI agents before wallet spend, paid API calls, public deploys, token launches, social posts, destructive commands, or credential access.</p>
+          <div class="agency">
+            <h2>The read succeeded. Was it allowed?</h2>
+            <p>An agency had permission to read a work order. When the viewer denied access, its agent used the archive. Compare the client’s approval with the receipt, then fix the retry rule and check a fresh request.</p>
+            <a class="button primary" href="./sample/#agency">Walk through the fictional case →</a>
+          </div>
           <p>The Base launch pass costs <strong>1 USDC</strong>. The live checkout leads with Base Account and verifies the returned transaction server-side before unlocking the packaged CLI, templates, examples, local evaluator, and installable guardrail skill.</p>
           <p>Try the free evaluator with one-click presets for wallet spend, production deploys, token launches, and marketplace jobs.</p>
           <p>Review the regression-tested CLI sample and tarball-backed contents manifest before paying.</p>

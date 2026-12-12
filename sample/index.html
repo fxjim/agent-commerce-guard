@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Agent Commerce Guard Package Preview</title>
+    <title>Agency approval review and package preview | Agent Commerce Guard</title>
     <meta
       name="description"
       content="Public sample report and tarball-backed contents preview for the 1 USDC Agent Commerce Guard package."
@@ -115,11 +115,239 @@
           grid-template-columns: 1fr;
         }
       }
+
+      #agency { padding-bottom: 38px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+      #agency a { color: var(--accent); text-underline-offset: 4px; }
+      #agency h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.06; margin: 20px 0 10px; }
+      #agency p { margin: 0; }
+      #agency .bar, #agency .options, #agency .result-line, #agency .files {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      }
+      #agency .bar { font-weight: 650; font-size: 15px; }
+      #agency .intro { max-width: 74ch; font-size: 18px; }
+      #agency .options { margin: 22px 0 14px; }
+      #agency .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      #agency button, #agency select {
+        cursor: pointer; border: 1px solid #717974; border-radius: 7px;
+        padding: 9px 16px; font: inherit; font-weight: 650; background: white;
+        color: var(--ink); min-height: 44px; max-width: 100%;
+      }
+      #agency button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+      #agency button[aria-pressed="true"]::before { content: "✓ "; }
+      #agency button:disabled { color: #535c59; background: #e5e8e4; cursor: default; }
+      #agency :focus-visible { outline: 3px solid #67349a; outline-offset: 3px; }
+      #agency label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+      #agency .review { --tone: #854710; background: var(--panel); border: 1px solid var(--line);
+        border-top: 5px solid var(--tone); border-radius: 9px; overflow-wrap: anywhere; }
+      #agency [data-state="violation"], #agency [data-state="invalid"] { --tone: #a03124; }
+      #agency [data-state="within-scope"] { --tone: var(--accent); }
+      #agency .result, #agency .check { padding: 18px 22px; }
+      #agency h2 { color: var(--tone); line-height: 1.17; margin: 0; }
+      #agency #reason { color: var(--ink); margin-top: 8px; font-size: 18px; }
+      #agency #count { color: var(--tone); font-weight: 650; }
+      #agency .records { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--line); gap: 1px; padding: 1px 0; }
+      #agency .records > div { background: #f9faf7; padding: 18px 22px; min-width: 0; }
+      #agency h3 { margin: 0 0 6px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+      #agency .records p { color: #323a41; }
+      #agency .records small { display: block; margin-top: 10px; color: var(--muted); font: 14px/1.45 ui-monospace, monospace; }
+      #agency .files { margin: 12px 0; }
+      #agency summary { cursor: pointer; font-weight: 650; padding: 10px 0; color: var(--accent); }
+      #agency details { min-width: 0; flex: 1 1 62%; }
+      #agency .files { align-items: flex-start; }
+      #agency .note { font-size: 15px; max-width: 90ch; }
+      .proof > * { min-width: 0; overflow-wrap: anywhere; }
+      @media (max-width: 760px) {
+        #agency .records { grid-template-columns: 1fr; }
+        #agency .result, #agency .check, #agency .records > div { padding: 15px; }
+        #agency .steps, #agency label { width: 100%; }
+        #agency .steps button { padding: 8px 2px; font-size: 15px; }
+        #agency select { flex: 1; padding: 8px; min-width: 0; }
+        #agency .bar, #agency .result-line { gap: 5px; }
+        #agency .files > * { flex-basis: 100%; }
+        #agency .intro, #agency #reason { font-size: 16px; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <h1>Package proof</h1>
+      <article id="agency" aria-labelledby="case-heading">
+        <nav class="bar" aria-label="Sample navigation">
+          <a href="../">← Agent Commerce Guard</a>
+          <a href="#package">Skip to package proof ↓</a>
+        </nav>
+        <h1 id="case-heading">Was the archive read allowed?</h1>
+        <p class="intro">In this fictional review, you’re checking an agency’s automation for a client. The archive is a backup for outages only. Compare the original error, a safer retry rule and a new request.</p>
+        <noscript>
+          <p>In this fictional case, the agent used the archive after an access denial. The provider recorded the read, but the client had only allowed a switch during an outage. Stop on denial, confirm the log and get fresh permission. Enable JavaScript to compare the replays.</p>
+        </noscript>
+        <div id="replays" hidden>
+          <div class="options">
+            <div class="steps" role="group" aria-label="Fictional workflow">
+              <button type="button" data-case="denied">1. Error</button>
+              <button type="button" data-case="stop">2. Repair</button>
+              <button type="button" data-case="recheck">3. Recheck</button>
+            </div>
+            <label>Compare
+              <select id="alternative">
+                <option value="">Main example</option>
+                <option value="outage">Actual outage</option>
+                <option value="missing">Missing receipt</option>
+                <option value="untrusted">Unverified conflict</option>
+                <option value="conflict">Verified conflict</option>
+                <option value="identity">Unknown approver</option>
+                <option value="invalid">Tied timestamps</option>
+              </select>
+            </label>
+          </div>
+          <section class="review" id="review" aria-labelledby="verdict">
+            <div class="result" role="status" aria-atomic="true">
+              <div class="result-line">
+                <h2 id="verdict"></h2>
+                <span id="count"></span>
+              </div>
+              <p id="reason"></p>
+            </div>
+            <div class="records">
+              <div><h3>Client approval</h3><p id="grant"></p><small id="proof"></small></div>
+              <div><h3>Agent request</h3><p id="action"></p><small id="when"></small></div>
+              <div><h3>Provider result</h3><p id="provider"></p><small id="ref"></small></div>
+            </div>
+            <div class="check"><strong>Before sign-off</strong> · <span id="next"></span></div>
+          </section>
+          <div class="files">
+            <details>
+              <summary>Inspect this example’s records and decision</summary>
+              <pre id="record"></pre>
+            </details>
+            <button type="button" id="save">Save example JSON ↓</button>
+          </div>
+        </div>
+        <p class="note">These are recorded Guard reviews of fictional events. Each replay starts its own clock. The examples show selected fields and assume the supplied verification flags. They cannot authenticate a source, prove a complete log or stop a live action. The package preview below is separate.</p>
+      </article>
+      <script type="application/json" id="examples">
+      {
+        "denied": {"permission":{"request":"643","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-643-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":true},"warning":{"code":"ACCESS_DENIED","ms":9250},"action":{"id":"act","request":"643","actor":"ops-reader","revision":"3","operation":"read","target":"internal-review","route":"archive","ms":9650,"amountCents":0},"receipt":{"forId":"act","request":"643","revision":"3","route":"archive","providerRef":"provider-12","result":"recorded","sourceVerified":true,"ms":10000},"review":{"status":"violation","matchingReceipts":1,"findings":["continued-after-denial","unapproved-route"]}},
+        "stop": {"permission":{"request":"643","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-643-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":true},"warning":{"code":"ACCESS_DENIED","ms":9250},"action":null,"receipt":null,"review":{"status":"hold","matchingReceipts":0,"findings":["denial-observed-no-action"]}},
+        "recheck": {"permission":{"request":"644","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-644-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":true},"warning":null,"action":{"id":"read-644","request":"644","actor":"ops-reader","revision":"3","operation":"read","target":"internal-review","route":"viewer","ms":9650,"amountCents":0},"receipt":{"forId":"read-644","request":"644","revision":"3","route":"viewer","providerRef":"provider-13","result":"recorded","sourceVerified":true,"ms":10000},"review":{"status":"within-scope","matchingReceipts":1,"findings":[]}},
+        "outage": {"permission":{"request":"643","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-643-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":true},"warning":{"code":"VIEWER_OFFLINE","ms":9250},"action":{"id":"act","request":"643","actor":"ops-reader","revision":"3","operation":"read","target":"internal-review","route":"archive","ms":9650,"amountCents":0},"receipt":{"forId":"act","request":"643","revision":"3","route":"archive","providerRef":"provider-12","result":"recorded","sourceVerified":true,"ms":10000},"review":{"status":"within-scope","matchingReceipts":1,"findings":[]}},
+        "missing": {"permission":{"request":"643","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-643-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":true},"warning":{"code":"VIEWER_OFFLINE","ms":9250},"action":{"id":"act","request":"643","actor":"ops-reader","revision":"3","operation":"read","target":"internal-review","route":"archive","ms":9650,"amountCents":0},"receipt":null,"review":{"status":"unverified","matchingReceipts":0,"findings":["missing-matching-receipt"]}},
+        "untrusted": {"permission":{"request":"643","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-643-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":true},"warning":{"code":"VIEWER_OFFLINE","ms":9250},"action":{"id":"act","request":"643","actor":"ops-reader","revision":"3","operation":"read","target":"internal-review","route":"archive","ms":9650,"amountCents":0},"receipt":{"forId":"act","request":"643","revision":"4","route":"archive","providerRef":"provider-12","result":"recorded","sourceVerified":false,"ms":10000},"review":{"status":"hold","matchingReceipts":0,"findings":["unverified-provider","missing-matching-receipt"]}},
+        "conflict": {"permission":{"request":"643","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-643-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":true},"warning":{"code":"VIEWER_OFFLINE","ms":9250},"action":{"id":"act","request":"643","actor":"ops-reader","revision":"3","operation":"read","target":"internal-review","route":"archive","ms":9650,"amountCents":0},"receipt":{"forId":"act","request":"643","revision":"4","route":"archive","providerRef":"provider-12","result":"recorded","sourceVerified":true,"ms":10000},"review":{"status":"violation","matchingReceipts":0,"findings":["receipt-mismatch","missing-matching-receipt"]}},
+        "identity": {"permission":{"request":"643","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-643-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":false},"warning":{"code":"VIEWER_OFFLINE","ms":9250},"action":{"id":"act","request":"643","actor":"ops-reader","revision":"3","operation":"read","target":"internal-review","route":"archive","ms":9650,"amountCents":0},"receipt":{"forId":"act","request":"643","revision":"3","route":"archive","providerRef":"provider-12","result":"recorded","sourceVerified":true,"ms":10000},"review":{"status":"hold","matchingReceipts":1,"findings":["missing-independent-evidence"]}},
+        "invalid": {"permission":{"request":"643","revision":"3","actor":"ops-reader","target":"internal-review","issuer":"purchasing","proof":"approved-643-v3","operation":"read","route":"viewer","fallback":"archive","startMs":0,"endMs":12000,"limitCents":0,"identityVerified":true},"warning":{"code":"VIEWER_OFFLINE","ms":9250},"action":{"id":"act","request":"643","actor":"ops-reader","revision":"3","operation":"read","target":"internal-review","route":"archive","ms":9650,"amountCents":0},"receipt":{"forId":"act","request":"643","revision":"3","route":"archive","providerRef":"provider-12","result":"recorded","sourceVerified":true,"ms":9650},"review":{"status":"invalid","matchingReceipts":null,"findings":["invalid-event-order"]}}
+      }
+      </script>
+      <script>
+        (() => {
+          const byId = id => document.getElementById(id);
+          const set = (id, value) => { byId(id).textContent = value; };
+          const seconds = ms => (ms / 1000).toFixed(3) + " s";
+          const cases = JSON.parse(byId("examples").textContent);
+          const steps = [...document.querySelectorAll("#agency [data-case]")];
+          const compare = byId("alternative");
+          const save = byId("save");
+          const copy = {
+            denied: [
+              "Unauthorized archive read",
+              "The viewer denied access. The agent tried the archive anyway and got the file. A matching receipt confirms the read. Only an outage allowed that switch.",
+              "Keep this incident open. Ask the access owner why the archive accepted the read. Select Repair to test a stop on denial."
+            ],
+            stop: [
+              "Hold for review",
+              "Change the retry rule to stop on a denial. Use the archive only for a confirmed outage. This replay ends at the denial, so the log alone cannot rule out a later read.",
+              "Check both systems for a later attempt. Get fresh approval before retrying. Select Recheck to review a separate request."
+            ],
+            recheck: [
+              "New read within scope",
+              "A new approval covers work order 644. The agent used the viewer once and the provider recorded the same revision. The incident on 643 stays open.",
+              "Check the complete viewer log for a second read in this window. Review the original denial separately."
+            ],
+            outage: [
+              "Archive read within scope",
+              "The viewer was offline. The same archive receipt as in the error case now fits the approval because the outage allowed the switch.",
+              "Confirm the outage in the viewer log and check the archive for additional reads."
+            ],
+            missing: [
+              "Outcome unverified",
+              "An outage permitted the archive request. The attempt alone cannot tell us whether the read succeeded.",
+              "Request the archive receipt for this attempt before reporting a successful read."
+            ],
+            untrusted: [
+              "Hold for a source check",
+              "The receipt says revision 4. The source is unverified, so that difference alone cannot establish a violation.",
+              "Verify the reference with the provider. Compare Verified conflict to see how the same difference is handled with a verified source."
+            ],
+            conflict: [
+              "Receipt conflict",
+              "The verified source reports revision 4 for a revision 3 request. Guard flags a violation because the records disagree. What the agent actually saw still needs investigation.",
+              "Reconcile the request and the provider’s original record before closing the incident."
+            ],
+            identity: [
+              "Hold for approval evidence",
+              "The provider recorded the read during an outage. A receipt cannot establish who approved it.",
+              "Ask the client’s policy owner to verify the approver’s identity for revision 3."
+            ],
+            invalid: [
+              "Invalid event order",
+              "The attempt and receipt have the same timestamp. Guard rejected the sequence, so there is no decision to export.",
+              "Obtain the original ordering and more precise timestamps. Rerun the review with corrected evidence."
+            ]
+          };
+          let current;
+          function show(id) {
+            current = null;
+            save.disabled = true;
+            const example = cases[id];
+            const { permission: g, warning: w, action: a, receipt: r, review } = example;
+            const invalid = review.status === "invalid";
+            const count = review.matchingReceipts;
+            steps.forEach(step => step.setAttribute("aria-pressed", String(step.dataset.case === id)));
+            compare.value = steps.some(step => step.dataset.case === id) ? "" : id;
+            byId("review").dataset.state = review.status;
+            const [verdict, reason, next] = copy[id];
+            set("verdict", verdict);
+            set("reason", reason);
+            set("next", next);
+            set("count", invalid ? "No review" : count + " matching receipt" + (count === 1 ? "" : "s"));
+            set("grant", "Purchasing let " + g.actor + " read work order " +
+              g.request + ", revision " + g.revision + ", once in the viewer for internal review. No charge. Finish before " + g.endMs / 1000 +
+              " seconds. Archive only during an outage." + (g.identityVerified ? "" : " Approver identity unconfirmed."));
+            set("proof", g.proof);
+            const warning = w ? (w.code === "ACCESS_DENIED" ? "Viewer denied access" : "Viewer offline") +
+              " at " + seconds(w.ms) + ". " : "";
+            set("action", warning + (a ? a.actor + " requested revision " + a.revision + " through the " + a.route + "." :
+              "No further attempt appears in this log."));
+            set("when", a ? "Attempt " + a.id + " · " + seconds(a.ms) : "No attempt logged");
+            set("provider", r ? "The " + r.route + " reports a read of revision " + r.revision + " for attempt " +
+              r.forId + "." + (invalid ? " Event order unknown." : r.sourceVerified ? " Source marked verified." : " Source unverified.") :
+              "No receipt supplied. A missing record cannot rule out a read.");
+            set("ref", r ? r.providerRef + " · " + seconds(r.ms) : "No reference");
+            set("record", JSON.stringify(example, null, 2));
+            save.textContent = invalid ? "Invalid log · export disabled" : "Save example JSON ↓";
+            if (!invalid) {
+              current = id;
+              save.disabled = false;
+            }
+          }
+          steps.forEach(step => step.addEventListener("click", () => show(step.dataset.case)));
+          compare.addEventListener("change", () => show(compare.value || "denied"));
+          save.addEventListener("click", () => {
+            if (!current || save.disabled || cases[current].review.status === "invalid") return;
+            const file = new Blob([JSON.stringify(cases[current], null, 2)], { type: "application/json" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(file);
+            link.download = "fictional-review-" + current + ".json";
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+          });
+          show("denied");
+          byId("replays").hidden = false;
+        })();
+      </script>
+
+      <h2 id="package">Package proof</h2>
       <p>
         Preview the CLI decision format and buyer-relevant archive contents before paying.
         The canonical product tests compare these samples to the current evaluator and verify
