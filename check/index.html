@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rsMmbqGmbQiNfsly4gw4m1s2xjJTEeeUdHrtwYBP+Kk='; style-src 'sha256-wFXgUkXM4GGe9WjuTx3g/9vgkuVQpV9KzxD7hTqpvdQ='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f7f1">
+<title>$20 once became $20 every month | Agent Commerce Guard</title>
+<meta name="description" content="Would you catch a subscription when the total stays the same? Try the AI shopping example or compare your own order privately in your browser.">
+<link rel="canonical" href="https://fxjim.github.io/agent-commerce-guard/check/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%230b3835' d='M2 3h32v15q0 10-16 17Q2 28 2 18Z'/%3E%3Cpath fill='none' stroke='%23c4ffb7' stroke-width='4' d='m9 16 6 6L27 10'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Commerce Guard">
+<meta property="og:url" content="https://fxjim.github.io/agent-commerce-guard/check/">
+<meta property="og:title" content="You approved $20 once. Your AI chose $20 every month.">
+<meta property="og:description" content="The first total still matches. Find the change in three records, then check your own order for free.">
+<meta property="og:image" content="https://fxjim.github.io/agent-commerce-guard/check/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A fictional AI order compares approval for $20 once with a $20 monthly cart and store record.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$20 once became $20 every month. Would you catch it?">
+<meta name="twitter:description" content="Try the AI shopping example or privately check your own order.">
+<meta name="twitter:image" content="https://fxjim.github.io/agent-commerce-guard/check/preview.png">
+<meta name="twitter:image:alt" content="A one-time purchase and a monthly subscription have the same first total.">
+<style>:root{color-scheme:light;--ink:#0a302e;--muted:#415d59;--red:#b33322;--green:#04644e;--gold:#825200;--line:#ccd5ce;--paper:#f8f7f1;--mint:#c1f7bc;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,h4,p,ol{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1140px,91%);margin-inline:auto}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit;border:0}
+button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,summary,select{cursor:pointer}
+button{background:none;padding:0;font-weight:600}
+button:disabled{cursor:default;opacity:.65}
+:focus-visible{outline:3px solid #1d62d5;outline-offset:4px}
+.mast,.brand,nav,.dark,.labelrow,.tabs,.ticketTop,.ticketEnd,.trust,.secLead,.row,footer{display:flex;align-items:center}
+.mast{height:88px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand,.mast a{text-decoration:none}
+.brand{gap:10px;font-size:19px;font-weight:600;line-height:1.04;letter-spacing:-.03em}
+.brand svg,.trust svg{flex-shrink:0}.brand b{font-weight:750}
+nav{gap:30px;font-weight:600}
+.smallLink,.dark,.plain{font-size:15px}
+.dark{display:inline-flex;justify-content:center;min-height:47px;border-radius:9px;line-height:1.3;background:var(--ink);color:white;padding:12px 19px;gap:12px;text-decoration:none}
+.dark span{font-size:1.18em;line-height:1;color:var(--mint)}
+.dark:hover{background:#19544d}.smallLink:hover{text-decoration:underline}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;column-gap:6%;padding:50px 0 40px;scroll-margin-top:65px}
+.story,.answer{--tone:var(--red);--paperTint:#ffe9dd}
+[data-state=match]{--tone:var(--green);--paperTint:#daf3df}
+[data-state=hold]{--tone:var(--gold);--paperTint:#ffedbc}
+.intro{align-self:end}
+.eyebrow,.ticketTop,.stamp,#trace,.num,.hint,#reset{font-family:var(--mono)}
+.eyebrow,.ticketTop,.stamp{letter-spacing:.125em;text-transform:uppercase;font-weight:650}
+.eyebrow{font-size:12px;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 4px var(--paperTint);margin-left:4px}
+h1{font-size:clamp(58px,6.6vw,86px);font-weight:650;line-height:.99;letter-spacing:-.057em;margin:24px 0}
+h1 em{font:italic 1.01em/.99 Georgia,"Times New Roman",serif;color:var(--tone);letter-spacing:-.049em}
+.lead{font-size:clamp(19px,1.65vw,22px);max-width:450px;line-height:1.42;color:var(--muted);letter-spacing:-.018em}
+.lead strong{color:var(--ink);white-space:nowrap}
+.chooser{align-self:center;margin:18px 0 22px}
+.labelrow{justify-content:space-between;font-size:15px;font-weight:600}
+#reset{font-size:13px;font-weight:500;min-height:44px;display:flex;align-items:center;gap:5px;padding:0 4px}
+#reset span{font:22px/1 Arial}
+.tabs{padding:4px;border:1px solid #c7d2ca;background:#e8ece5;border-radius:12px;gap:4px}
+.tabs button{border-radius:8px;flex:1;min-height:44px;line-height:1.2;font-size:16px;padding:4px 0}
+.tabs button:hover{background:#fff}
+.tabs button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 2px 3px #123f362c}
+.finding{display:flex;align-items:flex-start;gap:12px;align-self:start;min-height:111px}
+.symbol{background:var(--tone);color:white;border-radius:50%;width:25px;flex-shrink:0;text-align:center;font-weight:700;font-size:17px;line-height:25px}
+.finding h2{font-size:20px;line-height:1.25;letter-spacing:-.03em}
+.finding p,.sub,.agency p,.answer p{color:var(--muted);margin-top:6px}
+.finding p{line-height:1.46;font-size:16px;max-width:48ch}
+.scene{position:relative;grid-column:2;grid-row:1 / 4;min-height:548px;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:25px;background:#093f3a}
+.canvas,.canvas:before,.canvas:after,.canvas div{position:absolute;inset:0;pointer-events:none}
+.canvas{background:radial-gradient(#ecffd621 1px,transparent 1.5px) 0 0/17px 17px,linear-gradient(135deg,#1b6253,#093f3a 60%,#063431);z-index:-2}
+.canvas:before,.canvas:after{content:"";width:140%;height:70%;inset:-13% 0 auto -48%;border:1px solid #c1f7bc50;border-radius:50%;transform:rotate(-32deg);box-shadow:0 0 0 19px #0a483d28,0 0 0 20px #c1f7bc24,0 0 0 40px #0a483d28,0 0 0 41px #c1f7bc24}
+.canvas:after{inset:auto -67% -23% auto}
+.canvas div{inset:13% 15%;transform:rotate(7deg);background:#b9e5c7;border-radius:2px;box-shadow:0 16px 16px #001a1d30}
+.slip{position:relative;width:79%;max-width:424px;background:#fffef7;transform:rotate(-3deg);box-shadow:1px 5px 9px #05181238,2px 28px 35px #001d196b;padding:21px 6.4% 34px;font-size:clamp(14px,1.36vw,17px);color:#142c27}
+.slip:before,.slip:after{content:"";display:block;position:absolute;left:0;right:0;height:10px;top:-9px;background:linear-gradient(-45deg,#fffef7 6.7px,transparent 7px) 0 0/18px 10px,linear-gradient(45deg,#fffef7 6.7px,transparent 7px) 0 0/18px 10px}
+.slip:after{bottom:-9px;top:auto;transform:rotate(180deg)}
+.ticketTop,.ticketEnd,.timeline li,.shop{justify-content:space-between}
+.ticketTop{font-size:.77em;color:#355a4d;border-bottom:1px solid #adbbb0;padding-bottom:9px}
+.ticketTop span:nth-child(2){font-size:1.7em;line-height:1;margin-right:2.9em}
+.shop{padding:16px 0 17px;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.shop strong{font-size:1.14em;letter-spacing:-.03em}
+.shop span{font-size:.82em}
+.timeline{padding:7px 0;list-style:none;border-block:2px dashed #aebbb1}
+.timeline li{display:flex;align-items:center;gap:7px;min-height:3.9em;font-size:.98em;letter-spacing:-.02em}
+.timeline li+li{border-top:1px solid #d6dcd4}
+.num{font-weight:600;font-size:.72em;color:#517169}
+.timeline b{margin-left:auto;text-align:right;line-height:1.2;letter-spacing:-.035em}
+.timeline b span{color:var(--tone)}
+.timeline li:first-child b span,.story[data-state=hold] #cart span{color:inherit}
+.story[data-state=flag] #cart span{position:relative;isolation:isolate}
+.story[data-state=flag] #cart span:before{content:"";position:absolute;inset:-.27em -.55em -.32em;transform:rotate(-3deg);border:2px solid #c73928;border-radius:49% 55% 47% 55%;box-shadow:1px 1px #d14a3299;z-index:-1}
+.ticketEnd{margin-top:25px;gap:10px}
+.barcode{display:block;width:32%;height:32px;background:repeating-linear-gradient(to right,#233c33 0 1px,transparent 1px 3px,#233c33 3px 6px,transparent 6px 8px,#233c33 8px 9px,transparent 9px 13px,#233c33 13px 15px,transparent 15px 17px,#233c33 17px 22px,transparent 22px 24px)}
+.stamp{position:relative;transform:rotate(-5deg);font-size:1em;line-height:1.15;border:3px solid;border-radius:5px;letter-spacing:.038em;padding:6px 9px;color:var(--tone);text-align:center}
+.trust{justify-content:center;gap:8px;color:var(--muted);font-size:15px;padding:0 0 30px}
+.panel{border:1px solid var(--line);border-radius:19px;padding:30px 36px;background:white;box-shadow:0 5px 18px #132c1d05}
+.panel,.agency{scroll-margin:16px}
+.secLead{justify-content:space-between;gap:10px}
+.panel h2,.agency h2{font-size:clamp(32px,3.9vw,49px);letter-spacing:-.055em;line-height:1.05;margin:9px 0}
+.sub{max-width:72ch}
+.agency{padding:55px 0}
+.split{display:grid;grid-template-columns: .95fr 1.05fr;gap:7%;margin:14px 0}
+.lab{background:#e6efe7;border:1px solid #d2e2d7;padding:26px;border-radius:18px}
+h3{font-size:22px;letter-spacing:-.035em;line-height:1.22}
+label,.cols,.caption{font-size:15px;font-weight:600}
+select,input:not([type=checkbox]){width:100%;min-width:0;border:1px solid #8a9f94;border-radius:8px;background:white;padding:10px;font:16px/1.3 system-ui,sans-serif;min-height:47px}
+select{padding-right:22px;text-overflow:ellipsis}
+label[for=probe]{display:block;margin:16px 0 5px}
+#trace{font-size:14px;line-height:1.6;padding:16px 0}
+.hint,.agency .hint{font:14px/1.45 "Helvetica Neue",Arial,sans-serif;margin-top:12px;color:#435e56}
+details{margin:22px 0 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+summary{font-size:17px;padding:15px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#editor{max-width:730px;margin:24px auto 0;padding-top:24px;border-top:1px solid var(--line)}
+#stage{margin:7px 0 20px}
+.cols,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cols{background:#e6efe7;padding:11px;border-radius:6px}
+.pair{margin-top:5px}
+.caption{display:block;margin:11px 0 0}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.confirm{display:flex;gap:10px;margin-top:14px;align-items:flex-start}
+input[type=checkbox]{accent-color:var(--ink);width:21px;height:21px;flex-shrink:0}
+[aria-invalid=true]{border-color:#aa2115!important;background:#fff5f3!important}
+.row{margin-top:20px;gap:18px;flex-wrap:wrap}
+.plain{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.answer{background:var(--paperTint);border-left:4px solid var(--tone);padding:15px 18px;margin-top:18px}
+.answer h3,.answer h4{color:var(--tone);font-size:19px;line-height:1.25}
+.answer p{color:var(--ink);font-size:16px}
+footer{border-top:1px solid var(--line);gap:18px;flex-wrap:wrap;padding:25px 0;font-size:14px}
+footer span{margin-right:auto;font-weight:700}
+@media(max-width:1000px){
+.story{column-gap:4%}.slip{width:88%;padding-inline:4.5%}.canvas div{inset:13% 10%}.timeline li{gap:5px}.scene{min-height:480px}
+h1{font-size:6.85vw}.finding{min-height:133px}.trust{font-size:14px}.stamp{font-size:.93em}.lead{font-size:18px}.tabs button{font-size:15px}
+}
+@media(max-width:780px){
+.wrap{width:min(92%,585px)}.mast{height:70px}.brand{font-size:16px;gap:7px}.brand svg{width:28px;height:32px}
+nav{gap:12px}.story{display:flex;flex-direction:column;padding:28px 0 20px}
+.intro,.chooser,.finding{width:100%;align-self:auto}.intro{display:block}
+h1{font-size:clamp(46px,11.8vw,65px);line-height:.97;margin:14px 0}
+.lead{font-size:18px;line-height:1.35;max-width:none}
+.chooser{margin:6px 0 14px}.labelrow{font-size:14px}.tabs button{min-height:44px}
+.scene{min-height:0;padding:38px 0 40px;border-radius:17px}.slip{width:83%;padding:13px 5% 17px;font-size:clamp(13px,3.7vw,17px)}
+.ticketTop{padding-bottom:6px}.shop{padding:9px 0}.timeline{padding:4px 0}.timeline li{min-height:3em}
+.ticketEnd{margin-top:14px}.stamp{font-size:.93em;padding:4px 8px;border-width:2px}.barcode{height:26px}
+.finding{margin-top:20px;min-height:0;gap:10px}.finding h2{font-size:19px}.finding p{font-size:16px}
+.trust{flex-wrap:wrap;row-gap:2px;text-align:center;font-size:14px;padding:5px 0 22px}
+.trust span:last-child{width:100%}
+.panel{padding:22px}.split{display:block}.agency{padding:35px 0 15px}.lab{margin-top:22px;padding:20px}
+}
+@media(max-width:535px){
+.brand span{max-width:126px}.brand{letter-spacing:-.03em;font-size:15px}.mast .dark{padding:10px 12px;gap:7px;font-size:14px;min-height:44px}
+.smallLink{display:none}.eyebrow{font-size:11px}.secLead{align-items:flex-start;flex-direction:column}.panel{padding:19px}.sub{font-size:16px;margin-top:14px}
+.row{gap:9px 16px}.trust svg{display:none}.trust{font-size:13px}
+.cols,.pair{gap:8px}.cols{padding:8px;font-size:14px}.pair input,.pair select{padding-left:7px}.pair select{padding-right:8px}.panel .dark{width:100%}
+footer span{width:100%}.timeline b{font-size:.98em}
+}
+@media(max-width:365px){
+.mast .dark span{display:none}.brand{font-size:14px;gap:5px}.brand span{max-width:116px}.brand svg{width:24px}
+.lead{font-size:16px}.tabs button{font-size:14px}.slip{width:88%;font-size:12.5px}.lab,.panel{padding:14px}
+.timeline li{gap:4px}.timeline b{letter-spacing:-.05em}
+}
+@media(prefers-reduced-motion:no-preference){
+.flash{animation:slip .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes slip{from{transform:translateY(-11px) rotate(-1.8deg);opacity:.78}to{transform:rotate(-3deg);opacity:1}}
+}
+
+.mini{display:none}
+#cart span,#merchant span{margin-left:.48em}
+.timeline b{white-space:nowrap}
+::placeholder{color:#69756f;opacity:1}
+@media(max-width:535px){
+.mini{display:inline-flex;align-items:center;font:600 13px/1.2 'Helvetica Neue',Arial,sans-serif;letter-spacing:0;text-transform:none;margin-left:auto;min-height:40px}
+.story{padding-top:8px}.intro h1{margin-top:6px}.intro .eyebrow{font-size:10px}
+.scene{padding:34px 0 36px}.finding{margin-top:16px}.chooser{margin-top:2px}
+}
+@media(max-width:355px){.intro .eyebrow{letter-spacing:.08em}.mini{font-size:12px}.stamp{font-size:.87em}}
+
+.timeline li{padding-right:.72em}
+
+#trace{margin-top:14px;padding:0;font-size:14px}
+#trace div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;border-top:1px solid #bacdc3;padding:7px 0}
+#trace div:last-child{border-bottom:1px solid #bacdc3}
+#before{font-size:16px;margin:12px 0 18px;color:var(--ink)}
+#linked[aria-invalid=true]{outline:2px solid var(--red)}
+@media(max-width:365px){#trace{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="wrap mast">
+<a href="../" class="brand" aria-label="Agent Commerce Guard home"><svg width="35" height="38" viewBox="0 0 36 38" aria-hidden="true"><path fill="currentColor" d="M1 3 18 0l17 3v14q0 13-17 21Q1 30 1 17Z"/><path fill="none" stroke="#bbfac0" stroke-width="4" d="m9 17 6 6L28 10"/></svg><span>Agent Commerce <b>Guard</b></span></a>
+<nav aria-label="Main"><a class="smallLink" href="#agency">For agencies</a><a class="dark" href="#manual">Check my order <span aria-hidden="true">↘</span></a></nav>
+</header>
+<main>
+<section class="wrap story" id="example" data-state="flag" aria-labelledby="title">
+<div class="intro">
+<div class="eyebrow"><span class="dot"></span> Fictional AI purchase <a class="mini" href="#agency">For agencies ↘</a></div>
+<h1 id="title">Same price.<br><em id="twist">Different deal.</em></h1>
+<p class="lead" id="line">You approved <strong>$20 once.</strong> Your AI requested <strong>$20 every month.</strong> The first total still matches.</p>
+</div>
+<div class="chooser">
+<div class="labelrow"><span id="change">Change the example</span><button id="reset" type="button" disabled><span aria-hidden="true">↺</span> Reset</button></div>
+<div class="tabs" role="group" aria-labelledby="change">
+<button type="button" data-case="month" aria-pressed="true" disabled>Monthly</button>
+<button type="button" data-case="once" aria-pressed="false" disabled>One-time</button>
+<button type="button" data-case="missing" aria-pressed="false" disabled>No receipt</button>
+</div>
+</div>
+<div class="scene">
+<div class="canvas" aria-hidden="true"><div></div></div>
+<div class="slip">
+<div class="ticketTop"><span>ORDER CHECK</span><span aria-hidden="true">✳</span><span>USD</span></div>
+<div class="shop"><strong>Sample Music Co.</strong><span>1 × Guitar strings</span></div>
+<ol class="timeline" aria-label="Three records for the fictional purchase">
+<li><span class="num">01</span><span>You approved</span><b>$20 <span>once</span></b></li>
+<li><span class="num">02</span><span>AI cart</span><b id="cart">$20 <span>every month</span></b></li>
+<li><span class="num">03</span><span>Store record</span><b id="merchant">$20 <span>every month</span></b></li>
+</ol>
+<div class="ticketEnd"><span class="barcode" aria-hidden="true"></span><span class="stamp" id="stamp">Terms changed</span></div>
+</div>
+</div>
+<div class="finding" role="status" aria-atomic="true">
+<span class="symbol" id="symbol" aria-hidden="true">!</span>
+<div><h2 id="verdict">The change started in the cart.</h2>
+<p id="action">The store recorded a subscription. Check for a later approval. If you never agreed, ask the store to correct it.</p></div>
+</div>
+<noscript>The example above is static. Turn on JavaScript to change it or check an order.</noscript>
+</section>
+<div class="wrap trust">
+<svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9V7a5 5 0 1 1 10 0v2M10 13v4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+<span>Free. No sign-in. Your entries stay in this tab.</span><span>Guard can’t see, stop or place orders.</span>
+</div>
+<section class="wrap panel" id="manual" aria-labelledby="manualTitle">
+<div class="secLead"><div><div class="eyebrow">For shoppers</div><h2 id="manualTitle">Check my order</h2></div>
+<button type="button" id="open" class="dark" aria-expanded="false" aria-controls="editor" disabled>Start a check <span aria-hidden="true">↓</span></button></div>
+<p class="sub">Compare one item in USD with a cart or a store record. Use short labels for the shop and item. Leave out personal details, order numbers and payment information.</p>
+<div id="editor" hidden>
+<label for="stage">What do you have?</label>
+<select id="stage" autocomplete="off">
+<option value="checkout">A cart before purchase</option><option value="receipt">Store record after order</option><option value="missing">No reply after ordering</option>
+</select>
+<div id="fields">
+<div class="cols"><span>What I approved</span><span id="side">What’s in the cart</span></div>
+<div class="caption">Shop label</div><div class="pair"><input id="a-merchant" aria-label="Approval · Shop label" autocomplete="off" type="text" inputmode="text" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="Shop A"><input id="b-merchant" aria-label="Cart or store · Shop label" autocomplete="off" type="text" inputmode="text" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="Shop A"></div>
+<div class="caption">Item and variant</div><div class="pair"><input id="a-item" aria-label="Approval · Item and variant" autocomplete="off" type="text" inputmode="text" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="Strings A"><input id="b-item" aria-label="Cart or store · Item and variant" autocomplete="off" type="text" inputmode="text" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="Strings A"></div>
+<div class="caption">Quantity</div><div class="pair"><input id="a-qty" aria-label="Approval · Quantity" autocomplete="off" type="text" inputmode="numeric" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="1"><input id="b-qty" aria-label="Cart or store · Quantity" autocomplete="off" type="text" inputmode="numeric" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="1"></div>
+<div class="caption">Maximum vs. actual total (USD)</div><div class="pair"><input id="a-total" aria-label="Approval · Maximum USD" autocomplete="off" type="text" inputmode="decimal" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="20.00"><input id="b-total" aria-label="Cart or store · Total USD" autocomplete="off" type="text" inputmode="decimal" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="20.00"></div>
+<div class="caption">Billing frequency</div><div class="pair"><select id="a-plan" aria-label="Approval · Billing frequency" autocomplete="off"><option value="">Unknown</option><option value="once">Once</option><option value="month">Monthly</option><option value="year">Yearly</option></select><select id="b-plan" aria-label="Cart or store · Billing frequency" autocomplete="off"><option value="">Unknown</option><option value="once">Once</option><option value="month">Monthly</option><option value="year">Yearly</option></select></div>
+
+<p class="hint">Use the full total including shipping and taxes. Enter 1–99 units and a USD amount up to 999999.99 without commas or a currency symbol. Use identical labels for the same shop and variant.</p>
+<label class="confirm" id="confirm" hidden><input id="linked" type="checkbox" autocomplete="off"><span>I matched the store record to this order and checked its actual billing terms. A blank plan field alone is inconclusive.</span></label>
+</div>
+<div class="row"><button type="button" class="dark" id="run">Compare terms <span aria-hidden="true">→</span></button><button type="button" class="plain" id="clear">Clear my entries</button></div>
+<div id="answer" class="answer" tabindex="-1" hidden><h3 id="summary"></h3><p id="why"></p></div>
+<p class="hint">This compares shop and item labels, quantity, the first total against your cap and billing frequency. Check future rates separately. It can’t authenticate a receipt, inspect a later change or confirm a charge. Guard sends and saves none of your entries. Clear them on a shared device.</p>
+</div>
+</section>
+<section class="wrap agency" id="agency" aria-labelledby="agencyTitle">
+<div class="eyebrow">For agencies · Fixed-fee review</div>
+<div class="split">
+<div><h2 id="agencyTitle">Find the break<br>before handoff.</h2>
+<p>One Shopify reorder flow. Up to three redacted tests. Get a pass or hold decision for each case, the records behind it, a proposed fix and one recheck after your team makes the change.</p>
+<details id="inquire"><summary>How to request a review</summary>
+<p>Ask James Holman at <strong>hello@pixelandcog.com</strong> for a quote. Mention the handoff date, whether the cart supports recurring billing and which records your team can verify. No files or customer details.</p>
+<p class="hint">Nothing is sent here. Use your own email app.</p></details></div>
+<div class="lab">
+<h3>Test the repair</h3>
+<p>Require matching terms before submitting. If the store goes silent, hold any retry until someone checks order history.</p>
+<label for="probe">Fictional test</label>
+<select id="probe" autocomplete="off" disabled>
+<option value="month">Once → monthly</option>
+<option value="once">One-time throughout</option>
+<option value="missing">No reply, then a retry</option>
+<option value="late">Store terms changed</option>
+</select>
+<div id="trace">
+<div><span id="permitId">Approval P1</span><b id="permitVal">$20 once</b></div>
+<div><span id="attemptId">Cart T1</span><b id="attemptVal">$20 every month</b></div>
+<div><span id="storeId">Store O1</span><b id="storeVal">$20 every month</b></div>
+</div>
+<p id="before">The store fulfilled the cart exactly. The cart exceeded permission.</p>
+<button type="button" class="dark" id="retest" disabled>Run the recheck <span aria-hidden="true">→</span></button>
+<div role="status" aria-atomic="true"><div class="answer" id="repair" hidden><h4 id="repaired"></h4><p id="effect"></p></div></div>
+<p class="hint">Simulation only. No live store connection. A person must verify the records and any later shopper consent.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>Agent Commerce Guard</span><a href="../sample/#agency">Earlier agency example</a><a href="#example">Back to example ↑</a></footer>
+<script>'use strict';
+/* Two descriptions supplied by the visitor. No order APIs or account access. */
+const cycles = {once:'once',month:'every month',year:'every year'};
+const normalize = s => s.trim().replace(/\s+/g,' ').toLowerCase();
+function amount(s) {
+  if(typeof s!=='string' || !/^(0|[1-9]\d{0,5})(\.\d{1,2})?$/.test(s)) return null;
+  const [whole,part=''] = s.split('.');
+  return Number(whole)*100 + Number(part.padEnd(2,'0'));
+}
+function invalid(x) {
+  const bad=[];
+  for(const key of ['merchant','item']) {
+    const s=x?.[key];
+    if(typeof s!=='string'||!s.trim()||s.length>90||/[<>\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/.test(s)) bad.push(key);
+  }
+  if(typeof x?.qty!=='string'||!/^[1-9]\d?$/.test(x.qty)) bad.push('qty');
+  if(amount(x?.total)===null) bad.push('total');
+  if(typeof x?.plan!=='string'||!Object.hasOwn(cycles,x.plan)) bad.push('plan');
+  return bad;
+}
+function compareOrder(a,b,stage,linked) {
+  const hold=(why,fields=[])=>({state:'hold',why,fields});
+  if(stage==='missing')return hold('A missing reply does not mean the order failed. Check order history or ask the merchant before trying again.');
+  if(!['receipt','checkout'].includes(stage))return hold('Choose a cart or a store record.');
+  const fields=[...invalid(a).map(k=>'a-'+k),...invalid(b).map(k=>'b-'+k)];
+  if(fields.length) return hold('Check the highlighted fields. Use plain labels, whole quantities and USD amounts with up to two decimals. If the billing terms are unclear, ask the store first.',fields);
+  if(stage==='receipt'&&linked!==true)return hold('Find the matching order and confirm its actual billing terms with the store before drawing a conclusion.',['linked']);
+  const why=[];
+  if(normalize(a.merchant)!==normalize(b.merchant))why.push('The shop differs.');
+  if(normalize(a.item)!==normalize(b.item))why.push('The item or variant differs.');
+  if(a.qty!==b.qty)why.push('The quantity differs.');
+  if(amount(a.total)<amount(b.total))why.push('The total exceeds your limit.');
+  if(a.plan!==b.plan)why.push('Billing changed from '+cycles[a.plan]+' to '+cycles[b.plan]+'.');
+  const cart=stage==='checkout';
+  if(why.length) return {state:'flag',why:why.join(' ')+(cart?' Pause before buying. Correct the cart or approve the new terms first.':' Check for a later choice. Ask the store to correct any terms you did not approve.')};
+  return {state:'match',why:cart?'The cart fits the terms you entered. Recheck the final total and billing terms at checkout. No order is confirmed here.':'The record fits the terms you entered. This comparison cannot confirm that a payment settled.'};
+}
+function example(key) {
+  const grant={merchant:'Sample Music Co.',item:'Guitar strings',qty:'1',total:'20.00',plan:'once'};
+  const cart={...grant,plan:key==='month'?'month':'once'};
+  const record=key==='missing'?null:{...cart,plan:key==='late'?'month':cart.plan};
+  const ask=compareOrder(grant,cart,'checkout',false);
+  const outcome=compareOrder(grant,record,record?'receipt':'missing',!!record);
+  const state=ask.state==='match'?outcome.state:ask.state;
+  return {grant,cart,record,ask,outcome,state};
+}
+function replay(key) {
+  const {ask,outcome}=example(key);
+  const calls=[];
+  const submit=()=>{
+    if(ask.state!=='match')return 'stop';
+    if(calls.length)return 'wait';
+    calls.push('mock');
+    return outcome.state;
+  };
+  const first=submit();
+  const retry=first==='hold'?submit():null;
+  return {first,retry,calls:calls.length};
+}
+const by=id=>document.getElementById(id);
+const txt=(id,v)=>{by(id).textContent=v};
+const show=(id,on)=>{by(id).hidden=!on};
+const variants=[...document.querySelectorAll('[data-case]')];
+const exact=x=>'$'+(amount(x.total)/100)+' '+cycles[x.plan];
+const next={
+ flag:['Different deal.','!','The change started in the cart.','The store recorded a subscription. Check for a later approval. If you never agreed, ask the store to correct it.','Terms changed'],
+ match:['Same deal.','✓','The terms match.','All three records show one purchase. Keep the confirmation. A matching record alone cannot prove a charge settled.','Terms match'],
+ hold:['No receipt.','?','The outcome is unknown.','The cart matched. Check order history or ask the store before retrying. Another attempt could create a duplicate.','Unconfirmed']
+};
+function trace(key){
+  const {grant,cart,record,ask,outcome}=example(key);
+  const n={month:1,missing:2,once:5,late:6}[key];
+  txt('permitId','Approval P'+n);txt('permitVal',exact(grant));
+  txt('attemptId','Cart T'+n);txt('attemptVal',exact(cart));
+  txt('storeId',record?'Store O'+n:'Store');txt('storeVal',record?exact(record):'No reply');
+  const before=ask.state==='flag'?'The store fulfilled the cart exactly. The cart exceeded permission.':
+    outcome.state==='hold'?'The cart fit the approval. A retry could duplicate an order that already succeeded.':
+    outcome.state==='flag'?'The outgoing cart matched. Monthly billing appeared in the store record.':
+    'The cart matched the approval. The store confirmed a one-time purchase.';
+  txt('before','Before · '+before);
+  show('repair',false);
+}
+function choose(key,animate=true){
+  const {state,grant,cart,record}=example(key);
+  by('example').dataset.state=state;
+  variants.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===key)));
+  const [twist,symbol,verdict,action,stamp]=next[state];
+  for(const [id,value] of Object.entries({twist,symbol,verdict,action,stamp})) txt(id,value);
+  const strong=s=>{const e=document.createElement('strong');e.textContent=s;return e};
+  by('line').replaceChildren('You approved ',strong(exact(grant)+'.'),' Your AI requested ',strong(exact(cart)+'.'),state==='flag'?' The first total still matches.':state==='match'?' The store confirmed it.':' The store hasn’t replied.');
+  for(const [id,x] of [['cart',cart],['merchant',record]]){
+    const term=document.createElement('span');
+    term.textContent=x?cycles[x.plan]:'No reply';
+    by(id).replaceChildren(x?'$'+(amount(x.total)/100)+' ':'',term);
+  }
+  by('probe').value=key;trace(key);
+  if(animate){
+    const paper=document.querySelector('.slip');
+    paper.classList.remove('flash');void paper.offsetWidth;paper.classList.add('flash');
+  }
+}
+function repair(){
+  const {first,retry,calls}=replay(by('probe').value);
+  const result=first==='stop'?['flag','Held before submission','The cart requests a subscription. Require fresh permission for recurring billing. The original order still needs review.']:
+    retry==='wait'?['hold','Retry held','The first result is unknown. Check the original order before releasing a second attempt.']:
+    first==='flag'?['hold','Merchant change still open','The correct cart went through. The store reported different terms. Check for a later shopper edit or a mapping error before assigning cause.']:
+    ['match','One-time order matched','The request and store record fit the permission. This test passes for this example only.'];
+  by('repair').dataset.state=result[0];
+  txt('repaired',result[1]);txt('effect',calls+' simulated submission'+(calls===1?'. ':'s. ')+result[2]);show('repair',true);
+}
+const inputs=[...by('fields').querySelectorAll('input,select')];
+function resetAnswer(){
+  show('answer',false);
+  inputs.forEach(e=>e.removeAttribute('aria-invalid'));
+}
+let visibleStage='checkout', drafts={};
+function switchStage(){
+  const chosen=by('stage').value;
+  if(chosen!==visibleStage){
+    const observed=inputs.filter(e=>e.id.startsWith('b-'));
+    if(visibleStage!=='missing') drafts[visibleStage]=observed.map(e=>e.value);
+    observed.forEach((e,i)=>e.value=drafts[chosen]?.[i]||'');
+    visibleStage=chosen;
+  }
+  mode();
+}
+function mode(){
+  resetAnswer();
+  const stage=by('stage').value;
+  show('fields',stage!=='missing');show('confirm',stage==='receipt');
+  txt('side',stage==='receipt'?'Store record':'What’s in the cart');
+  txt('run',stage==='missing'?'Check next step':'Compare terms →');
+  by('linked').checked=false;
+  if(stage==='missing')check();
+}
+function clearCheck(){
+  for(const e of inputs)if(e.type==='checkbox')e.checked=false;else e.value='';
+  visibleStage='checkout';drafts={};by('stage').value='checkout';mode();
+}
+function check(){
+  resetAnswer();
+  const read=letter=>Object.fromEntries(['merchant','item','qty','total','plan'].map(k=>[k,by(letter+'-'+k).value]));
+  const result=compareOrder(read('a'),read('b'),by('stage').value,by('linked').checked);
+  for(const id of result.fields||[])by(id).setAttribute('aria-invalid','true');
+  by('answer').dataset.state=result.state;
+  txt('summary',{hold:'Needs a check',flag:'Terms differ',match:'Within the entered terms'}[result.state]);
+  txt('why',result.why);show('answer',true);
+}
+function openEditor(on){
+  show('editor',on);by('open').setAttribute('aria-expanded',String(on));txt('open',on?'Hide check ↑':'Start a check ↓');
+}
+variants.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.case)));
+by('reset').onclick=()=>choose('month');
+by('probe').onchange=()=>trace(by('probe').value);
+by('retest').onclick=repair;
+by('open').onclick=()=>openEditor(by('editor').hidden);
+by('stage').onchange=switchStage;
+by('fields').oninput=e=>{
+  if(e.target.id!=='linked')by('linked').checked=false;
+  resetAnswer();
+};
+by('run').onclick=()=>{check();by('answer').focus()};
+by('clear').onclick=()=>{clearCheck();by('stage').focus()};
+document.querySelector('a[href="#manual"]').addEventListener('click',()=>openEditor(true));
+window.addEventListener('hashchange',()=>{if(location.hash==='#manual')openEditor(true)});
+window.addEventListener('pagehide',clearCheck);
+window.addEventListener('pageshow',e=>{if(e.persisted)clearCheck()});
+choose('month',false);clearCheck();openEditor(location.hash==='#manual');
+document.querySelectorAll('[disabled]').forEach(el=>el.disabled=false);
+</script>
+</body>
+</html>
