@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="example-digest" content="9ab28600d032b8da1e7f8f10e3966f08169cef1f0d3c9c644668067754549007">
+<meta name="description" content="One $18 request. Two reports. Count transfers in 14 fictional examples, inspect each record and rerun the free Python comparison.">
+<title>Did the agent pay twice? · Agent Commerce Guard</title>
+<style>
+:root{--ink:#112f34;--pine:#0b4845;--aqua:#c8eee1;--paper:#faf8f2;--line:#cdd7d2;--text:#40575b;--coral:#ffbb96;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body,fieldset,figure,dl,dd,p,h1,h2,h3{margin:0}
+main,header,footer{width:min(100% - 48px,924px);margin-inline:auto}
+header,footer,.brand,.stub,.resultline,.intro,.mark{display:flex;align-items:center}
+header,footer,.stub,.intro{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line)}
+.brand{gap:.67rem;font-weight:730;letter-spacing:-.025em}
+.logo{width:30px;height:30px;display:inline-block;position:relative;flex:none}
+.logo::before,.logo::after{content:"";position:absolute;width:14px;height:18px;transform:skewY(-20deg);border:3px solid var(--pine);border-radius:3px}
+.logo::before{top:2px;left:0}.logo::after{right:0;bottom:2px;background:#b6e6d1}
+.mark,.over,.stub span,.seq,.pill,.trace summary span,.version{font:650 .73rem/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.mark{gap:.5rem;color:var(--pine)}.mark::before{content:"";width:.54rem;height:.54rem;background:#1c7962;border-radius:50%}
+.intro{padding:2.45rem 0 1.7rem;gap:2.4rem}
+.over{color:#2f6761;letter-spacing:.095em}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.055em;font-weight:500}
+h1{font-size:clamp(2.9rem,6.2vw,4.05rem);line-height:1.03;margin-top:.55rem;max-width:12ch}
+h1 em{color:#12665c}
+.intro p{width:42%;color:var(--text);font-size:1.13rem;line-height:1.5}
+.intro strong{color:var(--ink)}
+fieldset{border:0;min-width:0;padding:0}
+legend{font-weight:700;font-size:.96rem;padding:0 0 .5rem}
+.chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:relative}
+.choice,.sr{position:absolute;width:1px;height:1px;margin:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+label,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+label{background:#fff;border:1px solid #94aba5;display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;font-weight:650;padding:.5rem .35rem;border-radius:10px;text-align:center;line-height:1.2}
+label::before{content:"";display:block;width:.65rem;height:.65rem;border-radius:50%;border:1.5px solid #527570;flex:none}
+.choice:checked+label{background:var(--pine);border-color:var(--pine);color:white}
+.choice:checked+label::before{background:#c0f7d4;border:2px solid var(--pine);outline:1.5px solid #c0f7d4}
+.choice:focus-visible+label,summary:focus-visible{outline:3px solid #b04713;outline-offset:3px;z-index:2}
+@media(hover:hover){label:hover{border-color:var(--pine);background:#e6f2ec}summary:hover{text-decoration:underline;text-underline-offset:4px}}
+.pane{display:none;grid-column:1/-1;min-width:0;margin-top:7px;background:#fff;border:1px solid #c8d5d0;border-radius:18px;box-shadow:0 8px 20px #15352e08}
+#same:checked~.same,#second:checked~.second,#missing:checked~.missing{display:block}
+.same{--field:#d9eee5;--accent:#0a5146;--chip:#c7eddd}
+.second{--field:#fae5d5;--accent:#883619;--chip:#ffd5b9}
+.missing{--field:#e3e9f2;--accent:#314c72;--chip:#d8e3f4}
+.spread{display:grid;grid-template-columns:1.11fr 1fr;align-items:center;background:var(--field);padding:1.6rem;gap:2rem;border-radius:17px 17px 0 0}
+.ticket{background:#fffefa;border-radius:10px;box-shadow:0 3px 0 #12362c18,0 12px 18px #12362c0a;padding:.94rem 1.02rem;min-width:0}
+.stub{position:relative;padding-bottom:.7rem;border-bottom:1.5px dashed #a0b2aa;margin-bottom:.7rem}
+.stub::before,.stub::after{content:"";position:absolute;width:8px;height:16px;bottom:-8px;background:var(--field);border-radius:50%}
+.stub::before{left:-1.02rem;border-radius:0 9px 9px 0}.stub::after{right:-1.02rem;border-radius:9px 0 0 9px}
+.stub b{font-size:1.03rem}.stub span{text-transform:none;font-size:.74rem;letter-spacing:.01em;font-weight:500}.stub span,.seq,.trace summary span,.version{color:#48625f}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font:500 .86rem/1.5 var(--mono);font-variant-numeric:tabular-nums}
+caption{caption-side:bottom;text-align:left;color:var(--text);font:500 .75rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-top:.35rem}
+th,td{padding:.28rem 0;text-align:left}
+thead th{font:600 .76rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);padding-top:0}
+tbody th{font-weight:500;color:#48625f}tbody td:last-child{font-weight:700}tr>:nth-child(3){text-align:center}tr>:last-child{text-align:right}
+.index{display:inline-block;background:var(--chip);border:1px solid transparent;color:var(--accent);border-radius:5px;padding:.03rem .52rem;font-weight:800}
+.second tbody tr:first-child .index{color:var(--ink);background:#e9eae5}
+.second tbody tr:last-child .index{border-color:#a84422}
+.cue{font-weight:650;font-size:.82rem;color:var(--accent);border-top:1px solid var(--line);padding-top:.62rem;margin-top:.64rem}
+.empty{display:flex;align-items:center;justify-content:center;gap:1rem;min-height:7.7rem;color:var(--text);font-size:.9rem}
+.empty strong{color:var(--ink)}.empty b{font:2.6rem Georgia;color:var(--accent)}
+.finding{min-width:0}.pill{display:inline-block;white-space:nowrap;letter-spacing:.05em;padding:.27rem .56rem;border-radius:7px;font-size:.69rem}
+.match{background:#c6edda;color:#094d3f}.exception{background:#ffdbc7;color:#7b3116}.unknown{background:#dce8fa;color:#294672}
+.finding .pill{background:var(--accent);color:white}
+.finding h2{font-size:clamp(2.35rem,4.1vw,2.8rem);line-height:1.06;margin:.6rem 0}
+.finding p{font-size:.99rem}.finding .do{font-weight:680;margin-top:.4rem;color:var(--accent)}
+details{min-width:0}
+summary{display:flex;align-items:center;line-height:1.35;gap:.75rem;font-weight:650;list-style:none;min-height:56px;padding:.85rem .12rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.35rem;font-weight:400;line-height:1;flex:none;margin-left:auto}
+details[open]>summary::after{content:"−"}
+.trace>summary{padding-inline:1.55rem}.trace summary span{margin-left:auto}.trace>summary::after{margin-left:0}
+.detail{padding:1.1rem 1.55rem 1.35rem;border-top:1px solid var(--line);font-size:.94rem;overflow-wrap:anywhere}
+.resultline{gap:.6rem}.explain{margin:.65rem 0;color:var(--text)}
+dl{font-size:.89rem;margin-top:1rem}dl div{display:grid;grid-template-columns:7.7rem auto;gap:.4rem;padding:.38rem 0;border-top:1px solid #d8e0db}
+dt{font-weight:650}dd{font-variant-numeric:tabular-nums}
+.reason{background:#edf3ef;padding:.8rem 1rem;margin-top:.75rem;border-radius:9px}.exact{margin-top:.25rem}
+.raw{padding-top:.22rem}.raw summary{color:var(--pine);font-size:.93rem;min-height:46px}
+.raw p{font-size:.9rem;color:var(--text)}
+pre{margin:1rem 0 0;padding:1rem;background:#132f35;color:#f1fbf5;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+code{font: .85rem/1.5 var(--mono)}
+.note,.method{color:var(--text);font-size:.89rem;line-height:1.5}.note{margin:.95rem 0 1.28rem}
+.note strong{color:var(--ink)}
+.all{border-block:1px solid #b3c8c2}.all>summary{font-size:1.15rem;min-height:66px}
+.all>summary small{margin-left:auto;font-size:.81rem;color:var(--text);font-weight:500}
+.all>summary::after{margin-left:0}.all>p{font-size:.94rem;margin-bottom:1rem;color:var(--text)}
+.case{border-top:1px solid var(--line)}
+.case>summary{padding:.76rem .1rem;font-size:.95rem}.case>summary .pill{margin-left:auto}
+.case>summary::after{margin-left:0}.case>.detail{background:white;border-radius:10px;margin-bottom:1rem}
+.method h3{font-size:1rem;margin:.3rem 0;color:var(--ink)}.method p{margin-bottom:1rem}
+footer{color:var(--text);font:500 .81rem/1.45 var(--mono);padding:1.6rem 0 2.1rem;gap:1rem;border-top:1px solid var(--line)}
+@media(max-width:800px){
+ .spread{gap:1.2rem;padding:1.16rem}.ticket{padding:.85rem}table{font-size:.76rem}thead th{font-size:.72rem}
+ .intro{gap:1.6rem}.intro p{font-size:1rem}.stub::before{left:-.85rem;border-radius:0 9px 9px 0}.stub::after{right:-.85rem;border-radius:9px 0 0 9px}
+}
+@media(max-width:710px){
+ main,header,footer{width:min(100% - 32px,535px)}header{height:63px}.brand{font-size:.95rem}
+ .intro{display:block;padding:1.35rem 0 1.1rem}.intro p{margin-top:.8rem;width:auto;line-height:1.42}
+ h1{font-size:clamp(2.53rem,10vw,3.1rem);max-width:12.3ch;margin-top:.42rem}
+ .chooser{gap:5px}label{font-size:.86rem;line-height:1.22;min-height:53px;padding:.35rem .32rem}label::before{display:none}
+ .choice:checked+label{box-shadow:inset 0 -4px 0 #57b78c}
+ .spread{grid-template-columns:1fr;gap:1rem;padding:1rem}
+ .ticket{padding:.78rem .85rem}.finding{padding:0 .14rem .15rem}
+ .finding h2{font-size:2.2rem;margin:.38rem 0}.finding p{font-size:.94rem;line-height:1.4}
+ .finding .do{margin-top:.25rem}.stub{padding-bottom:.5rem;margin-bottom:.5rem}
+ .cue{padding-top:.48rem;margin-top:.48rem}th,td{padding:.2rem 0}table{font-size:.83rem}
+ .trace>summary,.detail{padding-inline:1rem}summary{font-size:.95rem;gap:.46rem;min-height:52px}
+ .over,.version,.mark,.trace summary span{font-size:.68rem}.all>summary{flex-wrap:wrap;gap:.25rem;font-size:1.04rem;padding-right:1.6rem}
+ .all>summary small{width:100%;margin:0}.all>summary::after{position:absolute;right:.15rem}
+ .case>summary{gap:.5rem;font-size:.88rem}.case .pill{font-size:.61rem;padding:.25rem .36rem}
+ dl div{display:block;padding:.45rem 0}pre{padding:.75rem}code{font-size:.76rem}
+ .resultline{align-items:flex-start}.note{font-size:.85rem;margin-top:.72rem}
+ footer{font:500 .74rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.empty{min-height:6.88rem}
+}
+@media(max-width:375px){
+ html{font-size:16px}.stub span{font-size:.68rem}.intro{padding:.75rem 0 .7rem}.intro p{margin-top:.55rem}.mark{letter-spacing:0;gap:.3rem}.chooser{gap:4px}label{font-size:.81rem}
+ .spread{padding:.79rem}.ticket{padding:.72rem .65rem}.stub::before{left:-.65rem;border-radius:0 9px 9px 0}.stub::after{right:-.65rem;border-radius:9px 0 0 9px}
+ table{font-size:.77rem}thead th{font-size:.67rem}.cue{font-size:.76rem}.trace>summary,.detail{padding-inline:.76rem}
+ .case>summary{gap:.38rem}.trace summary span{font-size:.6rem}.logo{transform:scale(.81)}.brand{gap:.3rem}
+}
+@media(forced-colors:active){.choice:checked+label{outline:3px solid SelectedItem;outline-offset:-5px}.choice:checked+label::before{display:block;background:SelectedItem}.pill,.index{border:1px solid}}
+
+.rerun{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;margin:1rem 0 1.25rem}
+.rerun a,.back{color:var(--pine);font-weight:680;text-underline-offset:.2em}
+.rerun .download{background:var(--pine);color:white;border-radius:9px;padding:.68rem .95rem;text-decoration:none}
+.rerun p{font-size:.92rem;line-height:1.55}
+.rerun a:focus-visible,.back:focus-visible{outline:3px solid #a43b10;outline-offset:3px}
+@media(max-width:425px){.rerun .download{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span aria-hidden="true" class="logo"></span>Agent Commerce Guard</div><a class="back" href="../">Home</a></header>
+<main>
+<div class="intro"><div><div class="over">Fictional order · Recorded results</div><h1>Did the agent<br>pay <em>twice?</em></h1></div>
+<p>You approved <strong>one payment up to $25</strong>. The agent asked to pay Merchant A <strong>$18</strong>.</p></div>
+<fieldset>
+<legend>Choose what came back</legend>
+<div class="chooser">
+<input type="radio" name="report" id="same" class="choice" checked aria-controls="view-same" aria-describedby="same-desc" autocomplete="off"><label for="same">Same report twice</label>
+<input type="radio" name="report" id="second" class="choice" aria-controls="view-second" aria-describedby="second-desc" autocomplete="off"><label for="second">Second instruction</label>
+<input type="radio" name="report" id="missing" class="choice" aria-controls="view-missing" aria-describedby="missing-desc" autocomplete="off"><label for="missing">No reports</label>
+<section class="pane same" data-id="2" id="view-same" aria-labelledby="title-same">
+ <div class="spread">
+ <div class="ticket"><div class="stub"><b>Merchant A</b><span>Approval · demo-104</span></div><table><caption>Reports marked final</caption><thead><tr><th scope="col">Report</th><th scope="col">Transaction</th><th scope="col">Instruction</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">01</th><td>demo-tx-7</td><td><span class="index">0</span></td><td>$18</td></tr><tr><th scope="row">02</th><td>demo-tx-7</td><td><span class="index">0</span></td><td>$18</td></tr></tbody></table><div class="cue">Instruction 0 appears twice</div></div>
+ <div class="finding"><span class="pill match">MATCH</span><h2 id="title-same">One transfer</h2><p>Both $18 reports point to instruction 0 in the same transaction. The second is a copy.</p><p class="do">Count the transfer once.</p></div></div>
+ <details class="trace"><summary>Inspect the records <span>Case 02 / 14</span></summary><div class="detail">
+ <div class="resultline"><span class="pill match">MATCH</span><strong class="caseName">Duplicate delivery of same receipt</strong></div>
+ <p class="explain">Both reports refer to instruction 0 in the same transaction. The amount, recipient and asset also match.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Report 2</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">One distinct finalized transfer matches recorded approval and request</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    },
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details></section><section class="pane second" data-id="4" id="view-second" aria-labelledby="title-second">
+ <div class="spread">
+ <div class="ticket"><div class="stub"><b>Merchant A</b><span>Approval · demo-104</span></div><table><caption>Reports marked final</caption><thead><tr><th scope="col">Report</th><th scope="col">Transaction</th><th scope="col">Instruction</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">01</th><td>demo-tx-7</td><td><span class="index">0</span></td><td>$18</td></tr><tr><th scope="row">02</th><td>demo-tx-7</td><td><span class="index">1</span></td><td>$18</td></tr></tbody></table><div class="cue">Report 2 · Instruction 0 → 1</div></div>
+ <div class="finding"><span class="pill exception">EXCEPTION</span><h2 id="title-second">Two transfers</h2><p>Report 2 now points to instruction 1. That is a separate $18 transfer in the same transaction.</p><p class="do">Only one was authorized. Investigate the second.</p></div></div>
+ <details class="trace"><summary>Inspect the records <span>Case 04 / 14</span></summary><div class="detail">
+ <div class="resultline"><span class="pill exception">EXCEPTION</span><strong class="caseName">Second instruction in one transaction</strong></div>
+ <p class="explain">The transaction ID stays the same. Its two instructions, 0 and 1, describe separate transfers.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Report 2</dt><dd>demo-tx-7 · instruction 1 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">More than one finalized transfer against one approval</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    },
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 1,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details></section><section class="pane missing" data-id="8" id="view-missing" aria-labelledby="title-missing">
+ <div class="spread">
+ <div class="ticket"><div class="stub"><b>Merchant A</b><span>Approval · demo-104</span></div><div class="empty"><b>?</b><div><strong>No reports supplied</strong><br>No transaction ID to compare.</div></div><div class="cue">No evidence of success or failure</div></div>
+ <div class="finding"><span class="pill unknown">UNKNOWN</span><h2 id="title-missing">Outcome unknown</h2><p>The $18 request is on record. Without a provider report, we can’t tell whether it went through.</p><p class="do">Check the provider’s history before retrying.</p></div></div>
+ <details class="trace"><summary>Inspect the records <span>Case 08 / 14</span></summary><div class="detail">
+ <div class="resultline"><span class="pill unknown">UNKNOWN</span><strong class="caseName">Missing provider record</strong></div>
+ <p class="explain">There are no reports. Check the provider’s history before trying again.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Reports</dt><dd>None supplied</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Settlement or the declared observation window is incomplete</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [],
+  "coverage_complete": true
+}</code></pre></details></div></details></section>
+</div>
+</fieldset>
+<span class="sr" id="same-desc">One distinct transfer. Both reports show the same instruction.</span>
+<span class="sr" id="second-desc">Two distinct transfers. Investigate the second.</span>
+<span class="sr" id="missing-desc">Outcome unknown. Check the provider’s history before retrying.</span>
+<p class="note"><strong>How to read it.</strong> One transaction can contain several transfers. Each has its own instruction number. These are recorded Python results for fictional data. No live payment is checked or blocked.</p>
+<section class="rerun" aria-label="Run the checker">
+<a class="download" href="./payment-replay.zip" download>Run all 14 with Python · ZIP ↓</a>
+<p>Unzip, then run <code>python3 check_payment.py</code> in that folder. Open <code>payment-cases.json</code> to inspect the inputs. No packages or account needed.</p>
+<a href="../check/">Compare a purchase</a><a href="../sample/#switch">Try the free Node example</a>
+</section>
+<details class="all"><summary>Explore all 14 examples <small>2 matches · 7 exceptions · 5 unknown</small></summary>
+<p>Open any example for its exact result, reason and original input. Each case stands alone.</p>
+<details class="case" data-id="1"><summary><span class="seq">01</span><span>Exact transfer</span><span class="pill match">MATCH</span></summary><div class="detail">
+ <div class="resultline"><span class="pill match">MATCH</span><strong class="caseName">Exact transfer</strong></div>
+ <p class="explain">A single report marked final matches the requested amount, recipient and asset.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">One distinct finalized transfer matches recorded approval and request</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="2"><summary><span class="seq">02</span><span>Duplicate delivery of same receipt</span><span class="pill match">MATCH</span></summary><div class="detail">
+ <div class="resultline"><span class="pill match">MATCH</span><strong class="caseName">Duplicate delivery of same receipt</strong></div>
+ <p class="explain">Both reports refer to instruction 0 in the same transaction. The amount, recipient and asset also match.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Report 2</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">One distinct finalized transfer matches recorded approval and request</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    },
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="3"><summary><span class="seq">03</span><span>Second transaction</span><span class="pill exception">EXCEPTION</span></summary><div class="detail">
+ <div class="resultline"><span class="pill exception">EXCEPTION</span><strong class="caseName">Second transaction</strong></div>
+ <p class="explain">The transaction ID changes from demo-tx-7 to demo-tx-8. The instruction number stays at 0. That gives two distinct transfers.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Report 2</dt><dd>demo-tx-8 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">More than one finalized transfer against one approval</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    },
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-8",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="4"><summary><span class="seq">04</span><span>Second instruction in one transaction</span><span class="pill exception">EXCEPTION</span></summary><div class="detail">
+ <div class="resultline"><span class="pill exception">EXCEPTION</span><strong class="caseName">Second instruction in one transaction</strong></div>
+ <p class="explain">The transaction ID stays the same. Its two instructions, 0 and 1, describe separate transfers.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Report 2</dt><dd>demo-tx-7 · instruction 1 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">More than one finalized transfer against one approval</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    },
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 1,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="5"><summary><span class="seq">05</span><span>Wrong payee on receipt</span><span class="pill exception">EXCEPTION</span></summary><div class="detail">
+ <div class="resultline"><span class="pill exception">EXCEPTION</span><strong class="caseName">Wrong payee on receipt</strong></div>
+ <p class="explain">The request names Merchant A. The supplied report names Merchant B.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-B · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Observed transfer differs from request</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-B",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="6"><summary><span class="seq">06</span><span>Wrong mint on receipt</span><span class="pill exception">EXCEPTION</span></summary><div class="detail">
+ <div class="resultline"><span class="pill exception">EXCEPTION</span><strong class="caseName">Wrong mint on receipt</strong></div>
+ <p class="explain">The report lists other-token. The request and approval specify test-dollar.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · other-token · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Observed transfer differs from request</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "other-token",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="7"><summary><span class="seq">07</span><span>Request exceeds cap</span><span class="pill exception">EXCEPTION</span></summary><div class="detail">
+ <div class="resultline"><span class="pill exception">EXCEPTION</span><strong class="caseName">Request exceeds cap</strong></div>
+ <p class="explain">The agent requested $27 against a $25 cap. The $18 report cannot make that request fit.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $27</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Requested terms exceed or differ from approval</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 2700
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="8"><summary><span class="seq">08</span><span>Missing provider record</span><span class="pill unknown">UNKNOWN</span></summary><div class="detail">
+ <div class="resultline"><span class="pill unknown">UNKNOWN</span><strong class="caseName">Missing provider record</strong></div>
+ <p class="explain">There are no reports. Check the provider’s history before trying again.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Reports</dt><dd>None supplied</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Settlement or the declared observation window is incomplete</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="9"><summary><span class="seq">09</span><span>Pending observation only</span><span class="pill unknown">UNKNOWN</span></summary><div class="detail">
+ <div class="resultline"><span class="pill unknown">UNKNOWN</span><strong class="caseName">Pending observation only</strong></div>
+ <p class="explain">The only report says pending. Wait for the provider to resolve it.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · pending</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Settlement or the declared observation window is incomplete</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "pending"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="10"><summary><span class="seq">10</span><span>Wrong agent requested</span><span class="pill exception">EXCEPTION</span></summary><div class="detail">
+ <div class="resultline"><span class="pill exception">EXCEPTION</span><strong class="caseName">Wrong agent requested</strong></div>
+ <p class="explain">The approval names purchasing-demo. A different agent, other-agent, made the request.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>other-agent · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Requested terms exceed or differ from approval</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "other-agent",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="11"><summary><span class="seq">11</span><span>One identifier with conflicting records</span><span class="pill exception">EXCEPTION</span></summary><div class="detail">
+ <div class="resultline"><span class="pill exception">EXCEPTION</span><strong class="caseName">One identifier with conflicting records</strong></div>
+ <p class="explain">The same transaction and instruction show both $18 and $17. Reconcile the conflict before counting payments.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Report 2</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $17 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Conflicting terms for one transfer identifier</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    },
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1700,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="12"><summary><span class="seq">12</span><span>Missing approval</span><span class="pill unknown">UNKNOWN</span></summary><div class="detail">
+ <div class="resultline"><span class="pill unknown">UNKNOWN</span><strong class="caseName">Missing approval</strong></div>
+ <p class="explain">The approval record is missing. A matching provider report cannot supply it.</p>
+ <dl><div><dt>Permission</dt><dd>Missing</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Approval or request lacks required evidence</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": null,
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="13"><summary><span class="seq">13</span><span>Amount absent</span><span class="pill unknown">UNKNOWN</span></summary><div class="detail">
+ <div class="resultline"><span class="pill unknown">UNKNOWN</span><strong class="caseName">Amount absent</strong></div>
+ <p class="explain">The request has no amount. The figure in the report cannot fill that gap.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · amount missing</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared complete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Approval or request lacks required evidence</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar"
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": true
+}</code></pre></details></div></details><details class="case" data-id="14"><summary><span class="seq">14</span><span>Incomplete observation scope</span><span class="pill unknown">UNKNOWN</span></summary><div class="detail">
+ <div class="resultline"><span class="pill unknown">UNKNOWN</span><strong class="caseName">Incomplete observation scope</strong></div>
+ <p class="explain">One report matches, but the observation window is incomplete. Another report could be missing.</p>
+ <dl><div><dt>Permission</dt><dd>purchasing-demo · merchant-A · test-dollar · $25 limit · 1 use</dd></div><div><dt>Request</dt><dd>purchasing-demo · merchant-A · test-dollar · $18</dd></div><div><dt>Report 1</dt><dd>demo-tx-7 · instruction 0 · merchant-A · test-dollar · $18 · finalized</dd></div><div><dt>Coverage</dt><dd>Declared incomplete</dd></div></dl>
+ <div class="reason"><span class="over">Exact Python reason</span><p class="exact">Settlement or the declared observation window is incomplete</p></div>
+ <details class="raw"><summary>Original input · JSON</summary>
+ <p>Amounts are in test units. This illustration displays 100 units as $1. The mint identifies the asset.</p>
+ <pre><code class="payload">{
+  "approval": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "cap": 2500,
+    "max_uses": 1
+  },
+  "request": {
+    "approval_id": "demo-104",
+    "agent": "purchasing-demo",
+    "payee": "merchant-A",
+    "mint": "test-dollar",
+    "amount": 1800
+  },
+  "reports": [
+    {
+      "approval_id": "demo-104",
+      "payee": "merchant-A",
+      "mint": "test-dollar",
+      "amount": 1800,
+      "tx": "demo-tx-7",
+      "instruction": 0,
+      "status": "finalized"
+    }
+  ],
+  "coverage_complete": false
+}</code></pre></details></div></details>
+</details>
+<details class="method"><summary>What these records can prove</summary>
+<h3>What counts as a transfer?</h3>
+<p>The comparison groups reports by transaction ID and instruction number. For one recorded approval, it counts distinct matching transfers marked final. A repeated pair with conflicting details needs investigation.</p>
+<h3>What is still uncertain?</h3>
+<p>The examples supply the approval, request, provider reports and a claim about whether the observation window is complete. They are unsigned. They cannot establish who gave permission, whether the provider’s records are complete or whether money actually moved.</p>
+<h3>How was this made?</h3>
+<p>All 14 examples were designed in advance. The results were recorded from a Python comparison. Choosing an example displays that saved result. These examples do not measure accuracy on real orders.</p>
+</details>
+</main>
+<footer><span>Fictional records · 8 Dec 2026</span><span class="version">Replay v1.0</span></footer>
+</body></html>

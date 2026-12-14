@@ -173,6 +173,8 @@
       <article id="agency" aria-labelledby="case-heading">
         <nav class="bar" aria-label="Sample navigation">
           <a href="../">← Agent Commerce Guard</a>
+          <a href="../replay/">Replay the $18 payment</a>
+          <a href="#switch">Free Node example</a>
           <a href="#package">Skip to package proof ↓</a>
         </nav>
         <h1 id="case-heading">Was the archive read allowed?</h1>
@@ -347,12 +349,29 @@
         })();
       </script>
 
+      <section id="switch" aria-labelledby="switch-title">
+        <h2 id="switch-title">Spot the Switch · Free Node example</h2>
+        <p>The first total is $20 either way. Compare the billing frequency a shopper chose with the cart and a linked store record. Try the <a href="../check/">interactive order</a> or change the fictional records locally.</p>
+        <p>Unzip, then run <code>node compare.mjs</code> with Node.js 20 or newer. P2 flags monthly billing. P3 holds a missing reply. P4 matches after a new choice. Run <code>node compare.mjs fresh.json</code> for three more cases.</p>
+        <p>Import <code>compareOrder</code> from <code>billing.mjs</code> to reuse the comparison. Supply the current choice and verify order linkage yourself. It compares frequency only. Check the merchant’s order history before retrying.</p>
+        <div class="actions"><a class="button primary" href="./spot-the-switch.zip" download>Download Spot the Switch · ZIP</a>
+          <a class="button" href="../replay/">Try the $18 receipt replay</a></div>
+      </section>
       <h2 id="package">What the 1 USDC download includes</h2>
       <p>
         Version 0.1.0 runs locally on Node.js 20 or newer. The commercial evaluation license covers one machine.
         The shopping check and archive replay are separate, free browser examples.
         No human review, order monitoring or checkout blocking is included.
+        <strong>Before buying.</strong> Version 0.1.0 can treat “approved” in a description as permission even when the approval field is false. It does not compare billing frequency or reconcile receipts. Verify consent separately. <a href="#update">Get the free policy fix</a>. <a href="#switch">Use the free example for billing frequency</a>.
       </p>
+      <section id="update" aria-labelledby="update-title">
+        <h3 id="update-title">Already have 0.1.0?</h3>
+        <p><a href="./policy-update-0.1.1.zip" download>Download the free policy update 0.1.1 · ZIP</a>. It gives explicit refusals priority over wording. Spending needs a true approval field. Verify consent before setting it. Move past amounts into <code>reference</code> and leave new costs at the top level.</p>
+        <p>Unzip separately. From the original toolkit folder, use Node 20+ and the path to the extracted script.</p>
+        <pre tabindex="0" aria-label="Check and apply the policy update"><code>node "/path/to/update.mjs" --check
+node "/path/to/update.mjs" --apply</code></pre>
+        <p>Use <code>--undo</code> to restore the saved policy. Only the matching policy changes. The archive, license and receipt stay at 0.1.0. The free replay and billing examples run separately.</p>
+      </section>
       <div class="actions">
         <a class="button primary" href="https://agent-commerce-guard.vercel.app/pay">Unlock for 1 USDC</a>
         <a class="button" href="../sample-report.md">Full Sample</a>

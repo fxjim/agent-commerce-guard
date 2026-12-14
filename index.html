@@ -191,6 +191,11 @@
       @media (max-width: 980px) {
         h1 { font-size: clamp(34px, 9vw, 64px); }
       }
+      .replayLink { display:grid; gap:7px; background:#103d38; color:#fff; padding:20px; margin:18px 0; text-decoration:none; border-radius:14px; line-height:1.38; }
+      .replayLink strong { font-size:clamp(22px,3vw,30px); line-height:1.12; }
+      .replayLink b { color:#bff6ce; text-decoration:underline; text-underline-offset:4px; }
+      .replayLink:focus-visible { outline:3px solid #a3470e; outline-offset:4px; }
+      .hero a:not(.button):not(.replayLink) { color:#105b50; text-underline-offset:3px; }
     </style>
   </head>
   <body>
@@ -198,8 +203,13 @@
       <div class="hero">
         <div>
           <h1>Agent Commerce Guard</h1>
+          <a class="replayLink" href="./replay/">
+            <strong>Did the agent pay twice?</strong>
+            <span>One $18 order. Two reports. Change one number and see what it proves.</span>
+            <b>Try the free receipt replay →</b>
+          </a>
           <p><a class="button primary" href="./check/">Check my AI purchase →</a></p>
-          <p><strong>$20 once became $20 every month.</strong> Try the example or compare your own order in your browser. Free, with no sign-in.</p>
+          <p><strong>$20 once became $20 every month.</strong> Try the free shopper comparison in your browser or <a href="./sample/#switch">run Spot the Switch with Node</a>.</p>
           <p>Use your own cart or receipt. If the store hasn’t replied, check its order history before trying again.</p>
           <div class="agency">
             <h2>The read succeeded. Was it allowed?</h2>
@@ -209,6 +219,7 @@
           <h2>Local developer toolkit · 1 USDC</h2>
           <p>The Base pass buys a download for one machine. Evaluate proposed actions, scan files and copy starter templates with the <a href="./sample/#package">three package commands</a>. Includes a local HTTP evaluator and a guardrail skill.</p>
           <p>The browser examples and hosted evaluator are separate. The toolkit gives advice only. It cannot verify consent, monitor orders or block checkout. No human review is included.</p>
+          <p><strong>Before buying.</strong> Version 0.1.0 can treat “approved” in a description as permission even when the approval field is false. It does not compare billing frequency or reconcile receipts. Verify consent separately. <a href="./sample/#update">Get the free policy fix</a>.</p>
           <div class="actions">
             <a class="button primary" href="https://agent-commerce-guard.vercel.app/#demo">Try Free Evaluator</a>
             <a class="button" href="./sample/">Preview Package</a>

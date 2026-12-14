@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rsMmbqGmbQiNfsly4gw4m1s2xjJTEeeUdHrtwYBP+Kk='; style-src 'sha256-wFXgUkXM4GGe9WjuTx3g/9vgkuVQpV9KzxD7hTqpvdQ='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rsMmbqGmbQiNfsly4gw4m1s2xjJTEeeUdHrtwYBP+Kk='; style-src 'sha256-nSYyTPyRQXTjdtqzqumjn6djdDX2zRBpSkfEvRXqZ2U='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8f7f1">
 <title>$20 once became $20 every month | Agent Commerce Guard</title>
@@ -189,6 +189,9 @@ footer span{width:100%}.timeline b{font-size:.98em}
 #before{font-size:16px;margin:12px 0 18px;color:var(--ink)}
 #linked[aria-invalid=true]{outline:2px solid var(--red)}
 @media(max-width:365px){#trace{font-size:13px}}
+.moreChecks{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;margin-top:12px;font-size:15px;font-weight:650}
+.moreChecks a{color:#14584d;text-decoration:underline;text-underline-offset:4px;padding:5px 0}
+@media(max-width:535px){.moreChecks{font-size:14px;margin-top:6px;gap:2px 16px}}
 </style>
 </head>
 <body>
@@ -202,6 +205,7 @@ footer span{width:100%}.timeline b{font-size:.98em}
 <div class="eyebrow"><span class="dot"></span> Fictional AI purchase <a class="mini" href="#agency">For agencies ↘</a></div>
 <h1 id="title">Same price.<br><em id="twist">Different deal.</em></h1>
 <p class="lead" id="line">You approved <strong>$20 once.</strong> Your AI requested <strong>$20 every month.</strong> The first total still matches.</p>
+<div class="moreChecks"><a href="../replay/">Replay an $18 payment →</a><a href="../sample/#switch">Free Node example</a></div>
 </div>
 <div class="chooser">
 <div class="labelrow"><span id="change">Change the example</span><button id="reset" type="button" disabled><span aria-hidden="true">↺</span> Reset</button></div>
@@ -291,7 +295,7 @@ footer span{width:100%}.timeline b{font-size:.98em}
 </div>
 </section>
 </main>
-<footer class="wrap"><span>Agent Commerce Guard</span><a href="../sample/#agency">Earlier agency example</a><a href="#example">Back to example ↑</a></footer>
+<footer class="wrap"><span>Agent Commerce Guard</span><a href="../sample/#package">Developer toolkit · 1 USDC</a><a href="../sample/#agency">Earlier agency example</a><a href="#example">Back to example ↑</a></footer>
 <script>'use strict';
 /* Two descriptions supplied by the visitor. No order APIs or account access. */
 const cycles = {once:'once',month:'every month',year:'every year'};

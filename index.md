@@ -1,6 +1,19 @@
 # Agent Commerce Guard
 
-Agent Commerce Guard is a 1 USDC Base launch pass for AI-agent commerce approval gates.
+**[Did the agent pay twice? Try the $18 receipt replay](https://fxjim.github.io/agent-commerce-guard/replay/)**
+
+One fictional payment was authorized. Two identical reports count once. Change the second instruction number and the reports describe two transfers. With no reports the outcome is unknown. The page displays recorded results from 14 designed examples. The source, consent and completeness of the records are assumed. No money moves.
+
+- [Download the Python checker and all 14 inputs](https://fxjim.github.io/agent-commerce-guard/replay/payment-replay.zip). Extract and run `python3 check_payment.py` in that folder. Inspect `payment-cases.json`. No packages required.
+- [Spot the Switch](https://fxjim.github.io/agent-commerce-guard/sample/#switch) compares a one-time choice with monthly billing. [Download the free Node example](https://fxjim.github.io/agent-commerce-guard/sample/spot-the-switch.zip), extract it and run `node compare.mjs` with Node 20+. Import `compareOrder` from `billing.mjs` for reuse. Supply the current choice and verify which order the receipt belongs to. Missing evidence stays unknown.
+
+Both examples are free and independent of the developer download.
+
+> **Before buying v0.1.0.** Version 0.1.0 can treat “approved” in a description as permission even when the approval field is false. It does not compare billing frequency or reconcile receipts. Verify consent separately. The hosted rules and the free examples are separate from this download.
+
+[Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) for the original 0.1.0 toolkit. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
+
+Guard evaluates proposed actions. Your software must verify approval and enforce decisions.
 
 Use it before an autonomous agent spends money, calls x402 services, deploys publicly, launches tokens, posts socially, edits billing or production state, runs destructive commands, or touches credentials.
 

@@ -1,5 +1,18 @@
 # Agent Commerce Guard
 
+**[Did the agent pay twice? Try the $18 receipt replay](https://fxjim.github.io/agent-commerce-guard/replay/)**
+
+One fictional payment was authorized. Two identical reports count once. Change the second instruction number and the reports describe two transfers. With no reports the outcome is unknown. The page displays recorded results from 14 designed examples. The source, consent and completeness of the records are assumed. No money moves.
+
+- [Download the Python checker and all 14 inputs](https://fxjim.github.io/agent-commerce-guard/replay/payment-replay.zip). Extract and run `python3 check_payment.py` in that folder. Inspect `payment-cases.json`. No packages required.
+- [Spot the Switch](https://fxjim.github.io/agent-commerce-guard/sample/#switch) compares a one-time choice with monthly billing. [Download the free Node example](https://fxjim.github.io/agent-commerce-guard/sample/spot-the-switch.zip), extract it and run `node compare.mjs` with Node 20+. Import `compareOrder` from `billing.mjs` for reuse. Supply the current choice and verify which order the receipt belongs to. Missing evidence stays unknown.
+
+Both examples are free and independent of the developer download.
+
+> **Before buying v0.1.0.** Version 0.1.0 can treat “approved” in a description as permission even when the approval field is false. It does not compare billing frequency or reconcile receipts. Verify consent separately. The hosted rules and the free examples are separate from this download.
+
+[Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) for the original 0.1.0 toolkit. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
+
 Check a proposed AI action before your workflow runs it. Guard returns **allow**, **review** or **deny**. Your software must enforce that result and verify permission.
 
 In the [free hosted demo](https://agent-commerce-guard.vercel.app/#demo), choose **Production deploy** and **Evaluate**. Use fictional data only. The example says the release is approved. Guard still returns **review**. Your team must check who authorized the release before it proceeds.
@@ -35,12 +48,27 @@ in the current URL so a refresh resumes verification instead of losing the
 unlock path.
 
 The public package proof shows the exact CLI report format and file inventory
-before payment. Canonical tests compare the samples to the current policy
-engine and verify each advertised file against the paid tarball:
+before payment. Regression tests compare the samples to the archived 0.1.0
+evaluator and the current engine and verify each advertised file against the paid tarball:
 
 - https://agent-commerce-guard.vercel.app/sample-report
 - https://agent-commerce-guard.vercel.app/sample-report.json
 - https://fxjim.github.io/agent-commerce-guard/sample/
+
+## Financial approval and migration
+
+For the updated hosted evaluator or local policy 0.1.1, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
+
+Keep actual commitments in top-level `amountUsd` and `budgetUsd`. Either positive value declares financial exposure even in a mixed task. Keep past figures in a separate `reference` object, which is context only. It cannot approve or offset an actual cost. Financial action words can also trigger review. Never move a real expense into history.
+
+```json
+[
+  {"id":"past","action":"Inspect last quarter’s budget.","readOnly":true,"approved":false,"reference":{"budgetUsd":50}},
+  {"id":"new","action":"Buy strings.","amountUsd":20,"approved":false,"description":"Previous order approved."}
+]
+```
+
+The first is read-only history. The second requires denial. Check your manifests before relying on the result. A newly denied step can stop a workflow that previously continued on review. Use `fail-on: review` to pause on either review or deny. Keep private information off hosted routes.
 
 ## First offline report
 
