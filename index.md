@@ -9,9 +9,9 @@ One fictional payment was authorized. Two identical reports count once. Change t
 
 Both examples are free and independent of the developer download.
 
-> **Before buying v0.1.0.** Version 0.1.0 can treat “approved” in a description as permission even when the approval field is false. It does not compare billing frequency or reconcile receipts. Verify consent separately. The hosted rules and the free examples are separate from this download.
+> **Toolkit 0.1.1 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
 
-[Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) for the original 0.1.0 toolkit. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
+**Only for previously extracted 0.1.0 copies.** [Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) works on the original files. Skip this step for 0.1.1. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
 
 Guard evaluates proposed actions. Your software must verify approval and enforce decisions.
 
@@ -122,4 +122,4 @@ Both paid x402 endpoints return Base-mainnet `exact` payment requirements for `1
 - Launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1
 - Launch discussion: https://github.com/fxjim/agent-commerce-guard/discussions/2
 - GitHub profile launch links: https://github.com/fxjim/fxjim
-- Current paid package shasum: `c67fb09bd83da591c58ae5fae002a6a59557fc97`
+- Current paid package shasum: `230224dabc6f07e27f8ba40fd538e837ef37626f`

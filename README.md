@@ -9,9 +9,9 @@ One fictional payment was authorized. Two identical reports count once. Change t
 
 Both examples are free and independent of the developer download.
 
-> **Before buying v0.1.0.** Version 0.1.0 can treat “approved” in a description as permission even when the approval field is false. It does not compare billing frequency or reconcile receipts. Verify consent separately. The hosted rules and the free examples are separate from this download.
+> **Toolkit 0.1.1 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
 
-[Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) for the original 0.1.0 toolkit. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
+**Only for previously extracted 0.1.0 copies.** [Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) works on the original files. Skip this step for 0.1.1. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
 
 Check a proposed AI action before your workflow runs it. Guard returns **allow**, **review** or **deny**. Your software must enforce that result and verify permission.
 
@@ -48,7 +48,7 @@ in the current URL so a refresh resumes verification instead of losing the
 unlock path.
 
 The public package proof shows the exact CLI report format and file inventory
-before payment. Regression tests compare the samples to the archived 0.1.0
+before payment. Regression tests compare the samples to the released 0.1.1
 evaluator and the current engine and verify each advertised file against the paid tarball:
 
 - https://agent-commerce-guard.vercel.app/sample-report
@@ -57,7 +57,7 @@ evaluator and the current engine and verify each advertised file against the pai
 
 ## Financial approval and migration
 
-For the updated hosted evaluator or local policy 0.1.1, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
+For the hosted evaluator or toolkit 0.1.1, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
 
 Keep actual commitments in top-level `amountUsd` and `budgetUsd`. Either positive value declares financial exposure even in a mixed task. Keep past figures in a separate `reference` object, which is context only. It cannot approve or offset an actual cost. Financial action words can also trigger review. Never move a real expense into history.
 
@@ -72,9 +72,9 @@ The first is read-only history. The second requires denial. Check your manifests
 
 ## First offline report
 
-Unpack `agent-commerce-guard-0.1.0.tgz` in a fresh folder. Open a terminal
+Unpack `agent-commerce-guard-0.1.1.tgz` in a fresh folder. Open a terminal
 in the extracted `package` folder containing `bin` and `examples`.
-With Node.js 20 or newer, skip the archive’s npm steps for this sample.
+With Node.js 20 or newer, run this sample offline without installing dependencies.
 
 ```sh
 node bin/agent-commerce-guard.js evaluate examples/actions.json --format md
@@ -323,11 +323,11 @@ The launch pass is available for `1 USDC` on Base.
 - Pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1
 - Public launch discussion: https://github.com/fxjim/agent-commerce-guard/discussions/2
 - Package unlock: pay with Base Account or a browser wallet, or paste the Base transaction hash after manual payment.
-- Current paid package shasum: `c67fb09bd83da591c58ae5fae002a6a59557fc97`
+- Current paid package shasum: `230224dabc6f07e27f8ba40fd538e837ef37626f`
 
 ## What It Includes
 
-**Local download · v0.1.0** (Node.js 20 or newer, one-machine evaluation license)
+**Local download · v0.1.1** (Node.js 20 or newer, one-machine evaluation license)
 
 - `acg evaluate` checks proposed actions, `acg scan` flags matching text in files and `acg init` copies starter files.
 - Agent skill for Codex, Claude, and OpenClaw-style workflows.
