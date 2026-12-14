@@ -222,7 +222,7 @@
             <button type="button" id="save">Save example JSON ↓</button>
           </div>
         </div>
-        <p class="note">These are recorded Guard reviews of fictional events. Each replay starts its own clock. The examples show selected fields and assume the supplied verification flags. They cannot authenticate a source, prove a complete log or stop a live action. The package preview below is separate.</p>
+        <p class="note">These are recorded Guard reviews of fictional events. Each replay starts its own clock. The examples show selected fields and assume the supplied verification flags. They cannot authenticate a source, prove a complete log or stop a live action. This browser replay is separate from the downloadable toolkit.</p>
       </article>
       <script type="application/json" id="examples">
       {
@@ -347,11 +347,11 @@
         })();
       </script>
 
-      <h2 id="package">Package proof</h2>
+      <h2 id="package">What the 1 USDC download includes</h2>
       <p>
-        Preview the CLI decision format and buyer-relevant archive contents before paying.
-        The canonical product tests compare these samples to the current evaluator and verify
-        every advertised file against the paid tarball.
+        Version 0.1.0 runs locally on Node.js 20 or newer. The commercial evaluation license covers one machine.
+        The shopping check and archive replay are separate, free browser examples.
+        No human review, order monitoring or checkout blocking is included.
       </p>
       <div class="actions">
         <a class="button primary" href="https://agent-commerce-guard.vercel.app/pay">Unlock for 1 USDC</a>
@@ -363,13 +363,13 @@
 
       <section class="proof">
         <div>
-          <h2>What unlocks</h2>
+          <h2>Three local commands</h2>
           <ul>
-            <li>CLI evaluation, repository scanning, and local HTTP evaluation</li>
-            <li>Policy engine with allow, review, and deny decisions</li>
-            <li>Action manifest, policy, approval-log, and launch-checklist templates</li>
-            <li>Installable guardrail skill plus commercial evaluation license</li>
+            <li><code>acg evaluate</code> reads proposed actions from JSON and reports allow, review or deny. Your workflow decides how to respond.</li>
+            <li><code>acg scan</code> flags text matching rules in supported local files.</li>
+            <li><code>acg init</code> copies the action and policy examples, approval log, launch checklist and guardrail skill.</li>
           </ul>
+          <p>The package also includes a sample action file and a local HTTP evaluator. The report lists evidence to collect. It cannot verify who approved an action or whether it happened.</p>
           <p>
             Artifact SHA-1:
             <code>c67fb09bd83da591c58ae5fae002a6a59557fc97</code>

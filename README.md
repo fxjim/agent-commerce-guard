@@ -1,28 +1,30 @@
 # Agent Commerce Guard
 
-Approval gates and receipts for AI agents that can spend money, sell services, post socially, launch tokens, deploy publicly, or touch wallets.
+Check a proposed AI action before your workflow runs it. Guard returns **allow**, **review** or **deny**. Your software must enforce that result and verify permission.
 
-Agent Commerce Guard is a local-first CLI and skill pack for builders adding x402, ACP, wallets, seller runtimes, paid APIs, or social integrations to autonomous agents.
+In the [free hosted demo](https://agent-commerce-guard.vercel.app/#demo), choose **Production deploy** and **Evaluate**. Use fictional data only. The example says the release is approved. Guard still returns **review**. Your team must check who authorized the release before it proceeds.
 
-![Agent Commerce Guard preview](https://agent-commerce-guard.vercel.app/og-image.png)
+[Compare a purchase in your browser](https://fxjim.github.io/agent-commerce-guard/check/) with terms you enter yourself. Check the merchant’s own order history if a receipt is missing.
+
+[![Free fictional purchase comparison. The first $20 total matches, but the order renews monthly.](https://fxjim.github.io/agent-commerce-guard/check/preview.png)](https://fxjim.github.io/agent-commerce-guard/check/)
 
 [![GitHub Action smoke](https://github.com/fxjim/agent-commerce-guard/actions/workflows/action-smoke.yml/badge.svg)](https://github.com/fxjim/agent-commerce-guard/actions/workflows/action-smoke.yml)
 [![Agent Skills installs](https://www.skills.sh/b/fxjim/agent-commerce-guard)](https://www.skills.sh/fxjim/agent-commerce-guard/buy-agent-commerce-guard)
 
 [Try the free evaluator](https://agent-commerce-guard.vercel.app/#demo) |
-[Preview the paid package](https://fxjim.github.io/agent-commerce-guard/sample/) |
+[Preview the local toolkit](https://fxjim.github.io/agent-commerce-guard/sample/#package) |
 [Add the GitHub Action](#github-action) |
 [Buy the private package for 1 USDC](https://agent-commerce-guard.vercel.app/pay) |
 [Get support](https://github.com/fxjim/agent-commerce-guard/issues/1)
 
-The live evaluator includes one-click presets for wallet spend, production
-deploys, token launches, and marketplace jobs, so each decision path can be
-tested without writing a manifest first.
+The hosted demo sends your examples to a server.
+The 1 USDC download includes the local tools below. The separate paid x402
+API evaluates submitted actions. Neither route monitors orders or blocks checkout.
 
 | | Free hosted preflight | Private local package |
 | --- | --- | --- |
 | Best for | Public CI action manifests | Private or sensitive agent workflows |
-| Execution | Hosted evaluator, up to 5 actions / 20 KB | Local CLI, HTTP evaluator, skills, policies, and templates |
+| Execution | Hosted evaluator, up to 5 actions / 20 KB | Local commands, HTTP evaluator, policy engine, skill and templates |
 | Price | Free | 1 USDC on Base |
 
 The checkout links to the full sample report, Base MCP purchase recipe, and
@@ -40,6 +42,21 @@ engine and verify each advertised file against the paid tarball:
 - https://agent-commerce-guard.vercel.app/sample-report.json
 - https://fxjim.github.io/agent-commerce-guard/sample/
 
+## First offline report
+
+Unpack `agent-commerce-guard-0.1.0.tgz` in a fresh folder. Open a terminal
+in the extracted `package` folder containing `bin` and `examples`.
+With Node.js 20 or newer, skip the archive’s npm steps for this sample.
+
+```sh
+node bin/agent-commerce-guard.js evaluate examples/actions.json --format md
+```
+
+Expect `Summary: 2 allow, 0 review, 2 deny.` [Compare the sample report](./sample-report.md).
+This command only prints a report. It exits successfully even with two denials.
+Your workflow must verify approval and enforce the decisions. The separate
+x402 handlers need additional packages.
+
 ## Install The Free Evaluator Skill
 
 Install a non-executing preflight workflow for public, non-sensitive action
@@ -49,9 +66,7 @@ manifests:
 npx skills add https://github.com/fxjim/agent-commerce-guard --skill try-agent-commerce-guard
 ```
 
-The skill enforces the hosted-data boundary, evaluates at most five actions and
-20 KB through the free endpoint, and hands private workflows to the paid local
-package without initiating a payment.
+The skill instructs the agent to send only non-sensitive examples to the free endpoint (up to five actions and 20 KB) and to keep private work local.
 
 ## GitHub Copilot Plugin
 
@@ -146,14 +161,28 @@ payment.
 
 ## GitHub Action
 
-Run the free hosted policy preflight in an `ubuntu-latest` workflow:
+For **Production deploy**, put this step after checkout in an
+`ubuntu-latest` job. It sends the manifest to a public evaluator.
+Keep private data local. Save a non-sensitive manifest as
+`agent-commerce-actions.json` in your repository root.
 
 ```yaml
 - uses: fxjim/agent-commerce-guard@v1
   with:
     manifest: agent-commerce-actions.json
-    fail-on: deny
+    fail-on: review
 ```
+
+- `review` fails the step on **review** or **deny**. The deployment example
+  returns **review** even with `approved: true`.
+- `deny` fails on **deny** and lets **review** pass. This is the default
+  and the [example workflow](./examples/github-actions/workflow.yml) setting.
+- `never` reports all three decisions without failing on them.
+
+Invalid input or an evaluator outage can still fail any mode. Require this
+check to pass before deployment. A release owner must verify permission
+for the exact change and target and handle exceptions separately.
+The local `evaluate` command only prints a report.
 
 The manifest may be a single action, an action array, or an object with an
 `actions` array. The Action sends at most five actions and 20 KB to the public
@@ -259,7 +288,7 @@ The launch pass is available for `1 USDC` on Base.
 - GitHub Pages well-known singular agent manifest: https://fxjim.github.io/agent-commerce-guard/.well-known/agent.json
 - GitHub Pages well-known purchase guide: https://fxjim.github.io/agent-commerce-guard/.well-known/purchase.json
 - GitHub Pages sitemap: https://fxjim.github.io/agent-commerce-guard/sitemap.xml
-- Social preview image: https://agent-commerce-guard.vercel.app/og-image.png
+- Social preview image: https://fxjim.github.io/agent-commerce-guard/check/preview.png
 - Robots/sitemap discovery: https://agent-commerce-guard.vercel.app/robots.txt
 - Hosted demo: https://agent-commerce-guard.vercel.app/api/demo-evaluate
 - Free GitHub Action: ./action.yml
@@ -270,11 +299,16 @@ The launch pass is available for `1 USDC` on Base.
 
 ## What It Includes
 
-- CLI policy engine.
-- Agent skill pack for Codex, Claude, and OpenClaw-style workflows.
+**Local download · v0.1.0** (Node.js 20 or newer, one-machine evaluation license)
+
+- `acg evaluate` checks proposed actions, `acg scan` flags matching text in files and `acg init` copies starter files.
+- Agent skill for Codex, Claude, and OpenClaw-style workflows.
 - Approval log and launch checklist templates.
 - Action manifest examples.
 - Local HTTP evaluator.
+
+**Separate services, integrations and public resources**
+
 - Vercel-gated download flow.
 - Hosted demo endpoint that returns sanitized decisions without echoing submitted action text.
 - One-click hosted demo presets for wallet spend, production deploys, token launches, and marketplace jobs.
@@ -305,7 +339,7 @@ The launch pass is available for `1 USDC` on Base.
 
 ## Why It Exists
 
-Agent commerce is moving faster than agent governance. This tool blocks or escalates actions that cross financial, production, social, token, or credential boundaries until there is explicit evidence and approval.
+A policy report lists evidence to check. An approval field alone cannot prove a person agreed. You can configure the GitHub Action to fail a check. Your release workflow decides whether that failure stops deployment.
 
 ## Agent Buyer Flow
 
