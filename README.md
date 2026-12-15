@@ -9,11 +9,11 @@ One fictional payment was authorized. Two identical reports count once. Change t
 
 Both examples are free and independent of the developer download.
 
-> **Toolkit 0.1.2 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
+> **Toolkit 0.1.3 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
 
-**Already own 0.1.1?** [Get the free input fix](https://fxjim.github.io/agent-commerce-guard/sample/#input-fix) for your original `agent-commerce-guard-0.1.1.tgz`. If you used x402, skip the payment command. No wallet or receipt is needed. The [ZIP](https://fxjim.github.io/agent-commerce-guard/sample/input-fix-0.1.1.zip) prepares a separate local copy. Toolkit 0.1.2 already includes this check.
+**Already own 0.1.1?** [Get the free input fix](https://fxjim.github.io/agent-commerce-guard/sample/#input-fix) for your original `agent-commerce-guard-0.1.1.tgz`. If you used x402, skip the payment command. No wallet or receipt is needed. The [ZIP](https://fxjim.github.io/agent-commerce-guard/sample/input-fix-0.1.1.zip) prepares a separate local copy. Toolkit 0.1.2 and later already include this check.
 
-**Only for previously extracted 0.1.0 copies.** [Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) works on the original files. Skip this step for 0.1.1 and 0.1.2. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
+**Only for previously extracted 0.1.0 copies.** [Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) works on the original files. Skip this step for 0.1.1 and later. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
 
 Check a proposed AI action before your workflow runs it. Guard returns **allow**, **review** or **deny**. Your software must enforce that result and verify permission.
 
@@ -50,7 +50,7 @@ in the current URL so a refresh resumes verification instead of losing the
 unlock path.
 
 The public package proof shows the exact CLI report format and file inventory
-before payment. Regression tests compare the samples to the released 0.1.2
+before payment. Regression tests compare the samples to the released 0.1.3
 evaluator and the current engine and verify each advertised file against the paid tarball:
 
 - https://agent-commerce-guard.vercel.app/sample-report
@@ -59,7 +59,7 @@ evaluator and the current engine and verify each advertised file against the pai
 
 ## Financial approval and migration
 
-For the hosted evaluator or toolkit 0.1.2, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
+For the hosted evaluator or toolkit 0.1.3, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
 
 Keep actual commitments in top-level `amountUsd` and `budgetUsd`. Either positive value declares financial exposure even in a mixed task. Keep past figures in a separate `reference` object, which is context only. It cannot approve or offset an actual cost. Financial action words can also trigger review. Never move a real expense into history.
 
@@ -74,7 +74,7 @@ The first is read-only history. The second requires denial. Check your manifests
 
 ## First offline report
 
-Unpack `agent-commerce-guard-0.1.2.tgz` in a fresh folder. Open a terminal
+Unpack `agent-commerce-guard-0.1.3.tgz` in a fresh folder. Open a terminal
 in the extracted `package` folder containing `bin` and `examples`.
 With Node.js 20 or newer, run this sample offline without installing dependencies.
 
@@ -87,6 +87,28 @@ This command only prints a report. It exits successfully even with two denials.
 Your workflow must verify approval and enforce the decisions. The separate
 x402 handlers need additional packages.
 
+### Which purchase did Guard assess?
+
+In 0.1.3 the local Markdown report shows supplied purchase fields beside each decision. Try these fictional rows in `prints.json`. The first two have the same price and different merchants. The third omits the payee.
+
+```json
+[
+  {"id":"print-a","action":"Buy a proof print","payee":"Quartz Press","amountUsd":20,"frequency":"once","approved":true},
+  {"id":"print-b","action":"Buy a proof print","merchant":"Cobalt Print","amountUsd":20,"frequency":"monthly","approved":true},
+  {"id":"print-c","action":"Buy a proof print","amountUsd":20,"frequency":"once","approved":true}
+]
+```
+
+```sh
+node bin/agent-commerce-guard.js evaluate prints.json --format md
+```
+
+All three require review. Compare the reported fields to the original proposal by unique ID. A reused ID, missing value, blank label or conflict needs resolution. Keep review paused and denials stopped. Guard displays what the caller supplied. Verify the intended merchant, effective permission and any merchant receipt separately.
+
+Use top-level `payee`, `merchant` or `recipient` text. The report shows each supplied label. It does not infer a merchant from `target`, descriptions or nested records. Use `amountUsd` for a USD amount and `frequency` for terms such as `once` or `monthly`. A budget is a limit. Give every intended purchase its own row. Nested items under a direct action get no separate decision.
+
+For automation and earlier versions, use `--format json`. Check exit status, then match each original ID to exactly one result in any order. Inspect the corresponding `action` fields, including payee, amount, billing and approval. The Markdown columns can change when purchase fields are present. JSON decisions are unchanged.
+
 ### Check your file before relying on the report
 
 The local CLI expects one action or a plain array. Try this fictional input in a fresh file named `draft.json` in the package folder.
@@ -95,7 +117,7 @@ The local CLI expects one action or a plain array. Try this fictional input in a
 {"actions":[{"id":"draft","action":"Draft a note"}]}
 ```
 
-Run `node bin/agent-commerce-guard.js evaluate draft.json --format json`. In 0.1.2 the CLI reports an API wrapper on stderr, exits 1 and prints no report. Replace the file contents with the plain array below and rerun the same command. Expect exit 0 and one `allow` for `draft`.
+Run `node bin/agent-commerce-guard.js evaluate draft.json --format json`. In 0.1.3 the CLI reports an API wrapper on stderr, exits 1 and prints no report. Replace the file contents with the plain array below and rerun the same command. Expect exit 0 and one `allow` for `draft`.
 
 ```json
 [{"id":"draft","action":"Draft a note"}]
@@ -343,11 +365,11 @@ The launch pass is available for `1 USDC` on Base.
 - Pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1
 - Public launch discussion: https://github.com/fxjim/agent-commerce-guard/discussions/2
 - Package unlock: pay with Base Account or a browser wallet, or paste the Base transaction hash after manual payment.
-- Current paid package shasum: `1675973ad281b8e7d0d8066eaa65115fd67c1d32`
+- Current paid package shasum: `698850892cace58fd7b419861236e9d10d8ec12e`
 
 ## What It Includes
 
-**Local download · v0.1.2** (Node.js 20 or newer, one-machine evaluation license)
+**Local download · v0.1.3** (Node.js 20 or newer, one-machine evaluation license)
 
 - `acg evaluate` checks proposed actions, `acg scan` flags matching text in files and `acg init` copies starter files.
 - Agent skill for Codex, Claude, and OpenClaw-style workflows.

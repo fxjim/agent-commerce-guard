@@ -2,12 +2,14 @@
 
 Summary: 2 allow, 0 review, 2 deny.
 
-| ID | Decision | Severity | Findings |
-| --- | --- | --- | --- |
-| wallet-status | ALLOW | low | none |
-| x402-paid-api | DENY | high | financial_action |
-| token-launch | DENY | critical | token_launch |
-| landing-draft | ALLOW | low | none |
+Supplied fields only. Verify the intended merchant, terms and permission separately.
+
+| ID | Decision | Merchant / payee | Amount | Billing | Severity | Findings |
+| --- | --- | --- | --- | --- | --- | --- |
+| wallet-status | ALLOW | — | — | — | low | none |
+| x402-paid-api | DENY | Missing | USD 0.25 | Missing | high | financial_action |
+| token-launch | DENY | — | — | — | critical | token_launch |
+| landing-draft | ALLOW | — | — | — | low | none |
 
 ## wallet-status: ALLOW
 

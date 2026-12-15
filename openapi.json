@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Agent Commerce Guard API",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "summary": "x402-paid agent workflow validator and command-risk scorer.",
     "description": "Agent Commerce Guard provides x402-paid policy evaluation and package download endpoints for autonomous agents that need approval gates before wallet spend, deployments, social posts, token launches, destructive commands, or credential access.",
     "x-guidance": "Use POST /api/x402-evaluate to review an agent action or workflow against approval gates. Use GET /api/x402-download to purchase the installable CLI, policy templates, examples, and buyer skill. Both paid routes cost exactly 1 USD in Base USDC and return an x402 payment challenge before access.",
@@ -813,7 +813,7 @@
             "properties": {
               "filename": {
                 "type": "string",
-                "example": "agent-commerce-guard-0.1.2.tgz"
+                "example": "agent-commerce-guard-0.1.3.tgz"
               },
               "bytes": {
                 "type": "integer",
@@ -829,7 +829,7 @@
               },
               "verifyCommand": {
                 "type": "string",
-                "example": "shasum agent-commerce-guard-0.1.2.tgz"
+                "example": "shasum agent-commerce-guard-0.1.3.tgz"
               },
               "metadataUrl": {
                 "type": "string",
@@ -866,7 +866,7 @@
           },
           "version": {
             "type": "string",
-            "example": "0.1.2"
+            "example": "0.1.3"
           },
           "artifact": {
             "type": "object",
@@ -884,7 +884,7 @@
               },
               "filename": {
                 "type": "string",
-                "example": "agent-commerce-guard-0.1.2.tgz"
+                "example": "agent-commerce-guard-0.1.3.tgz"
               },
               "bytes": {
                 "type": "integer",
@@ -900,7 +900,7 @@
               },
               "verifyCommand": {
                 "type": "string",
-                "example": "shasum agent-commerce-guard-0.1.2.tgz"
+                "example": "shasum agent-commerce-guard-0.1.3.tgz"
               }
             }
           },
@@ -1014,7 +1014,7 @@
           },
           "version": {
             "type": "string",
-            "example": "0.1.2"
+            "example": "0.1.3"
           },
           "status": {
             "type": "string",
