@@ -196,6 +196,9 @@
       .replayLink b { color:#bff6ce; text-decoration:underline; text-underline-offset:4px; }
       .replayLink:focus-visible { outline:3px solid #a3470e; outline-offset:4px; }
       .hero a:not(.button):not(.replayLink) { color:#105b50; text-underline-offset:3px; }
+      .input-recovery { display:block; margin:16px 0; padding:12px 15px; border-radius:9px; background:#e5f4ec; border:1px solid #b1d8c3; color:#143d33; font-size:16px; line-height:1.45; overflow-wrap:anywhere; }
+      .input-recovery a { color:#085342; font-weight:700; text-underline-offset:3px; }
+      .input-recovery a:focus-visible { outline:3px solid #633091; outline-offset:3px; }
     </style>
   </head>
   <body>
@@ -208,6 +211,7 @@
             <span>One $18 order. Two reports. Change one number and see what it proves.</span>
             <b>Try the free receipt replay →</b>
           </a>
+          <div class="input-recovery">Own 0.1.1? <a href="./sample/#input-fix">Get the free input fix</a> with your original archive. Paid via x402? Skip the payment command.</div>
           <p><a class="button primary" href="./check/">Check my AI purchase →</a></p>
           <p><strong>$20 once became $20 every month.</strong> Try the free shopper comparison in your browser or <a href="./sample/#switch">run Spot the Switch with Node</a>.</p>
           <p>Use your own cart or receipt. If the store hasn’t replied, check its order history before trying again.</p>
@@ -219,7 +223,7 @@
           <h2>Local developer toolkit · 1 USDC</h2>
           <p>The Base pass buys a download for one machine. Evaluate proposed actions, scan files and copy starter templates with the <a href="./sample/#package">three package commands</a>. Includes a local HTTP evaluator and a guardrail skill.</p>
           <p>The browser examples and hosted evaluator are separate. The toolkit gives advice only. It cannot verify consent, monitor orders or block checkout. No human review is included.</p>
-          <p><strong>Toolkit 0.1.2 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="./sample/#update">Older 0.1.0 copies only</a>.</p>
+          <p><strong>Toolkit 0.1.2 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="./sample/#input-fix">Free 0.1.1 input fix</a> · <a href="./sample/#update">Older 0.1.0 copies only</a>.</p>
           <div class="actions">
             <a class="button primary" href="https://agent-commerce-guard.vercel.app/#demo">Try Free Evaluator</a>
             <a class="button" href="./sample/">Preview Package</a>
@@ -241,6 +245,7 @@
       <div class="grid">
         <section>
           <h2>Agent-Native x402</h2>
+          <p>Already paid? <a href="./sample/#input-fix">Fix 0.1.1 for free</a> using the archive you saved.</p>
           <ul>
             <li><a href="https://fxjim.github.io/agent-commerce-guard/.well-known/skills/index.json">Installable buyer skill</a></li>
             <li><code>npx skills add https://fxjim.github.io/agent-commerce-guard --skill buy-agent-commerce-guard</code></li>

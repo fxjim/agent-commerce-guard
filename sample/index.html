@@ -166,6 +166,13 @@
         #agency .files > * { flex-basis: 100%; }
         #agency .intro, #agency #reason { font-size: 16px; }
       }
+      #input-fix { margin:28px 0; scroll-margin-top:14px; background:#fff; border:1px solid #b7d7c9; border-left:5px solid #106b58; padding:clamp(15px,3vw,28px); border-radius:13px; overflow-wrap:anywhere; }
+      #input-fix p { color:#344844; max-width:78ch; margin:10px 0; }
+      #input-fix .button { margin:8px 0; min-height:48px; max-width:100%; }
+      #input-fix summary { cursor:pointer; color:#105745; font-weight:700; padding:10px 0; }
+      #input-fix :focus-visible { outline:3px solid #67349a; outline-offset:3px; }
+      #input-fix pre { padding:13px; font-size:14px; }
+      #input-fix .version { font-size:14px; letter-spacing:.06em; font-weight:750; color:#105745; margin-top:0; }
     </style>
   </head>
   <body>
@@ -176,6 +183,7 @@
           <a href="../replay/">Replay the $18 payment</a>
           <a href="#switch">Free Node example</a>
           <a href="#package">Skip to package proof ↓</a>
+          <a href="#input-fix">Free 0.1.1 input fix</a>
         </nav>
         <h1 id="case-heading">Was the archive read allowed?</h1>
         <p class="intro">In this fictional review, you’re checking an agency’s automation for a client. The archive is a backup for outages only. Compare the original error, a safer retry rule and a new request.</p>
@@ -362,10 +370,37 @@
         Version 0.1.2 runs locally on Node.js 20 or newer. The commercial evaluation license covers one machine.
         The shopping check and archive replay are separate, free browser examples.
         No human review, order monitoring or checkout blocking is included.
-        <strong>Toolkit 0.1.2 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="#update">Older 0.1.0 copies only</a>. <a href="#switch">Use the free example for billing frequency</a>.
+        <strong>Toolkit 0.1.2 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="#input-fix">Free 0.1.1 input fix</a> · <a href="#update">Older 0.1.0 copies only</a>. <a href="#switch">Use the free example for billing frequency</a>.
       </p>
       <p><strong>Checking your first file.</strong> Exit 1 with an API wrapper error means no report was printed. Fix the indicated row and rerun the whole list. A metadata-only <code>actions</code> list can trigger the same error. Keep history under <code>metadata</code>. With direct <code>action</code> or <code>command</code> text, only the outer row is evaluated. Verify every ID and decision, even after exit 0.</p>
-      <p>Using 0.1.0 or 0.1.1? A wrapper may get its own result. Use a plain local file and check the IDs. The older policy update below does not change input handling.</p>
+      <p>Unpatched 0.1.0 and 0.1.1 can give the wrapper its own result. Use plain local actions and verify the IDs.</p>
+      <section id="input-fix" aria-labelledby="fix-title">
+        <p class="version">TOOLKIT 0.1.1 ONLY</p>
+        <h2 id="fix-title">Free input fix for existing buyers</h2>
+        <p><strong>Paid through x402? Skip the payment command.</strong> Use your original <code>agent-commerce-guard-0.1.1.tgz</code>. No second payment, wallet, sign-in or upload.</p>
+        <a class="button primary" href="./input-fix-0.1.1.zip" download>Download free 0.1.1 fix · ZIP</a>
+        <p>The local checker now stops if it recognizes an API wrapper around an action. Previously it could give the wrapper its own result. It prepares a separate 0.1.1 copy. Your installation, license and original file stay unchanged.</p>
+        <p>0.1.2 already includes the check. For 0.1.0, use the <a href="#update">separate policy fix</a>.</p>
+        <details>
+          <summary>Apply the fix offline</summary>
+          <p>Unzip into an empty folder on your licensed machine. Put a copy of the original .tgz file (still compressed) next to <code>local-011.mjs</code>. Use Node.js 20+ and tar. If the archive is missing or the check fails, stop. This ZIP cannot replace a lost download.</p>
+          <p>Run each command from that folder. Only continue after the archive is verified.</p>
+          <pre><code>node local-011.mjs --check agent-commerce-guard-0.1.1.tgz</code></pre>
+          <p>Create the corrected copy.</p>
+          <pre><code>node local-011.mjs --prepare agent-commerce-guard-0.1.1.tgz</code></pre>
+          <p>Use <code>guard-011-local/package</code> for future checks. Keep the original archive for undo.</p>
+        </details>
+        <details>
+          <summary>Check the result and undo</summary>
+          <p>Test the two fictional files from the same folder. This first command should stop at item 2 with exit 1 and no report.</p>
+          <pre><code>node guard-011-local/package/bin/agent-commerce-guard.js evaluate wrapped.json --format json</code></pre>
+          <p>Run the corrected list. Expect exit 0, <code>intro → allow</code> and <code>pass → deny</code>. Check each ID and decision. Your software must enforce the result.</p>
+          <pre><code>node guard-011-local/package/bin/agent-commerce-guard.js evaluate repaired.json --format json</code></pre>
+          <p>Optional undo restores only the original CLI in the separate copy.</p>
+          <pre><code>node local-011.mjs --undo agent-commerce-guard-0.1.1.tgz</code></pre>
+        </details>
+        <details><summary>Verify the ZIP · SHA-256</summary><code>8aeb47dc741db289c22aa08baadc9f0cc51354d78cfacfcbeb36dabda5fa876a</code></details>
+      </section>
       <section id="update" aria-labelledby="update-title">
         <h3 id="update-title">Older 0.1.0 downloads only</h3>
         <p><a href="./policy-update-0.1.1.zip" download>Download the free 0.1.0 policy fix · ZIP</a>. Skip this for toolkit 0.1.1 and 0.1.2. The fix gives explicit refusals priority over wording. Spending needs a true approval field. Verify consent before setting it. Move past amounts into <code>reference</code> and leave new costs at the top level.</p>
