@@ -359,14 +359,16 @@
       </section>
       <h2 id="package">What the 1 USDC download includes</h2>
       <p>
-        Version 0.1.1 runs locally on Node.js 20 or newer. The commercial evaluation license covers one machine.
+        Version 0.1.2 runs locally on Node.js 20 or newer. The commercial evaluation license covers one machine.
         The shopping check and archive replay are separate, free browser examples.
         No human review, order monitoring or checkout blocking is included.
-        <strong>Toolkit 0.1.1 includes the approval fix.</strong> New downloads are ready to run. Verify permission before setting the approval field. Billing and receipt comparisons are separate free examples. <a href="#update">Older 0.1.0 copies only</a>. <a href="#switch">Use the free example for billing frequency</a>.
+        <strong>Toolkit 0.1.2 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="#update">Older 0.1.0 copies only</a>. <a href="#switch">Use the free example for billing frequency</a>.
       </p>
+      <p><strong>Checking your first file.</strong> Exit 1 with an API wrapper error means no report was printed. Fix the indicated row and rerun the whole list. A metadata-only <code>actions</code> list can trigger the same error. Keep history under <code>metadata</code>. With direct <code>action</code> or <code>command</code> text, only the outer row is evaluated. Verify every ID and decision, even after exit 0.</p>
+      <p>Using 0.1.0 or 0.1.1? A wrapper may get its own result. Use a plain local file and check the IDs. The older policy update below does not change input handling.</p>
       <section id="update" aria-labelledby="update-title">
         <h3 id="update-title">Older 0.1.0 downloads only</h3>
-        <p><a href="./policy-update-0.1.1.zip" download>Download the free 0.1.0 policy fix · ZIP</a>. Skip this for toolkit 0.1.1. The fix gives explicit refusals priority over wording. Spending needs a true approval field. Verify consent before setting it. Move past amounts into <code>reference</code> and leave new costs at the top level.</p>
+        <p><a href="./policy-update-0.1.1.zip" download>Download the free 0.1.0 policy fix · ZIP</a>. Skip this for toolkit 0.1.1 and 0.1.2. The fix gives explicit refusals priority over wording. Spending needs a true approval field. Verify consent before setting it. Move past amounts into <code>reference</code> and leave new costs at the top level.</p>
         <p>Unzip separately. From the original toolkit folder, use Node 20+ and the path to the extracted script.</p>
         <pre tabindex="0" aria-label="Check and apply the policy update"><code>node "/path/to/update.mjs" --check
 node "/path/to/update.mjs" --apply</code></pre>
@@ -391,7 +393,7 @@ node "/path/to/update.mjs" --apply</code></pre>
           <p>The package also includes a sample action file and a local HTTP evaluator. The report lists evidence to collect. It cannot verify who approved an action or whether it happened.</p>
           <p>
             Artifact SHA-1:
-            <code>230224dabc6f07e27f8ba40fd538e837ef37626f</code>
+            <code>1675973ad281b8e7d0d8066eaa65115fd67c1d32</code>
           </p>
         </div>
         <pre><code># Agent Commerce Guard Report

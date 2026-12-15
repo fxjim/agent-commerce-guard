@@ -9,9 +9,9 @@ One fictional payment was authorized. Two identical reports count once. Change t
 
 Both examples are free and independent of the developer download.
 
-> **Toolkit 0.1.1 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
+> **Toolkit 0.1.2 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
 
-**Only for previously extracted 0.1.0 copies.** [Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) works on the original files. Skip this step for 0.1.1. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
+**Only for previously extracted 0.1.0 copies.** [Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) works on the original files. Skip this step for 0.1.1 and 0.1.2. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
 
 Check a proposed AI action before your workflow runs it. Guard returns **allow**, **review** or **deny**. Your software must enforce that result and verify permission.
 
@@ -48,7 +48,7 @@ in the current URL so a refresh resumes verification instead of losing the
 unlock path.
 
 The public package proof shows the exact CLI report format and file inventory
-before payment. Regression tests compare the samples to the released 0.1.1
+before payment. Regression tests compare the samples to the released 0.1.2
 evaluator and the current engine and verify each advertised file against the paid tarball:
 
 - https://agent-commerce-guard.vercel.app/sample-report
@@ -57,7 +57,7 @@ evaluator and the current engine and verify each advertised file against the pai
 
 ## Financial approval and migration
 
-For the hosted evaluator or toolkit 0.1.1, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
+For the hosted evaluator or toolkit 0.1.2, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
 
 Keep actual commitments in top-level `amountUsd` and `budgetUsd`. Either positive value declares financial exposure even in a mixed task. Keep past figures in a separate `reference` object, which is context only. It cannot approve or offset an actual cost. Financial action words can also trigger review. Never move a real expense into history.
 
@@ -72,7 +72,7 @@ The first is read-only history. The second requires denial. Check your manifests
 
 ## First offline report
 
-Unpack `agent-commerce-guard-0.1.1.tgz` in a fresh folder. Open a terminal
+Unpack `agent-commerce-guard-0.1.2.tgz` in a fresh folder. Open a terminal
 in the extracted `package` folder containing `bin` and `examples`.
 With Node.js 20 or newer, run this sample offline without installing dependencies.
 
@@ -84,6 +84,24 @@ Expect `Summary: 2 allow, 0 review, 2 deny.` [Compare the sample report](./sampl
 This command only prints a report. It exits successfully even with two denials.
 Your workflow must verify approval and enforce the decisions. The separate
 x402 handlers need additional packages.
+
+### Check your file before relying on the report
+
+The local CLI expects one action or a plain array. Try this fictional input in a fresh file named `draft.json` in the package folder.
+
+```json
+{"actions":[{"id":"draft","action":"Draft a note"}]}
+```
+
+Run `node bin/agent-commerce-guard.js evaluate draft.json --format json`. In 0.1.2 the CLI reports an API wrapper on stderr, exits 1 and prints no report. Replace the file contents with the plain array below and rerun the same command. Expect exit 0 and one `allow` for `draft`.
+
+```json
+[{"id":"draft","action":"Draft a note"}]
+```
+
+A single wrapped item stops the whole batch. Fix the indicated row and rerun the full file. Check API options separately. A metadata-only `actions` list can trigger the same error. Put history under `metadata` and state the real action explicitly. With nonblank `action` or `command` text, only that outer row gets a decision. List each proposed action separately.
+
+In 0.1.0 and 0.1.1, a wrapper can get its own result. Use plain local inputs in every version. Check the exit status before parsing, then verify the result count, IDs and decisions. An echoed request does not prove that permission, target, audience or cost matched. Your workflow must check those facts.
 
 ## Install The Free Evaluator Skill
 
@@ -323,11 +341,11 @@ The launch pass is available for `1 USDC` on Base.
 - Pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1
 - Public launch discussion: https://github.com/fxjim/agent-commerce-guard/discussions/2
 - Package unlock: pay with Base Account or a browser wallet, or paste the Base transaction hash after manual payment.
-- Current paid package shasum: `230224dabc6f07e27f8ba40fd538e837ef37626f`
+- Current paid package shasum: `1675973ad281b8e7d0d8066eaa65115fd67c1d32`
 
 ## What It Includes
 
-**Local download · v0.1.1** (Node.js 20 or newer, one-machine evaluation license)
+**Local download · v0.1.2** (Node.js 20 or newer, one-machine evaluation license)
 
 - `acg evaluate` checks proposed actions, `acg scan` flags matching text in files and `acg init` copies starter files.
 - Agent skill for Codex, Claude, and OpenClaw-style workflows.

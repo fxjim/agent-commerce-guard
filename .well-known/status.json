@@ -1,7 +1,7 @@
 {
   "name": "Agent Commerce Guard Service Status",
   "product": "Agent Commerce Guard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "live",
   "canonicalUrl": "https://agent-commerce-guard.vercel.app/status.json",
   "wellKnownUrl": "https://agent-commerce-guard.vercel.app/.well-known/status.json",
@@ -38,11 +38,11 @@
   },
   "artifact": {
     "type": "npm-tarball",
-    "filename": "agent-commerce-guard-0.1.1.tgz",
-    "bytes": 123003,
-    "shasum": "230224dabc6f07e27f8ba40fd538e837ef37626f",
+    "filename": "agent-commerce-guard-0.1.2.tgz",
+    "bytes": 123577,
+    "shasum": "1675973ad281b8e7d0d8066eaa65115fd67c1d32",
     "shasumAlgorithm": "sha1",
-    "verifyCommand": "shasum agent-commerce-guard-0.1.1.tgz"
+    "verifyCommand": "shasum agent-commerce-guard-0.1.2.tgz"
   },
   "license": {
     "name": "Agent Commerce Guard Commercial Evaluation License",
