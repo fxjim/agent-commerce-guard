@@ -156,7 +156,7 @@
         "network": "Base mainnet",
         "chainId": 8453
       },
-      "description": "Hosted purchase approval policy review for up to ten public actions. 1 USDC on Base per request. Same rules as free review. No toolkit or execution.",
+      "description": "Paid hosted purchase approval review. Up to ten public actions for 1 USDC on Base per request. Same policy as the five-action tier. No toolkit or execution.",
       "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
     },
     {

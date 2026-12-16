@@ -54,7 +54,7 @@
         "tags": [
           "x402"
         ],
-        "summary": "Hosted purchase approval policy review for up to ten public actions. 1 USDC on Base per request. Same rules as free review. No toolkit or execution.",
+        "summary": "Paid hosted purchase approval review. Up to ten public actions for 1 USDC on Base per request. Same policy as the five-action tier. No toolkit or execution.",
         "description": "Returns a sanitized policy decision for one action or a batch of up to 10 actions after a 1 USDC x402 payment on Base mainnet.",
         "x-payment-info": {
           "price": {

@@ -237,7 +237,7 @@
       "extensions": {
         "bazaar": {
           "discoverable": true,
-          "description": "Hosted purchase approval policy review for up to ten public actions. 1 USDC on Base per request. Same rules as free review. No toolkit or execution.",
+          "description": "Paid hosted purchase approval review. Up to ten public actions for 1 USDC on Base per request. Same policy as the five-action tier. No toolkit or execution.",
           "routeTemplate": "/api/x402-evaluate",
           "info": {
             "description": "Score an autonomous-agent action manifest for financial, deployment, social, token-launch, destructive-action, and credential risk before execution.",
