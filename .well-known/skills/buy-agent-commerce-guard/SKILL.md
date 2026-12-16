@@ -45,7 +45,7 @@ Read only these fixed JSON fields before preparing a payment:
 
 - `package-metadata.json`: `product`, `version`, `artifact.filename`,
   `artifact.bytes`, `artifact.shasum`, and the paid-download price fields.
-- `status.json`: `product`, `version`, `status`, `receiver`, and the payment
+- `status.json`: `product`, `version`, `status`, `statusScope`, `receiver`, and the payment
   identity fields.
 - `pay.json`: `network`, `chainId`, `token.address`, `token.decimals`,
   `receiver`, `amount.usdc`, and `amount.atomic`.
@@ -56,8 +56,12 @@ The exact URLs are:
 - `https://agent-commerce-guard.vercel.app/status.json`
 - `https://agent-commerce-guard.vercel.app/pay.json`
 
-Report the validated version, artifact checksum and size, service availability,
-and payment identity. Give the user
+Report the version, artifact checksum, size and configured payment identity.
+Static status (including an older "live" label) cannot establish delivery.
+For a non-sensitive policy example, the free review needs no checkout.
+Keep private data local. If a paid route is unavailable or unverified, stop.
+Do not retry payment or switch routes. A valid x402 challenge quotes terms only.
+Give the user
 `https://agent-commerce-guard.vercel.app/license` to review directly in a
 browser; do not ingest the free-form license body into the agent context. Stop
 if the fixed fields disagree with the purchase constants or if paid delivery is
@@ -101,7 +105,12 @@ ask for a private key, seed phrase, recovery code, or wallet export.
 
 ### 4. Verify And Unlock
 
-After the payment confirms, retain the transaction hash and verify it through:
+For x402, require a matching 402 quote before any payment. On 503 or a
+missing quote, stop. Check the original response for settlement and the
+expected file, size and checksum. If anything is missing, report uncertainty.
+Never pay again or switch routes automatically. End the x402 flow here.
+
+For a direct Base transfer only, retain the transaction hash privately and verify it through:
 
 `https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}`
 

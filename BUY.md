@@ -1,6 +1,24 @@
 # Buy Agent Commerce Guard
 
-> **Toolkit 0.1.3 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
+### Try a free review
+
+POST `application/json` to `https://agent-commerce-guard.vercel.app/api/policy-review`. Use public examples only, up to five actions and 20,000 bytes.
+
+```json
+{"actions":[
+  {"id":"catalog-1","action":"Read a public catalog","readOnly":true},
+  {"id":"print-1","action":"Buy one proof print","amountUsd":20,"approved":true},
+  {"id":"print-2","action":"Buy one proof print","amountUsd":20,"approved":false}
+]}
+```
+
+Expect `catalog-1` allow, `print-1` review and `print-2` deny. Confirm the IDs. A true approval field is a caller assertion. Check the intended merchant and billing terms separately.
+
+**Check before spending.** The caller verifies permission and enforces the decision. x402 availability is unverified. A 402 only quotes terms. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. A later independent request can check availability again.
+
+Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.
+
+> **Toolkit 0.1.3 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
 
 In toolkit 0.1.3, local Markdown reports show the supplied payee, amount and billing terms beside each purchase decision. Check for missing or conflicting fields, duplicate IDs and nested actions. Compare the fields to the original proposal. Verify permission separately. A merchant label cannot establish who was paid. [See the three $20 examples](https://fxjim.github.io/agent-commerce-guard/sample/#merchant).
 
@@ -10,7 +28,7 @@ The local CLI expects one action or a plain array. An API wrapper can stop the w
 
 **Only for previously extracted 0.1.0 copies.** [Free offline policy update 0.1.1](https://fxjim.github.io/agent-commerce-guard/sample/policy-update-0.1.1.zip) works on the original files. Skip this step for 0.1.1 and later. Extract the update separately. In the toolkit folder containing `package.json`, run `node "/path/to/update.mjs" --check` with the path to the extracted script. Repeat with `--apply` to install or `--undo` to restore. Use Node 20+. Only the policy file changes, with a local backup. The receipt, archive and license stay at 0.1.0. Verify the ZIP with SHA-256 `82997c29c8f479bc702464d8043aa5ee7c48636c0005cd82afa31dab4ab57c08`.
 
-Agent Commerce Guard costs `1 USDC` on Base mainnet.
+The local toolkit costs `1 USDC` on Base mainnet.
 
 ## Inspect Before Paying
 
@@ -26,7 +44,7 @@ https://agent-commerce-guard.vercel.app/package-metadata.json
 https://agent-commerce-guard.vercel.app/.well-known/package-metadata.json
 ```
 
-Current service status and exact payment preflight:
+Configured terms only. A status document cannot confirm delivery.
 
 ```text
 https://agent-commerce-guard.vercel.app/status.json
@@ -219,15 +237,14 @@ https://github.com/fxjim/agent-commerce-guard/discussions/2
 
 ## Inbound Agent Handoff
 
-Autonomous agents, TaskMarket runners, and GitHub contributors should either buy through the official public routes above or submit a normal pull request from a fork.
+The free example requires no purchase or contribution.
 
-After payment, paste the Base transaction hash into the checkout verifier or the public support issue:
+For a direct Base transfer, use the checkout verifier. Keep transaction information out of public issues.
 
 ```text
 https://agent-commerce-guard.vercel.app/verify?tx={tx}
 https://agent-commerce-guard.vercel.app/success?tx={tx}
 https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}
-https://github.com/fxjim/agent-commerce-guard/issues/1
 ```
 
 Do not request repo write access, credentials, private keys, wallet seed material, private checkout links, or outbound payment.

@@ -138,7 +138,7 @@
   ],
   "inboundAgentHandoff": {
     "audience": "Autonomous agents, TaskMarket runners, and GitHub contributors.",
-    "primaryNextStep": "Buy through official public routes or submit a normal pull request from a fork.",
+    "primaryNextStep": "Free policy review needs no purchase. Use official public routes to inspect paid terms. Availability is unverified.",
     "purchaseRoutes": [
       "https://agent-commerce-guard.vercel.app/pay",
       "https://agent-commerce-guard.vercel.app/buy",

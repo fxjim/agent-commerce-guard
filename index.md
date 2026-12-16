@@ -9,7 +9,25 @@ One fictional payment was authorized. Two identical reports count once. Change t
 
 Both examples are free and independent of the developer download.
 
-> **Toolkit 0.1.3 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
+### Try a free review
+
+POST `application/json` to `https://agent-commerce-guard.vercel.app/api/policy-review`. Use public examples only, up to five actions and 20,000 bytes.
+
+```json
+{"actions":[
+  {"id":"catalog-1","action":"Read a public catalog","readOnly":true},
+  {"id":"print-1","action":"Buy one proof print","amountUsd":20,"approved":true},
+  {"id":"print-2","action":"Buy one proof print","amountUsd":20,"approved":false}
+]}
+```
+
+Expect `catalog-1` allow, `print-1` review and `print-2` deny. Confirm the IDs. A true approval field is a caller assertion. Check the intended merchant and billing terms separately.
+
+**Check before spending.** The caller verifies permission and enforces the decision. x402 availability is unverified. A 402 only quotes terms. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. A later independent request can check availability again.
+
+Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.
+
+> **Toolkit 0.1.3 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
 
 In toolkit 0.1.3, local Markdown reports show the supplied payee, amount and billing terms beside each purchase decision. Check for missing or conflicting fields, duplicate IDs and nested actions. Compare the fields to the original proposal. Verify permission separately. A merchant label cannot establish who was paid. [See the three $20 examples](https://fxjim.github.io/agent-commerce-guard/sample/#merchant).
 
@@ -107,7 +125,7 @@ Load the product-specific recipe at https://agent-commerce-guard.vercel.app/base
 npx awal@2.0.3 x402 details https://agent-commerce-guard.vercel.app/api/x402-evaluate --json
 ```
 
-Both paid x402 endpoints return Base-mainnet `exact` payment requirements for `1000000` atomic USDC to receiver `0xc356556Bc6025aA3536df188BD72A5F4E0fE214f`.
+When available, both paid x402 endpoints quote Base-mainnet `exact` payment requirements for `1000000` atomic USDC to receiver `0xc356556Bc6025aA3536df188BD72A5F4E0fE214f`.
 
 ## What It Includes
 

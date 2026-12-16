@@ -9,7 +9,25 @@ One fictional payment was authorized. Two identical reports count once. Change t
 
 Both examples are free and independent of the developer download.
 
-> **Toolkit 0.1.3 includes the approval fix.** New downloads are ready to run. A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
+### Try a free review
+
+POST `application/json` to `https://agent-commerce-guard.vercel.app/api/policy-review`. Use public examples only, up to five actions and 20,000 bytes.
+
+```json
+{"actions":[
+  {"id":"catalog-1","action":"Read a public catalog","readOnly":true},
+  {"id":"print-1","action":"Buy one proof print","amountUsd":20,"approved":true},
+  {"id":"print-2","action":"Buy one proof print","amountUsd":20,"approved":false}
+]}
+```
+
+Expect `catalog-1` allow, `print-1` review and `print-2` deny. Confirm the IDs. A true approval field is a caller assertion. Check the intended merchant and billing terms separately.
+
+**Check before spending.** The caller verifies permission and enforces the decision. x402 availability is unverified. A 402 only quotes terms. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. A later independent request can check availability again.
+
+Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.
+
+> **Toolkit 0.1.3 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Billing and receipt comparisons remain separate free examples.
 
 **Already own 0.1.1?** [Get the free input fix](https://fxjim.github.io/agent-commerce-guard/sample/#input-fix) for your original `agent-commerce-guard-0.1.1.tgz`. If you used x402, skip the payment command. No wallet or receipt is needed. The [ZIP](https://fxjim.github.io/agent-commerce-guard/sample/input-fix-0.1.1.zip) prepares a separate local copy. Toolkit 0.1.2 and later already include this check.
 
@@ -194,12 +212,11 @@ The server exposes one read-only, non-destructive tool,
 `review_agent_commerce_actions`. It accepts up to five non-sensitive public
 actions and 20 KB, returns decisions and required evidence, and does not
 execute, pay, sign, deploy, post, or include purchase instructions in tool
-output. MCP `1.2.0` also exposes one public JSON resource,
+output. MCP `1.2.1` also exposes one public JSON resource,
 `https://agent-commerce-guard.vercel.app/offer.json`, so clients can discover
 the exact 1 USDC Base offer without mixing purchase data into policy-tool
 results. Server initialization points clients to that resource, requires
-explicit approval before payment, and requires Base transaction verification
-after payment. The `review-before-purchase` prompt joins policy review, offer
+explicit approval before payment, and reserves the transaction verifier for direct Base transfers. The `review-before-purchase` prompt joins policy review, offer
 inspection, explicit approval, and receipt verification without initiating a
 payment. Registry metadata is available in [`server.json`](./server.json).
 The official Registry lists
@@ -419,11 +436,11 @@ A policy report lists evidence to check. An approval field alone cannot prove a 
 4. Verify the transaction at `/verify?tx={tx}`, `/success?tx={tx}`, or `/api/base-payment-status?tx={tx}`. Both browser pages automatically retry a pending Base receipt and resume from the URL after a refresh.
 5. Download the package from `/success?tx={tx}` or `/api/base-download?tx={tx}`.
 
-Agent buyers can also call `https://agent-commerce-guard.vercel.app/api/x402-download` directly and satisfy the returned x402 payment requirement.
+The configured x402 download route is `https://agent-commerce-guard.vercel.app/api/x402-download`.
 
-Agent workflows can call `POST https://agent-commerce-guard.vercel.app/api/x402-evaluate` and satisfy the returned x402 payment requirement to receive a sanitized policy decision.
+The separate paid report route is `POST https://agent-commerce-guard.vercel.app/api/x402-evaluate`.
 
-The x402 endpoints return Base-mainnet `exact` payment requirements for `1000000` atomic USDC and include route-level Bazaar metadata for agent discovery.
+When available, the x402 endpoints quote Base-mainnet `exact` payment requirements for `1000000` atomic USDC and include route-level Bazaar metadata for agent discovery.
 
 Purchase questions, wallet-flow issues, and x402 integration notes can go in the pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1.
 

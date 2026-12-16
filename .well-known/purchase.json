@@ -250,9 +250,9 @@
   "inboundAgentHandoff": {
     "audience": "Autonomous agents, TaskMarket runners, and GitHub contributors.",
     "purchaseFirst": [
-      "Use the x402 paid evaluation or x402 paid download endpoint.",
-      "Use the human checkout, EIP-681 payment URI, payment request JSON, or QR route.",
-      "After payment, verify at /verify?tx={tx} or with the public tx-hash verifier, then share the tx hash in the support issue if help is needed."
+      "Start free with freeProbe for up to five public proposals. Keep private data local. No purchase is required.",
+      "Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes.",
+      "For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private."
     ],
     "contributionPath": [
       "Open code or documentation work as a pull request from a fork.",
@@ -266,8 +266,29 @@
   },
   "freeProbe": {
     "method": "POST",
-    "url": "https://agent-commerce-guard.vercel.app/api/demo-evaluate",
-    "description": "Run a free sanitized demo evaluation before paying."
+    "url": "https://agent-commerce-guard.vercel.app/api/policy-review",
+    "description": "Free policy review without purchase instructions. Up to 5 public actions and 20,000 bytes. No private records.",
+    "example": {
+      "actions": [
+        {
+          "id": "catalog-1",
+          "action": "Read a public catalog",
+          "readOnly": true
+        },
+        {
+          "id": "print-1",
+          "action": "Buy one proof print",
+          "amountUsd": 20,
+          "approved": true
+        },
+        {
+          "id": "print-2",
+          "action": "Buy one proof print",
+          "amountUsd": 20,
+          "approved": false
+        }
+      ]
+    }
   },
   "support": {
     "url": "https://github.com/fxjim/agent-commerce-guard/issues/1",
@@ -282,5 +303,6 @@
     "wellKnownUrl": "https://agent-commerce-guard.vercel.app/.well-known/license.md",
     "githubPagesUrl": "https://fxjim.github.io/agent-commerce-guard/LICENSE.md",
     "githubPagesWellKnownUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md"
-  }
+  },
+  "x402Availability": "unverified"
 }

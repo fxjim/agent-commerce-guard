@@ -29,7 +29,7 @@
   "wellKnownStatusUrl": "https://agent-commerce-guard.vercel.app/.well-known/status.json",
   "inboundAgentHandoff": {
     "audience": "Autonomous agents, TaskMarket runners, and GitHub contributors.",
-    "primaryNextStep": "Use x402 to buy the paid evaluation or download endpoint, or submit a public pull request from a fork.",
+    "primaryNextStep": "Free policy review needs no purchase. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.",
     "supportIssue": "https://github.com/fxjim/agent-commerce-guard/issues/1",
     "verifyUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}",
     "doNotRequest": [
@@ -360,5 +360,7 @@
     "cleanUrl": "https://agent-commerce-guard.vercel.app/license",
     "wellKnownUrl": "https://agent-commerce-guard.vercel.app/.well-known/license.md"
   },
-  "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
+  "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
+  "x402Availability": "unverified",
+  "freeReviewUrl": "https://agent-commerce-guard.vercel.app/api/policy-review"
 }

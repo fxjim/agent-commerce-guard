@@ -156,13 +156,39 @@
         commerce actions, and inspect the separate 1 USDC Base offer resource.
       </p>
 
+      <h2>Try three public actions for free</h2>
+      <p>Use these tool arguments or POST the JSON to <code>/api/policy-review</code> on agent-commerce-guard.vercel.app. No wallet required.</p>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  "actions": [
+    {
+      "id": "catalog-1",
+      "action": "Read a public catalog",
+      "readOnly": true
+    },
+    {
+      "id": "print-1",
+      "action": "Buy one proof print",
+      "amountUsd": 20,
+      "approved": true
+    },
+    {
+      "id": "print-2",
+      "action": "Buy one proof print",
+      "amountUsd": 20,
+      "approved": false
+    }
+  ]
+}</pre>
+      <p>Expect catalog-1 allow, print-1 review and print-2 deny. The caller verifies permission and enforces the result. Keep private data local.</p>
+      <p>Choose only one separately authorized route. x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically.</p>
+
       <dl class="meta">
         <dt>Endpoint</dt>
         <dd>https://agent-commerce-guard.vercel.app/api/mcp</dd>
         <dt>Registry name</dt>
         <dd>io.github.fxjim/agent-commerce-guard</dd>
         <dt>Version</dt>
-        <dd>1.2.0</dd>
+        <dd>1.2.1</dd>
         <dt>Tool</dt>
         <dd>review_agent_commerce_actions</dd>
         <dt>Offer resource</dt>
@@ -173,8 +199,7 @@
 
       <p>
         Server initialization points clients to the public offer, requires
-        explicit approval before payment, and requires Base transaction
-        verification after payment. The guided prompt joins those steps without
+        explicit approval before payment, and reserves the hash verifier for direct Base transfers. The guided prompt joins those steps without
         initiating or authorizing a payment.
       </p>
 
@@ -205,8 +230,7 @@
         <p>
           The tool is read-only and non-destructive. It returns sanitized
           policy decisions and cannot sign, send, swap, deploy, publish, or
-          purchase. Payment counts only after onchain Base USDC evidence or the
-          live transaction verifier confirms it.
+          purchase. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.
         </p>
         <div class="actions">
           <a class="button primary" href="https://agent-commerce-guard.vercel.app/mcp">Open Canonical Guide</a>

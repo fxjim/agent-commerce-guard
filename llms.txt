@@ -1,6 +1,16 @@
 # Agent Commerce Guard
 
-Agent Commerce Guard is a local-first CLI, skill pack, and paid x402 API for AI agents that can spend money, sell services, post socially, deploy publicly, launch tokens, run destructive commands, or touch wallets and credentials.
+Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.
+
+Free policy-only example · POST /api/policy-review · application/json · 20,000 bytes maximum
+
+    {"actions": [{"id": "catalog-1", "action": "Read a public catalog", "readOnly": true}, {"id": "print-1", "action": "Buy one proof print", "amountUsd": 20, "approved": true}, {"id": "print-2", "action": "Buy one proof print", "amountUsd": 20, "approved": false}]}
+
+x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically.
+
+Expected in order: catalog-1 allow, print-1 review, print-2 deny. Private records stay local. The sample needs no purchase.
+
+Toolkit 0.1.3 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment.
 
 Primary URL: https://agent-commerce-guard.vercel.app
 GitHub Pages launch page: https://fxjim.github.io/agent-commerce-guard/
@@ -62,8 +72,8 @@ GitHub Pages MCP setup mirror: https://fxjim.github.io/agent-commerce-guard/mcp/
 Codex MCP command: `codex mcp add agent-commerce-guard --url https://agent-commerce-guard.vercel.app/api/mcp`
 Claude Code MCP command: `claude mcp add --transport http agent-commerce-guard https://agent-commerce-guard.vercel.app/api/mcp`
 MCP offer resource: https://agent-commerce-guard.vercel.app/offer.json
-MCP initialization instructions: inspect the public offer resource, require explicit user approval before payment, and verify the Base USDC transaction after payment.
-MCP guided prompt: `review-before-purchase` performs a non-executing policy and offer handoff, stops for explicit approval, and requires transaction verification before success.
+MCP initialization instructions: inspect the public offer resource, require explicit user approval before payment, and use the hash verifier only for a direct Base transfer.
+MCP guided prompt: `review-before-purchase` performs a non-executing policy and offer handoff, stops for explicit approval, and checks the chosen route separately. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.
 MCP Registry metadata: https://agent-commerce-guard.vercel.app/server.json
 Official MCP Registry listing: https://registry.modelcontextprotocol.io/?search=agent-commerce-guard
 Stable GitHub Action: `fxjim/agent-commerce-guard@v1`
@@ -79,16 +89,16 @@ The Base Launch Pass costs 1 USDC on Base mainnet.
 
 - Install the free evaluator skill: `npx skills add https://agent-commerce-guard.vercel.app --skill try-agent-commerce-guard`
 - Install the buyer skill: `npx skills add https://agent-commerce-guard.vercel.app --skill buy-agent-commerce-guard`
-- Guard a GitHub workflow: `uses: fxjim/agent-commerce-guard@v1` with `manifest: agent-commerce-actions.json` and `fail-on: deny`
+- GitHub Action example: `fxjim/agent-commerce-guard@v1` with `fail-on: deny` permits review. The `review` threshold stops on either review or deny.
 - Receiver: 0xc356556Bc6025aA3536df188BD72A5F4E0fE214f
 - USDC contract: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
 - Chain ID: 8453
 - Verify a payment page: https://agent-commerce-guard.vercel.app/verify?tx={tx}
 - Success unlock page: https://agent-commerce-guard.vercel.app/success?tx={tx}
 - Verify a payment API: https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}
-- Download after payment: https://agent-commerce-guard.vercel.app/api/base-download?tx={tx}
+- Direct Base download after verification: https://agent-commerce-guard.vercel.app/api/base-download?tx={tx}
 - Verify the current paid package artifact: https://agent-commerce-guard.vercel.app/package-metadata.json
-- Preflight current service status: https://agent-commerce-guard.vercel.app/status.json
+- Published configuration only: https://agent-commerce-guard.vercel.app/status.json
 - EIP-681 payment URI: ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0xc356556Bc6025aA3536df188BD72A5F4E0fE214f&uint256=1000000
 - QR code for the same payment URI: https://agent-commerce-guard.vercel.app/qr
 - Agent-native x402 paid download: https://agent-commerce-guard.vercel.app/api/x402-download
@@ -111,11 +121,11 @@ The Base Launch Pass costs 1 USDC on Base mainnet.
 
 ## Use Case
 
-Use this before agents cross financial, production, social, token, command-risk, credential, or wallet boundaries. The paid evaluation endpoint works as an agent workflow validator and command-risk scorer for action manifests.
+The integrating application checks the intended action against its evidence and decides whether to proceed. Payment for a larger hosted request does not confer approval.
 
 ## Inbound Agent Handoff
 
-Autonomous agents, TaskMarket runners, and GitHub contributors should buy through official public routes or submit a normal pull request from a fork.
+A free review requires no purchase, contribution or access to a private repository.
 
 Official purchase routes: https://agent-commerce-guard.vercel.app/pay, https://agent-commerce-guard.vercel.app/buy, https://agent-commerce-guard.vercel.app/pay.json, https://agent-commerce-guard.vercel.app/.well-known/pay.json, https://agent-commerce-guard.vercel.app/api/x402-evaluate, https://agent-commerce-guard.vercel.app/api/x402-download
 Public delivery routes: https://github.com/fxjim/agent-commerce-guard/issues/1, https://github.com/fxjim/agent-commerce-guard/discussions/2, https://github.com/fxjim/agent-commerce-guard/pulls

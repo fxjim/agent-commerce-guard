@@ -2,7 +2,15 @@
   "name": "Agent Commerce Guard Service Status",
   "product": "Agent Commerce Guard",
   "version": "0.1.3",
-  "status": "live",
+  "status": "unverified",
+  "statusScope": "configuration_only",
+  "freeReview": {
+    "method": "POST",
+    "url": "https://agent-commerce-guard.vercel.app/api/policy-review",
+    "maxActions": 5,
+    "maxBodyBytes": 20000,
+    "publicOnly": true
+  },
   "canonicalUrl": "https://agent-commerce-guard.vercel.app/status.json",
   "wellKnownUrl": "https://agent-commerce-guard.vercel.app/.well-known/status.json",
   "serviceUrl": "https://agent-commerce-guard.vercel.app",
@@ -117,7 +125,7 @@
   ],
   "inboundAgentHandoff": {
     "audience": "Autonomous agents, TaskMarket runners, and GitHub contributors.",
-    "primaryNextStep": "Buy through official public routes or submit a normal pull request from a fork.",
+    "primaryNextStep": "Configuration only. Paid delivery and settlement are unverified. The free review accepts only public proposals.",
     "purchaseRoutes": [
       "https://agent-commerce-guard.vercel.app/pay",
       "https://agent-commerce-guard.vercel.app/buy",

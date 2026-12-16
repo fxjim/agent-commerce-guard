@@ -2,7 +2,7 @@
   "name": "Agent Commerce Guard",
   "url": "https://agent-commerce-guard.vercel.app",
   "image": "https://agent-commerce-guard.vercel.app/og-image.png",
-  "description": "x402-paid agent workflow validator and command-risk scorer for wallet spend, deployments, token launches, social posts, destructive actions, and credential access.",
+  "description": "Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.",
   "version": "0.1.3",
   "githubPages": "https://fxjim.github.io/agent-commerce-guard/",
   "publicGist": "https://gist.github.com/fxjim/869cada8014dc52f520cccbce655f0eb",
@@ -56,6 +56,49 @@
   "supportIssue": "https://github.com/fxjim/agent-commerce-guard/issues/1",
   "launchDiscussion": "https://github.com/fxjim/agent-commerce-guard/discussions/2",
   "resources": [
+    {
+      "id": "free-policy-review",
+      "method": "POST",
+      "url": "https://agent-commerce-guard.vercel.app/api/policy-review",
+      "price": {
+        "amountAtomic": "0",
+        "currency": "USDC"
+      },
+      "description": "Free policy review without purchase instructions. Up to 5 public actions and 20,000 bytes. No private records.",
+      "input": {
+        "example": {
+          "actions": [
+            {
+              "id": "catalog-1",
+              "action": "Read a public catalog",
+              "readOnly": true
+            },
+            {
+              "id": "print-1",
+              "action": "Buy one proof print",
+              "amountUsd": 20,
+              "approved": true
+            },
+            {
+              "id": "print-2",
+              "action": "Buy one proof print",
+              "amountUsd": 20,
+              "approved": false
+            }
+          ]
+        }
+      },
+      "output": {
+        "example": {
+          "summary": {
+            "allow": 1,
+            "review": 1,
+            "deny": 1
+          }
+        },
+        "description": "Example summary only. The response also contains results with IDs and reasons."
+      }
+    },
     {
       "id": "paid-policy-evaluation",
       "method": "POST",
@@ -198,7 +241,7 @@
   },
   "inboundAgentHandoff": {
     "audience": "Autonomous agents, TaskMarket runners, and GitHub contributors responding to the launch/support issue.",
-    "primaryNextStep": "Buy the 1 USDC Base Launch Pass through an official public route, or submit a normal pull request from a fork.",
+    "primaryNextStep": "Start free with POST /api/policy-review for up to five public proposals. Keep private data local. No purchase is required. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes.",
     "purchaseRoutes": [
       "https://agent-commerce-guard.vercel.app/pay",
       "https://agent-commerce-guard.vercel.app/buy",
@@ -211,7 +254,7 @@
       "verifyPageUrlTemplate": "https://agent-commerce-guard.vercel.app/verify?tx={tx}",
       "verifyUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}",
       "downloadUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-download?tx={tx}",
-      "instruction": "Paste the Base transaction hash in the support issue, open /verify?tx={tx} or /success?tx={tx}, or call the public verifier URL.",
+      "instruction": "For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.",
       "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
     },
     "contributionPath": {
@@ -267,5 +310,6 @@
     "githubPagesUrl": "https://fxjim.github.io/agent-commerce-guard/LICENSE.md",
     "githubPagesWellKnownUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md"
   },
-  "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
+  "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
+  "bazaarNote": "Discovery extension declared. Indexing and availability depend on the provider."
 }
