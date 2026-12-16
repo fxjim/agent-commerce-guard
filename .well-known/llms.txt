@@ -1,5 +1,8 @@
 # Agent Commerce Guard
 
+Free seller check · https://fxjim.github.io/agent-commerce-guard/seller-check/
+Check who sold the order before choosing a transfer lookup. Ask for a missing seller name only. Stop for another seller, x402 or a hosted review. Only a direct Base USDC transfer for the Agent Commerce Guard toolkit fits. Never infer payment or delivery. For public examples only, POST https://agent-commerce-guard.vercel.app/api/seller-check with seller, product and channel. Do not send payment details.
+
 Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.
 
 API catalog: https://agent-commerce-guard.vercel.app/.well-known/api-catalog

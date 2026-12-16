@@ -425,5 +425,17 @@
   "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
   "x402Availability": "unverified",
   "freeReviewUrl": "https://agent-commerce-guard.vercel.app/api/policy-review",
-  "x402Terms": "PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes."
+  "x402Terms": "PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes.",
+  "sellerCheck": {
+    "url": "https://fxjim.github.io/agent-commerce-guard/seller-check/",
+    "method": "POST",
+    "endpoint": "https://agent-commerce-guard.vercel.app/api/seller-check",
+    "scope": "Check who sold the order before choosing a transfer lookup. Ask for a missing seller name only. Stop for another seller, x402 or a hosted review. Only a direct Base USDC transfer for the Agent Commerce Guard toolkit fits. Never infer payment or delivery.",
+    "privacy": "Use only public example fields with the API. The browser runs locally. No hash, wallet or payment needed.",
+    "example": {
+      "seller": "Agent Commerce Guard",
+      "product": "toolkit",
+      "channel": "direct Base USDC"
+    }
+  }
 }

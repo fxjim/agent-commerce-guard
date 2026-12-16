@@ -1,5 +1,7 @@
 # Buy Agent Commerce Guard
 
+**[Check the seller before a transfer lookup](https://fxjim.github.io/agent-commerce-guard/seller-check/).** Check who sold the order before choosing a transfer lookup. Ask for a missing seller name only. Stop for another seller, x402 or a hosted review. Only a direct Base USDC transfer for the Agent Commerce Guard toolkit fits. Never infer payment or delivery. The browser check stays local. For public examples use POST https://agent-commerce-guard.vercel.app/api/seller-check with seller, product and channel. Do not submit transaction details. Manual verification links wait for you to confirm the order and choose Verify.
+
 ### Try a free review
 
 POST `application/json` to `https://agent-commerce-guard.vercel.app/api/policy-review`. Use public examples only, up to five actions and 20,000 bytes.

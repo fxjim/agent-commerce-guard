@@ -5,7 +5,7 @@
     "version": "0.1.3",
     "summary": "Free purchase approval policy review for up to 5 public actions. Advisory only. No execution.",
     "description": "Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.",
-    "x-guidance": "POST /api/policy-review returns decisions only. POST /api/demo-evaluate also returns purchase metadata. GET /api/x402-download is the toolkit. POST /api/x402-evaluate supports up to ten actions per paid request under the same rules. Toolkit 0.1.3 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment. x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically. PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes.",
+    "x-guidance": "POST /api/policy-review returns decisions only. POST /api/demo-evaluate also returns purchase metadata. GET /api/x402-download is the toolkit. POST /api/x402-evaluate supports up to ten actions per paid request under the same rules. Toolkit 0.1.3 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment. x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically. PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes. Before a transfer lookup check the seller with POST /api/seller-check. Never infer a seller from search results.",
     "contact": {
       "url": "https://github.com/fxjim/agent-commerce-guard/issues/1"
     },
@@ -507,6 +507,46 @@
               "type": "string",
               "pattern": "^0x[a-fA-F0-9]{64}$"
             }
+          },
+          {
+            "name": "seller",
+            "in": "query",
+            "required": false,
+            "description": "Optional order context. If provided, seller, product and channel must all match the direct Guard toolkit transfer.",
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          {
+            "name": "product",
+            "in": "query",
+            "required": false,
+            "description": "Optional order context. If provided, seller, product and channel must all match the direct Guard toolkit transfer.",
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "required": false,
+            "description": "Optional order context. If provided, seller, product and channel must all match the direct Guard toolkit transfer.",
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          {
+            "name": "require",
+            "in": "query",
+            "required": false,
+            "description": "Optional order context. If provided, seller, product and channel must all match the direct Guard toolkit transfer.",
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            }
           }
         ],
         "responses": {
@@ -515,6 +555,136 @@
           },
           "402": {
             "description": "Payment not found or not qualifying."
+          },
+          "400": {
+            "description": "Invalid transaction hash or incomplete, conflicting or unsupported supplied scope."
+          }
+        },
+        "description": "Only after seller, toolkit and direct transfer match. Check scope with POST /api/seller-check first. A transaction hash alone uses the legacy Guard-only receiver check. Do not send private data to decide scope."
+      }
+    },
+    "/api/seller-check": {
+      "post": {
+        "operationId": "checkSellerScope",
+        "security": [],
+        "summary": "Free seller check before choosing a Base transfer lookup. No transaction details.",
+        "description": "Which seller sold the toolkit? Use the seller on the order, not a search result. Public example fields only. Omit an unknown seller. Ask for missing information, stop for another seller or x402 and describe the lookup only for a direct Base USDC toolkit transfer to Agent Commerce Guard. No identity or settlement proof. No payment or lookup runs.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "seller": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120,
+                    "description": "Seller on order. Omit when unknown."
+                  },
+                  "product": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120,
+                    "description": "toolkit or other product"
+                  },
+                  "channel": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120,
+                    "description": "direct Base USDC, x402 or another channel"
+                  },
+                  "require": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120,
+                    "description": "Optional transfer purpose. Proof of settlement or delivery is unsupported."
+                  }
+                }
+              },
+              "examples": {
+                "direct": {
+                  "summary": "direct",
+                  "value": {
+                    "product": "toolkit",
+                    "channel": "direct Base USDC",
+                    "seller": "Agent Commerce Guard"
+                  }
+                },
+                "other": {
+                  "summary": "other",
+                  "value": {
+                    "product": "toolkit",
+                    "channel": "direct Base USDC",
+                    "seller": "Willow Print"
+                  }
+                },
+                "unknown": {
+                  "summary": "unknown",
+                  "value": {
+                    "product": "toolkit",
+                    "channel": "direct Base USDC"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Scope only. ask and stop return no tool. describe names the lookup without running it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "action",
+                    "tool",
+                    "message",
+                    "lookupPerformed"
+                  ],
+                  "properties": {
+                    "action": {
+                      "enum": [
+                        "describe",
+                        "ask",
+                        "stop"
+                      ]
+                    },
+                    "tool": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "lookupPerformed": {
+                      "const": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Do not include a transaction ID."
+          },
+          "413": {
+            "description": "Maximum body is 2048 bytes."
+          },
+          "415": {
+            "description": "Use JSON."
           }
         }
       }

@@ -1,5 +1,7 @@
 # Agent Commerce Guard
 
+**[Check the seller before a transfer lookup](https://fxjim.github.io/agent-commerce-guard/seller-check/).** Check who sold the order before choosing a transfer lookup. Ask for a missing seller name only. Stop for another seller, x402 or a hosted review. Only a direct Base USDC transfer for the Agent Commerce Guard toolkit fits. Never infer payment or delivery. The browser check stays local. For public examples use POST https://agent-commerce-guard.vercel.app/api/seller-check with seller, product and channel. Do not submit transaction details. Manual verification links wait for you to confirm the order and choose Verify.
+
 **[Did the agent pay twice? Try the $18 receipt replay](https://fxjim.github.io/agent-commerce-guard/replay/)**
 
 One fictional payment was authorized. Two identical reports count once. Change the second instruction number and the reports describe two transfers. With no reports the outcome is unknown. The page displays recorded results from 14 designed examples. The source, consent and completeness of the records are assumed. No money moves.
@@ -301,7 +303,7 @@ The launch pass is available for `1 USDC` on Base.
 - One-tap Base Account checkout: the official `/pay` page leads with a user-confirmed 1 USDC Base Account payment, automatically waits for a pending receipt, preserves the returned transaction hash across refreshes, and verifies it server-side before unlock.
 - Checkout alias: https://agent-commerce-guard.vercel.app/checkout
 - Short payment verifier: https://agent-commerce-guard.vercel.app/verify?tx={tx}
-- Success unlock page: https://agent-commerce-guard.vercel.app/success?tx={tx} automatically retries a pending receipt, resumes after refresh, and focuses the verified package download when ready.
+- Success unlock page: https://agent-commerce-guard.vercel.app/success?tx={tx} keeps the transfer ID after refresh. Confirm your order and choose Verify to resume.
 - Policy-only review API: https://agent-commerce-guard.vercel.app/api/policy-review
 - Agent x402 download: https://agent-commerce-guard.vercel.app/api/x402-download
 - Agent x402 evaluation API: https://agent-commerce-guard.vercel.app/api/x402-evaluate
@@ -435,7 +437,7 @@ A policy report lists evidence to check. An approval field alone cannot prove a 
 1. Read `https://agent-commerce-guard.vercel.app/offer.json`.
 2. Open `https://agent-commerce-guard.vercel.app/pay` and use the official Base Account control to review and confirm `1 USDC` on Base mainnet.
 3. Or load `https://agent-commerce-guard.vercel.app/base-mcp.json` in an authorized Base MCP assistant, read `https://agent-commerce-guard.vercel.app/pay.json` for the exact manual Base payment request, or scan `https://agent-commerce-guard.vercel.app/qr`.
-4. Verify the transaction at `/verify?tx={tx}`, `/success?tx={tx}`, or `/api/base-payment-status?tx={tx}`. Both browser pages automatically retry a pending Base receipt and resume from the URL after a refresh.
+4. Verify the transaction at `/verify?tx={tx}`, `/success?tx={tx}`, or `/api/base-payment-status?tx={tx}`. Both pages wait for your order confirmation and Verify click before checking the receipt, including after a refresh.
 5. Download the package from `/success?tx={tx}` or `/api/base-download?tx={tx}`.
 
 The configured x402 download route is `https://agent-commerce-guard.vercel.app/api/x402-download`.

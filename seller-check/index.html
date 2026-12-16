@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Who sold the toolkit? · Agent Commerce Guard</title>
+  <meta name="description" content="Check whether Guard’s transfer lookup fits your order. A free, private check before sharing payment details.">
+  <link rel="icon" href="data:,">
+  <style>
+    *{box-sizing:border-box}body{background:#f3f5ee;color:#132f30;margin:0;font:17px/1.48 system-ui,sans-serif}
+    main{max-width:970px;margin:auto;padding:clamp(18px,5vw,52px)}
+    header,nav,.split,.choices,.action{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    header,.action{justify-content:space-between}header{border-bottom:1px solid #ccd6cc;padding-bottom:16px}
+    a{color:#075d4d;font-weight:680;text-underline-offset:4px}header a{text-decoration:none;color:#143532}
+    .mark{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;background:#16483d;color:white;border-radius:8px}
+    .tag,small{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750}
+    h1,h2{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(2.25rem,5.8vw,3.8rem);margin:32px 0 12px}
+    p{margin:10px 0}h2{font-size:clamp(1.7rem,3.6vw,2.35rem);margin:18px 0 10px}
+    .split{align-items:stretch;margin:22px 0 16px;gap:16px}
+    .order,aside{min-width:0;flex:1 1 320px;border-radius:18px;padding:clamp(18px,3vw,30px)}
+    .order{background:white;border:1px solid #d4ded3}aside{background:#173e38;color:#fff;overflow-wrap:anywhere}
+    aside[data-action="stop"]{background:#562f28}aside[data-action="ask"]{background:#223852}
+    aside small{color:#ecf4df}aside p{font-size:1.08rem}
+    code{font-size:.88rem;overflow-wrap:anywhere}aside code{display:block;padding-top:12px;color:#cbf6cc}
+    label{display:block;font-weight:670;font-size:.95rem;margin:10px 0 6px}
+    input,button,select{font:inherit;color:inherit;background:white;border:1px solid #9baea2;border-radius:10px;min-height:44px;min-width:0;padding:8px 11px}
+    input,select{width:100%;font-size:16px}button,select{cursor:pointer}
+    :focus-visible{outline:3px solid #995600;outline-offset:3px}
+    button{font-size:.92rem;font-weight:650}button:hover{background:#e6f2e6}
+    .choices{gap:7px;margin:10px 0}.choices button{font-size:.86rem;padding:7px 10px}
+    button[aria-pressed=true]{color:#fff;background:#134d42;border-color:#134d42}
+    .note,footer{font-size:.91rem;color:#47605c}.action{margin-top:16px}
+    footer{border-top:1px solid #c5d1c5;padding-top:14px;margin-top:18px}
+    [hidden]{display:none!important}
+    @media(max-width:740px){.split{display:grid;grid-template-columns:100%;gap:10px;margin-top:16px}header{gap:6px;font-size:.92rem}h1{margin-top:20px}.tag{font-size:.65rem}.order{padding:15px}.choices button{flex:auto}h2{margin-top:10px}.action{margin-top:10px}aside p{font-size:1rem}}
+  </style>
+</head>
+<body>
+<main>
+  <header><a href="../"><span class="mark" aria-hidden="true">✓</span>Agent Commerce Guard</a><span class="tag">Free · On this device</span></header>
+  <h1>Who sold the toolkit?</h1>
+  <p>See whether Guard can check this transfer. No transaction ID, wallet or payment needed.</p>
+  <div class="split">
+    <div class="order">
+      <small>Try a seller</small>
+      <div class="choices" role="group" aria-label="Seller examples">
+        <button type="button" data-name="Agent Commerce Guard" disabled>Guard</button>
+        <button type="button" data-name="Willow Print" disabled>Other seller</button>
+        <button type="button" data-name="" disabled>Unknown</button>
+      </div>
+      <label for="seller">Seller on the order</label>
+      <input id="seller" autocomplete="off" placeholder="Name only" maxlength="120" spellcheck="false" disabled>
+      <label for="route">What was purchased and how?</label>
+      <select id="route" disabled>
+        <option value="direct">Toolkit · direct Base USDC</option>
+        <option value="x402">Toolkit · x402</option>
+        <option value="review">Hosted review</option>
+        <option value="">I’m not sure</option>
+      </select>
+      <div class="action"><span class="note">Updates as you type</span><button id="reset" type="button" disabled>Reset</button></div>
+    </div>
+    <aside role="status" aria-live="polite" aria-atomic="true" data-action="ask">
+      <small id="label">Seller check</small>
+      <h2 id="title">Waiting for the check</h2>
+      <p id="reply">If this message remains, enable JavaScript to try the local check.</p>
+      <code id="tool" hidden></code>
+    </aside>
+  </div>
+  <p class="note">Willow Print is fictional. Use the name on your order. A name alone cannot establish a seller’s identity. This page keeps your entries in the browser.</p>
+  <footer>Already have a payment record? Check the original seller’s receipt before doing anything else. Never pay again to resolve an uncertain result.</footer>
+</main>
+<script type="module">
+  import { checkSeller } from "./seller-check.js";
+  const byId = id => document.getElementById(id);
+  const name = byId("seller"), route = byId("route"), buttons = [...document.querySelectorAll("[data-name]")];
+  const titles = {ask:"Check the order first", stop:"Skip the Guard lookup", describe:"This lookup fits"};
+  const labels = {ask:"Missing information", stop:"Outside scope", describe:"Direct toolkit transfer"};
+  function update() {
+    const selected = route.value;
+    const result = checkSeller({
+      seller: name.value, product: selected === "review" ? "hosted review" : (selected ? "toolkit" : ""),
+      channel: selected === "direct" ? "direct Base USDC" : (selected ? "x402" : ""),
+    });
+    document.querySelector("aside").dataset.action = result.action;
+    byId("label").textContent = labels[result.action];
+    byId("title").textContent = titles[result.action];
+    byId("reply").textContent = result.message;
+    byId("tool").hidden = !result.tool;
+    byId("tool").textContent = result.tool || "";
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.name.toLowerCase() === name.value.trim().toLowerCase()));
+  }
+  for (const b of buttons) b.onclick = () => { name.value = b.dataset.name; update(); };
+  name.oninput = route.onchange = update;
+  byId("reset").onclick = () => { name.value = ""; route.value = "direct"; update(); name.focus(); };
+  for (const el of [name,route,...buttons,byId("reset")]) el.disabled = false;
+  update();
+</script>
+</body></html>
