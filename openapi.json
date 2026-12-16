@@ -497,7 +497,7 @@
         "tags": [
           "base-checkout"
         ],
-        "summary": "Verify a Base USDC payment transaction hash.",
+        "summary": "Check a direct Base USDC transfer by transaction hash for the Agent Commerce Guard toolkit only.",
         "parameters": [
           {
             "name": "tx",
@@ -511,7 +511,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Payment verified."
+            "description": "The successful Base transaction contains a transfer of at least 1 USDC to Guard’s receiver. This check cannot establish settlement for another merchant, x402 fulfillment or delivery."
           },
           "402": {
             "description": "Payment not found or not qualifying."
