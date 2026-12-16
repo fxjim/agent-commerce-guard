@@ -156,7 +156,7 @@
         "network": "Base mainnet",
         "chainId": 8453
       },
-      "description": "Evaluate an action manifest and receive sanitized allow/review/deny policy decisions after x402 payment.",
+      "description": "Hosted purchase approval policy review for up to ten public actions. 1 USDC on Base per request. Same rules as free review. No toolkit or execution.",
       "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
     },
     {
@@ -168,6 +168,7 @@
       "packageMetadataUrl": "https://agent-commerce-guard.vercel.app/package-metadata.json",
       "tags": [
         "agent-commerce",
+        "purchase-approval",
         "agent-safety",
         "guardrails",
         "approval-gates",
@@ -197,7 +198,7 @@
         "network": "Base mainnet",
         "chainId": 8453
       },
-      "description": "Download the Agent Commerce Guard CLI, templates, local evaluator, and skill pack after x402 payment.",
+      "description": "Local purchase approval reports for developers. 1 USDC on Base for the toolkit package download. Supplied merchant and billing details, no consent or receipt verification.",
       "githubPagesPackageMetadataUrl": "https://fxjim.github.io/agent-commerce-guard/package-metadata.json",
       "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
     },
@@ -311,5 +312,7 @@
     "githubPagesWellKnownUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md"
   },
   "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
-  "bazaarNote": "Discovery extension declared. Indexing and availability depend on the provider."
+  "bazaarNote": "Discovery extension declared. Indexing and availability depend on the provider.",
+  "apiCatalog": "https://agent-commerce-guard.vercel.app/.well-known/api-catalog",
+  "x402Terms": "PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes."
 }

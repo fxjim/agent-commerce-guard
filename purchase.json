@@ -101,7 +101,8 @@
     "licenseClean": "https://agent-commerce-guard.vercel.app/license",
     "wellKnownLicense": "https://agent-commerce-guard.vercel.app/.well-known/license.md",
     "githubPagesLicense": "https://fxjim.github.io/agent-commerce-guard/LICENSE.md",
-    "githubPagesWellKnownLicense": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md"
+    "githubPagesWellKnownLicense": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md",
+    "apiCatalog": "https://agent-commerce-guard.vercel.app/.well-known/api-catalog"
   },
   "bazaar": {
     "discoverable": true,
@@ -185,6 +186,7 @@
         },
         "tags": [
           "agent-commerce",
+          "purchase-approval",
           "agent-safety",
           "guardrails",
           "approval-gates",
@@ -304,5 +306,6 @@
     "githubPagesUrl": "https://fxjim.github.io/agent-commerce-guard/LICENSE.md",
     "githubPagesWellKnownUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md"
   },
-  "x402Availability": "unverified"
+  "x402Availability": "unverified",
+  "x402Terms": "PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes."
 }

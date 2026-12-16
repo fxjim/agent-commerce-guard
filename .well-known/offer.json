@@ -1,7 +1,7 @@
 {
   "name": "Agent Commerce Guard",
   "version": "0.1.3",
-  "description": "Local-first approval gates, policy checks, and receipts for AI agents that can spend money, sell services, post socially, deploy publicly, launch tokens, run destructive commands, or touch wallets and credentials.",
+  "description": "Free purchase approval review for AI agents, up to five public actions over HTTP or MCP. Returns allow, review or deny. No execution. Separate 1 USDC Base offers for the local toolkit and larger hosted reviews.",
   "url": "https://agent-commerce-guard.vercel.app",
   "imageUrl": "https://agent-commerce-guard.vercel.app/og-image.png",
   "docsUrl": "https://github.com/fxjim/agent-commerce-guard",
@@ -132,14 +132,14 @@
       "protocol": "x402",
       "scheme": "exact",
       "amountAtomic": "1000000",
-      "facilitator": "https://facilitator.xpay.sh",
+      "facilitator": "https://facilitator.payai.network",
       "discoverable": true,
       "routeTemplate": "/api/x402-download",
       "packageMetadataUrl": "https://agent-commerce-guard.vercel.app/package-metadata.json",
       "extensions": {
         "bazaar": {
           "discoverable": true,
-          "description": "Paid Agent Commerce Guard package download for autonomous-agent approval gates, policy rules, and launch-safety templates.",
+          "description": "Local purchase approval reports for developers. 1 USDC on Base for the toolkit package download. Supplied merchant and billing details, no consent or receipt verification.",
           "routeTemplate": "/api/x402-download",
           "info": {
             "input": {
@@ -231,13 +231,13 @@
       "method": "POST",
       "scheme": "exact",
       "amountAtomic": "1000000",
-      "facilitator": "https://facilitator.xpay.sh",
+      "facilitator": "https://facilitator.payai.network",
       "discoverable": true,
       "routeTemplate": "/api/x402-evaluate",
       "extensions": {
         "bazaar": {
           "discoverable": true,
-          "description": "Agent workflow validator and command-risk scorer for autonomous agents before wallet spend, x402 payments, deployments, token launches, social posts, or credential access.",
+          "description": "Hosted purchase approval policy review for up to ten public actions. 1 USDC on Base per request. Same rules as free review. No toolkit or execution.",
           "routeTemplate": "/api/x402-evaluate",
           "info": {
             "description": "Score an autonomous-agent action manifest for financial, deployment, social, token-launch, destructive-action, and credential risk before execution.",
@@ -424,5 +424,6 @@
   "shortSuccessUrl": "https://agent-commerce-guard.vercel.app/success",
   "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
   "x402Availability": "unverified",
-  "freeReviewUrl": "https://agent-commerce-guard.vercel.app/api/policy-review"
+  "freeReviewUrl": "https://agent-commerce-guard.vercel.app/api/policy-review",
+  "x402Terms": "PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes."
 }

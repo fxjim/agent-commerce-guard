@@ -2,11 +2,14 @@
 
 Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.
 
+API catalog: https://agent-commerce-guard.vercel.app/.well-known/api-catalog
+OpenAPI description: https://agent-commerce-guard.vercel.app/openapi.json
+
 Free policy-only example · POST /api/policy-review · application/json · 20,000 bytes maximum
 
     {"actions": [{"id": "catalog-1", "action": "Read a public catalog", "readOnly": true}, {"id": "print-1", "action": "Buy one proof print", "amountUsd": 20, "approved": true}, {"id": "print-2", "action": "Buy one proof print", "amountUsd": 20, "approved": false}]}
 
-x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically.
+PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes. x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically.
 
 Expected in order: catalog-1 allow, print-1 review, print-2 deny. Private records stay local. The sample needs no purchase.
 

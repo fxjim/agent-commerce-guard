@@ -9,7 +9,9 @@ One fictional payment was authorized. Two identical reports count once. Change t
 
 Both examples are free and independent of the developer download.
 
-### Try a free review
+### Free purchase approval review for AI agents
+
+Find the [API catalog](https://agent-commerce-guard.vercel.app/.well-known/api-catalog) or use the [OpenAPI example](https://agent-commerce-guard.vercel.app/openapi.json) for `POST /api/policy-review`. This example needs no wallet or sign-in.
 
 POST `application/json` to `https://agent-commerce-guard.vercel.app/api/policy-review`. Use public examples only, up to five actions and 20,000 bytes.
 
