@@ -378,16 +378,16 @@
       </section>
       <h2 id="package">What the 1 USDC download includes</h2>
       <p>
-        Version 0.1.3 runs locally on Node.js 20 or newer. The commercial evaluation license covers one machine.
+        Version 0.1.4 runs locally on Node.js 20 or newer. The commercial evaluation license covers one machine.
         The shopping check and archive replay are separate, free browser examples.
         No human review, order monitoring or checkout blocking is included.
-        <strong>Toolkit 0.1.3 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="#input-fix">Free 0.1.1 input fix</a> · <a href="#update">Older 0.1.0 copies only</a>. <a href="#switch">Use the free example for billing frequency</a>.
+        <strong>Toolkit 0.1.4 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="#input-fix">Free 0.1.1 input fix</a> · <a href="#update">Older 0.1.0 copies only</a>. <a href="#switch">Try the separate shopper example</a>.
       </p>
       <p><strong>Checking your first file.</strong> Exit 1 with an API wrapper error means no report was printed. Fix the indicated row and rerun the whole list. A metadata-only <code>actions</code> list can trigger the same error. Keep history under <code>metadata</code>. With direct <code>action</code> or <code>command</code> text, only the outer row is evaluated. Verify every ID and decision, even after exit 0.</p>
       <p>Unpatched 0.1.0 and 0.1.1 can give the wrapper its own result. Use plain local actions and verify the IDs.</p>
       <section id="merchant" aria-labelledby="merchant-title">
             <h3 id="merchant-title">Same $20. Which merchant?</h3>
-            <p>Three fictional rows from the 0.1.3 local Markdown report. Each needs review.</p>
+            <p><a href="../compare/">Compare purchase lists for free →</a> Look for a different merchant or monthly billing. Three fictional rows from the 0.1.4 local Markdown report. Each needs review.</p>
             <div class="print-row"><b>print-a · REVIEW</b><span>Quartz Press</span><span>USD 20 · once</span></div>
             <div class="print-row"><b>print-b · REVIEW</b><span>Cobalt Print</span><span>USD 20 · monthly</span></div>
             <div class="print-row"><b>print-c · REVIEW</b><span>Missing payee</span><span>USD 20 · once</span></div>
@@ -466,16 +466,17 @@ node "/path/to/update.mjs" --apply</code></pre>
 
       <section class="proof">
         <div>
-          <h2>Three local commands</h2>
+          <h2>Four local commands</h2>
           <ul>
             <li><code>acg evaluate</code> reads proposed actions from JSON and reports allow, review or deny. Your workflow decides how to respond.</li>
+            <li><code>acg reconcile</code> compares intended purchases to a second list or full local JSON report. <a href="../compare/#guide">See the commands</a>.</li>
             <li><code>acg scan</code> flags text matching rules in supported local files.</li>
             <li><code>acg init</code> copies the action and policy examples, approval log, launch checklist and guardrail skill.</li>
           </ul>
           <p>The package also includes a sample action file and a local HTTP evaluator. The report lists evidence to collect. It cannot verify who approved an action or whether it happened.</p>
           <p>
             Artifact SHA-1:
-            <code>698850892cace58fd7b419861236e9d10d8ec12e</code>
+            <code>b6b12677337b70af755e2da3487e5f63666187a2</code>
           </p>
         </div>
         <pre><code># Agent Commerce Guard Report

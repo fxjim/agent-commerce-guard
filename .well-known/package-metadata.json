@@ -1,14 +1,14 @@
 {
   "name": "Agent Commerce Guard Package Metadata",
   "product": "Agent Commerce Guard",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "artifact": {
     "type": "npm-tarball",
-    "filename": "agent-commerce-guard-0.1.3.tgz",
-    "bytes": 125421,
-    "shasum": "698850892cace58fd7b419861236e9d10d8ec12e",
+    "filename": "agent-commerce-guard-0.1.4.tgz",
+    "bytes": 129238,
+    "shasum": "b6b12677337b70af755e2da3487e5f63666187a2",
     "shasumAlgorithm": "sha1",
-    "verifyCommand": "shasum agent-commerce-guard-0.1.3.tgz"
+    "verifyCommand": "shasum agent-commerce-guard-0.1.4.tgz"
   },
   "packagePreview": {
     "description": "Public proof of the CLI decision format and the buyer-relevant files inside the paid archive.",
@@ -21,6 +21,7 @@
       "runtime": [
         "bin/agent-commerce-guard.js",
         "src/cli.js",
+        "src/reconcile.mjs",
         "src/policy.js",
         "src/report.js",
         "src/scanner.js",
@@ -38,6 +39,11 @@
       "documentation": [
         "README.md",
         "LICENSE.md"
+      ],
+      "examples": [
+        "examples/intended.json",
+        "examples/received.json",
+        "examples/reordered.json"
       ]
     }
   },

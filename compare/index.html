@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Same $20. Different deal? · Agent Commerce Guard</title>
+<meta name="description" content="Compare two purchase lists locally. Spot a changed payee, monthly billing or missing row even when the totals look right.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132e2e;background:#f4f5ef;font:17px/1.48 system-ui,-apple-system,sans-serif}main,header{width:min(920px,92%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;font-size:14px;border-bottom:1px solid #ccd5cc}header a{font-weight:800;text-decoration:none}a{color:#086050;text-underline-offset:.23em}h1{text-wrap:balance;font-size:clamp(34px,5.8vw,60px);line-height:1.04;letter-spacing:-.055em;margin:30px 0 10px}p{margin:8px 0;overflow-wrap:anywhere}h2{font-size:clamp(22px,3vw,31px);line-height:1.18;letter-spacing:-.03em;margin:6px 0}.small,small{font-size:14px;color:#45615a}nav{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 14px}button{font:inherit;font-weight:650;font-size:15px;min-height:44px;background:white;color:inherit;border:1px solid #bbc9c5;border-radius:9px;padding:8px 13px;cursor:pointer}button[aria-pressed=true],#apply{color:#fff;background:#114c42;border-color:#114c42}button:hover{border-color:#122d28}button:disabled{opacity:.55}button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #2b59c3;outline-offset:2px}
+article,details{border:1px solid #ccd5cc;border-radius:16px;background:white;margin:12px 0;overflow-wrap:anywhere}article{overflow:hidden}section{padding:20px 22px;background:#e7f4ef;color:#124f42}section[data-status=stop]{background:#ffebdd;color:#862e0a}section[data-status=review]{background:#fff1c9;color:#624200}#tag,.cap{font-size:12px;letter-spacing:.095em;font-weight:800;text-transform:uppercase}.pair{border-top:1px solid #dae1db;padding:14px 22px}.heading{font-size:14px;font-weight:750;color:#47645c;margin-bottom:8px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cell{min-width:0}.cap{color:#47645c}strong{display:block;font-size:18px}mark{color:#852e0a;background:#ffebdd;border-radius:4px;font-weight:750}details{padding:0 20px}summary{cursor:pointer;padding:15px 0;font-weight:700}details[open]{padding-bottom:16px}textarea,pre{width:100%;padding:12px;border:1px solid #c8d3cc;border-radius:9px;background:#f7f9f6;color:#152d2a;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,monospace}textarea{height:250px;font-size:16px;resize:vertical}label{display:block;font-weight:650;margin-top:8px}footer{margin:24px 0 46px}#extra:empty{display:none}#extra{padding-left:22px;margin:8px 0 0}code{font-size:.93em}#status:focus{outline-offset:-3px}
+@media(max-width:600px){body{font-size:16px}header{padding:15px 0;font-size:12px}h1{margin-top:20px}nav{margin:15px 0 10px;gap:6px}button{font-size:14px;padding:6px 10px}.pair,section{padding:14px}strong{font-size:16px}.columns{gap:10px}.cell{font-size:15px}details{padding-inline:14px}#inputs{display:block}textarea{height:185px}.heading{font-size:13px}}
+</style>
+</head>
+<body><header><a href="../">← Agent Commerce Guard</a><span>Free · On this device</span></header>
+<main>
+<h1>Same $20. Different deal?</h1>
+<p>Compare the original request with what came back. The two print orders have the same price. Follow each ID, even if the order changes.</p>
+<nav aria-label="Fictional examples" id="presets"></nav>
+<article><section id="status" role="status" aria-live="polite" tabindex="-1" data-status="stop"><div id="tag">Comparison paused</div><h2 id="title">Waiting for the local check</h2><p id="next">If the check cannot load, stop here.</p><ul id="extra"></ul></section><div id="rows"></div></article>
+<p class="small" id="policy"></p>
+<p class="small">A match only compares supplied fields. Verify current permission separately. This page cannot place orders or confirm payment or delivery.</p>
+<details id="editor"><summary>Inspect or change the two lists</summary>
+<p>Use fictional JSON. Changes stay in this page. Start with an independent original and a separate list or the full local JSON report. Keep sensitive records offline.</p>
+<div id="inputs" class="columns">
+<label>Intended purchases<textarea id="left" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+<label>Received list or report<textarea id="right" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label></div>
+<button id="apply" disabled>Compare changes</button> <button id="reset" disabled>Reset example</button>
+<details><summary>See comparison output</summary><pre id="output"></pre></details>
+</details>
+<details id="guide"><summary>Run the same check in toolkit 0.1.4</summary>
+<p>Use Node.js 20 or newer in your extracted package folder. The first command flags monthly billing. The second reverses the original order with no change in terms.</p>
+<pre>node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json
+node bin/agent-commerce-guard.js reconcile examples/intended.json examples/reordered.json</pre>
+<p>Use one plain row per purchase. Supply a unique <code>id</code>, <code>action</code>, <code>payee</code> or <code>merchant</code>, <code>amountUsd</code> and <code>frequency</code> (once or monthly in this example). For policy results use the complete local JSON evaluation report on the right. Hosted decisions alone lack the source rows.</p>
+<p>Exit 1 means no usable comparison. Exit 2 means stop or review. Exit 0 means terms only. Keep denials stopped and reviews paused. Your application enforces those decisions.</p>
+</details>
+<footer><a href="../sample/#merchant">View the sample report</a> · <a href="../">Back to Guard</a></footer>
+</main>
+<script type="module" src="./compare.js"></script>
+</body></html>

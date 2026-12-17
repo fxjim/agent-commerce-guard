@@ -1,6 +1,6 @@
 {
   "name": "Agent Commerce Guard",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Free purchase approval review for AI agents, up to five public actions over HTTP or MCP. Returns allow, review or deny. No execution. Separate 1 USDC Base offers for the local toolkit and larger hosted reviews.",
   "url": "https://agent-commerce-guard.vercel.app",
   "imageUrl": "https://agent-commerce-guard.vercel.app/og-image.png",
@@ -62,7 +62,7 @@
   ],
   "deliverable": {
     "type": "npm tarball",
-    "filename": "agent-commerce-guard-0.1.3.tgz",
+    "filename": "agent-commerce-guard-0.1.4.tgz",
     "metadataUrl": "https://agent-commerce-guard.vercel.app/package-metadata.json",
     "wellKnownMetadataUrl": "https://agent-commerce-guard.vercel.app/.well-known/package-metadata.json",
     "contents": [
@@ -150,7 +150,7 @@
             "output": {
               "type": "binary",
               "example": {
-                "package": "agent-commerce-guard-0.1.3.tgz",
+                "package": "agent-commerce-guard-0.1.4.tgz",
                 "contents": [
                   "acg CLI",
                   "agent-commerce policy rules",
@@ -437,5 +437,11 @@
       "product": "toolkit",
       "channel": "direct Base USDC"
     }
+  },
+  "localComparison": {
+    "browser": "https://agent-commerce-guard.vercel.app/landing/compare",
+    "example": "node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json",
+    "mode": "Local only. The browser example is free. The reconcile command is in toolkit 0.1.4.",
+    "scope": "Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped."
   }
 }
