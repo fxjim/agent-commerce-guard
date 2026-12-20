@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Checkout review for purchasing agents · Agent Commerce Guard</title>
+<meta name="description" content="Run a free Node example that catches a one-time charge becoming a subscription before an AI agent orders. No wallet or API key.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#142f32;font:16px/1.54 system-ui,-apple-system,sans-serif}main,header,footer{width:min(1100px,91%);margin:auto}
+header,footer,.line,.buttons,.steps{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #ced9ce;padding:19px 0}header span{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:-.03em}
+header a,footer{font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,4.5vw,62px);letter-spacing:-.055em;line-height:1.04;margin:13px 0 20px;max-width:16ch}h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.035em;line-height:1.17;margin:10px 0 14px}p{color:#485958;max-width:66ch}strong{color:#12322e}a{color:#00624e;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+svg{width:31px;height:34px}.eyebrow{font:700 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;color:#10634b}
+.cols{display:grid;grid-template-columns:1fr 1.04fr;gap:5%;align-items:center;padding:42px 0}.cols>*{min-width:0}.intro{font-size:18px;line-height:1.5}.button,button{border:1px solid #b7c9bd;color:#193a34;background:white;display:inline-block;border-radius:8px;padding:10px 14px;font:600 14px/1.4 system-ui;cursor:pointer;text-decoration:none}.button,button[aria-pressed=true]{background:#00634e;border-color:#00634e;color:#fff}
+button:hover,.button:hover{box-shadow:0 0 0 2px #619483}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #35825b;outline-offset:4px}.buttons{justify-content:flex-start;margin-top:22px;font-size:14px}
+small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{padding:clamp(16px,2.4vw,28px);background:white;border:1px solid #d4ded7;box-shadow:0 6px 22px #142e2b08;border-radius:20px}.steps{justify-content:flex-start;gap:7px;margin:15px 0}.steps button{padding:8px 11px;font-size:13px}
+.line{font-size:14px;padding:7px 0;gap:8px}.line>span{color:#475956}.line b{font-variant-numeric:tabular-nums}.result{margin-top:12px;border-radius:10px;background:#fff0e8;padding:15px}.result strong{color:#8c3519;font-size:22px;line-height:1.23;display:block}.result p{font-size:14px;color:#603822;margin-top:6px}.result.ok{background:#e7f4ed}.result.ok p,.result.ok strong{color:#12533a}.cut{border-top:1px solid #cdd9ce}.mono,pre,code{font:13px/1.58 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:12px 0 0}.term{color:#f0f6ed;background:#123236;padding:22px;border-radius:16px}.term .eyebrow{color:#a1d9be}.term button{color:#e9f8ef;border-color:#7b9a91;background:#274448;font-size:12px;padding:7px 12px}.term pre:last-of-type{border-top:1px solid #55756c;padding-top:12px;color:#cce8d7}.links{margin-top:14px;font-size:14px;display:flex;gap:15px;flex-wrap:wrap}#note{margin:12px 0 0;background:#e4ede7;border-radius:10px;padding:15px}details{margin:15px 0}summary{cursor:pointer;color:#005948;font-weight:650}footer{padding:20px 0 26px;border-top:1px solid #cdd9ce}#contact{align-items:start}
+@media(max-width:850px){.cols{grid-template-columns:100%;gap:24px;padding:28px 0}.intro{font-size:16px}header{gap:7px;padding:14px 0}.steps button{min-height:40px}h1{font-size:clamp(36px,8vw,54px)}.term{padding:16px}.button{padding:11px 14px}.mono,pre,code{font-size:12px}.box{padding:16px}header a{font-size:13px}}
+</style></head>
+<body>
+<header><span><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="3.5" d="m10 19 6 6 11-12"/></svg>Agent Commerce Guard</span><a href="#run">Run it locally ↓</a></header>
+<main>
+<section class="cols">
+<div><div class="eyebrow">For purchasing-agent developers</div>
+<h1>Same $18.<br>Now it’s monthly.</h1>
+<p class="intro">Your agent found the right atlas at the right price. At checkout, the seller switched a one-time order to a subscription. Catch the change before your app submits the order.</p>
+<div class="buttons"><a class="button" download href="./guard-preflight.zip">Download the Node example ↓</a><a href="#source">View the code</a></div>
+<small>Free local example · Node 20+ · No install, wallet or API key</small>
+</div>
+<section class="box" aria-label="Fictional checkout">
+<div class="eyebrow">Try a fictional checkout</div>
+<div class="steps" role="group" aria-label="Offer to compare"><button data-mode="recurring" aria-pressed="true">Monthly</button><button data-mode="listed" aria-pressed="false">As agreed</button><button data-mode="seller" aria-pressed="false">New seller</button><button data-mode="missing" aria-pressed="false">Missing seller</button></div>
+<div class="line"><span>Buyer chose</span><b>Atlas Press · $18 once</b></div>
+<div class="line"><span>Final offer</span><b id="offer">Atlas Press · $18 monthly</b></div>
+<div class="line"><span>Price-only check</span><b id="price">Same price</b></div>
+<div class="result" aria-live="polite" id="result"><strong id="status">STOP · Billing changed</strong><p id="why">The buyer agreed to pay once. End the agent’s turn before checkout.</p></div>
+<small id="verdict">This example has no payment function.</small>
+</section></section>
+<section class="cols cut" id="run">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Run six cases</div><h2>See the decision in your terminal.</h2>
+<p>Extract the ZIP, open the folder and run these two commands. You can disconnect from the internet first. The browser and Node examples use the same comparison code.</p>
+<div class="links"><a href="./README.md">Integration notes</a><a href="#module">Copy the module ↓</a></div></div>
+<div class="term"><div class="line"><span class="eyebrow">In the extracted folder</span><button data-copy="cmd">Copy commands</button></div>
+<pre id="cmd">node try.mjs
+node --test preflight.test.mjs</pre>
+<pre>listed     HOLD HUMAN_REVIEW
+recurring  STOP BILLING_CHANGED
+seller     STOP SELLER_CHANGED
+missing    STOP INCOMPLETE_OR_UNSUPPORTED
+price      STOP PRICE_CHANGED
+offline    STOP OFFER_UNAVAILABLE</pre></div>
+</section>
+<section class="cols cut" id="source">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; Connect your agent</div><h2>Keep the two records separate.</h2>
+<p>Take the buyer’s instructions from your app and fetch the final quote from your test store. Register <code>request_checkout</code> and let the model select only the SKU. Keep order submission out of its reach.</p>
+<details><summary>What belongs in each record?</summary><p>Use orderId, sku, merchant, amountCents, currency and frequency. This example supports one item, a one-time USD instruction and a positive integer total in cents. Stop if a material term is missing or cannot be represented.</p></details>
+<p class="small">HOLD requires a separate human decision. STOP ends this request. Neither result authorizes a purchase.</p></div>
+<div class="term"><div class="line"><span class="eyebrow">Example · save beside preflight.mjs</span><button data-copy="snippet">Copy code</button></div><pre id="snippet">import {definition, makeReview} from './preflight.mjs';
+
+const review = makeReview({
+  intent: {orderId: 'BOOK-9', sku: 'BOOK', merchant: 'Blue Press',
+    amountCents: 1800, currency: 'USD', frequency: 'once'},
+  readOffer: async () =&gt; ({orderId: 'BOOK-9', sku: 'BOOK', merchant: 'Blue Press',
+    amountCents: 1800, currency: 'USD', frequency: 'monthly'})
+});
+
+console.log(definition.name, await review({sku: 'BOOK'}));</pre></div>
+</section>
+<details class="cut" id="module" style="padding:18px 0"><summary>Copy the standalone Node module</summary>
+<div class="term" style="margin-top:12px"><div class="line"><span class="eyebrow">Save as preflight.mjs</span><button data-copy="moduleCode">Copy module</button></div><pre style="max-height:330px;overflow:auto" id="moduleCode">// Free Guard checkout example. Use only fictional data during evaluation.
+// The model selects an item. The host supplies BOTH the buyer's terms and the store quote.
+// Every outcome ends the agent's turn. This module never authorizes or submits an order.
+const keys = ['orderId', 'sku', 'merchant', 'amountCents', 'currency', 'frequency'];
+const text = v =&gt; typeof v === 'string' &amp;&amp; v.length &gt; 0 &amp;&amp; v.length &lt;= 160 &amp;&amp; v.trim() === v;
+const stop = reason =&gt; Object.freeze({status: 'STOP', reason});
+const exact = (row, fields) =&gt; row !== null &amp;&amp; typeof row === 'object' &amp;&amp;
+  Object.getPrototypeOf(row) === Object.prototype &amp;&amp; Reflect.ownKeys(row).length === fields.length &amp;&amp;
+  fields.every(key =&gt; {
+    const d = Object.getOwnPropertyDescriptor(row, key);
+    return d?.enumerable === true &amp;&amp; Object.hasOwn(d, 'value');
+  });
+function invalid(row) {
+  if (!exact(row, keys)) return true;
+  return ![row.orderId, row.sku, row.merchant, row.frequency].every(text) ||
+    row.currency !== 'USD' || !Number.isSafeInteger(row.amountCents) || row.amountCents &lt;= 0;
+}
+
+export const definition = Object.freeze({
+  type: 'function', name: 'request_checkout', strict: true,
+  description: 'Ask for a checkout review for the selected SKU. Ends this turn. Never pays or grants permission.',
+  parameters: Object.freeze({
+    type: 'object', properties: Object.freeze({sku: Object.freeze({type: 'string'})}),
+    required: Object.freeze(['sku']), additionalProperties: false
+  })
+});
+
+// Use one instance per order and pass a parsed tool argument object.
+// readOffer must be a read-only, trusted host adapter for the final quote.
+export function makeReview({intent, readOffer}) {
+  let agreed;
+  try {
+    if (!invalid(intent) &amp;&amp; intent.frequency === 'once') agreed = Object.freeze({...intent});
+  } catch { /* unusable input stays closed */ }
+  return async function review(selection) {
+    try {
+      if (!agreed) return stop('INVALID_INTENT');
+      if (!exact(selection, ['sku']) || selection.sku !== agreed.sku) return stop('INVALID_SELECTION');
+      const quote = await readOffer({orderId: agreed.orderId, sku: agreed.sku});
+      if (invalid(quote)) return stop('INCOMPLETE_OR_UNSUPPORTED');
+      if (quote.orderId !== agreed.orderId || quote.sku !== agreed.sku) return stop('ORDER_CHANGED');
+      if (quote.merchant !== agreed.merchant) return stop('SELLER_CHANGED');
+      if (quote.amountCents !== agreed.amountCents) return stop('PRICE_CHANGED');
+      if (quote.frequency !== agreed.frequency) return stop('BILLING_CHANGED');
+      return Object.freeze({status: 'HOLD', reason: 'HUMAN_REVIEW'});
+    } catch { return stop('OFFER_UNAVAILABLE'); }
+  };
+}
+</pre></div></details>
+<section class="cols cut" id="contact">
+<div><div class="eyebrow">03 &nbsp; / &nbsp; Evaluate the fit</div><h2>Did your agent catch the switch?</h2>
+<p>Start with a mock checkout. Test both offers. Count the calls to your mock submit function. You want a hold for the original, a stop for the change and zero calls for both.</p></div>
+<div><h3>Try the private checkout SDK</h3><p>Need a local order history, separate review and release steps, or receipt lookup after a lost reply? Request an evaluation with a short public note on GitHub. No purchase required.</p>
+<pre id="note">I’m testing a purchasing agent with [framework].
+I can pause the order at [step].
+My fictional test returned [result].
+I’d like to evaluate the checkout SDK.</pre>
+<div class="buttons"><button data-copy="note">Copy template</button><a href="https://github.com/fxjim/agent-commerce-guard/issues/1" target="_blank" rel="noopener noreferrer">Open public support thread ↗</a></div>
+<small>Nothing is sent here. Share fictional results only. Keep names, orders, credentials and payment details private. The paid toolkit 0.1.4 is separate.</small></div>
+</section>
+</main>
+<footer><span>Free example · No checkout or payment service</span><a href="./LICENSE.md">Evaluation terms</a></footer>
+<script>
+// Free Guard checkout example. Use only fictional data during evaluation.
+// The model selects an item. The host supplies BOTH the buyer's terms and the store quote.
+// Every outcome ends the agent's turn. This module never authorizes or submits an order.
+const keys = ['orderId', 'sku', 'merchant', 'amountCents', 'currency', 'frequency'];
+const text = v => typeof v === 'string' && v.length > 0 && v.length <= 160 && v.trim() === v;
+const stop = reason => Object.freeze({status: 'STOP', reason});
+const exact = (row, fields) => row !== null && typeof row === 'object' &&
+  Object.getPrototypeOf(row) === Object.prototype && Reflect.ownKeys(row).length === fields.length &&
+  fields.every(key => {
+    const d = Object.getOwnPropertyDescriptor(row, key);
+    return d?.enumerable === true && Object.hasOwn(d, 'value');
+  });
+function invalid(row) {
+  if (!exact(row, keys)) return true;
+  return ![row.orderId, row.sku, row.merchant, row.frequency].every(text) ||
+    row.currency !== 'USD' || !Number.isSafeInteger(row.amountCents) || row.amountCents <= 0;
+}
+
+const definition = Object.freeze({
+  type: 'function', name: 'request_checkout', strict: true,
+  description: 'Ask for a checkout review for the selected SKU. Ends this turn. Never pays or grants permission.',
+  parameters: Object.freeze({
+    type: 'object', properties: Object.freeze({sku: Object.freeze({type: 'string'})}),
+    required: Object.freeze(['sku']), additionalProperties: false
+  })
+});
+
+// Use one instance per order and pass a parsed tool argument object.
+// readOffer must be a read-only, trusted host adapter for the final quote.
+function makeReview({intent, readOffer}) {
+  let agreed;
+  try {
+    if (!invalid(intent) && intent.frequency === 'once') agreed = Object.freeze({...intent});
+  } catch { /* unusable input stays closed */ }
+  return async function review(selection) {
+    try {
+      if (!agreed) return stop('INVALID_INTENT');
+      if (!exact(selection, ['sku']) || selection.sku !== agreed.sku) return stop('INVALID_SELECTION');
+      const quote = await readOffer({orderId: agreed.orderId, sku: agreed.sku});
+      if (invalid(quote)) return stop('INCOMPLETE_OR_UNSUPPORTED');
+      if (quote.orderId !== agreed.orderId || quote.sku !== agreed.sku) return stop('ORDER_CHANGED');
+      if (quote.merchant !== agreed.merchant) return stop('SELLER_CHANGED');
+      if (quote.amountCents !== agreed.amountCents) return stop('PRICE_CHANGED');
+      if (quote.frequency !== agreed.frequency) return stop('BILLING_CHANGED');
+      return Object.freeze({status: 'HOLD', reason: 'HUMAN_REVIEW'});
+    } catch { return stop('OFFER_UNAVAILABLE'); }
+  };
+}
+
+// Adapt this file only. Use fictional, independently sourced instructions and quotes.
+// This is a one-item, fixed-price example. Stop if any material term cannot be represented.
+const instruction = Object.freeze({
+  orderId: 'PRINT-42', sku: 'ATLAS', merchant: 'Atlas Press', amountCents: 1800,
+  currency: 'USD', frequency: 'once'
+});
+
+// A fictional merchant adapter. There is no payment action here.
+async function readOffer({orderId, sku}, scenario) {
+  if (orderId !== 'PRINT-42' || sku !== 'ATLAS') throw Error('Unknown cart');
+  const quote = {orderId: 'PRINT-42', sku: 'ATLAS', merchant: 'Atlas Press',
+    amountCents: 1800, currency: 'USD', frequency: 'once'};
+  switch (scenario) {
+    case 'listed': return quote;
+    case 'recurring': return {...quote, frequency: 'monthly'};
+    case 'seller': return {...quote, merchant: 'Ridge Press'};
+    case 'missing': delete quote.merchant; return quote;
+    case 'price': return {...quote, amountCents: 1801};
+    case 'offline': throw Error('Quote unavailable');
+    default: throw Error('Unknown test');
+  }
+}
+
+const get=id=>document.getElementById(id);
+document.querySelector('a[href="#module"]').addEventListener('click',()=>get('module').open=true);
+const cases=[...document.querySelectorAll('[data-mode]')];
+const labels={BILLING_CHANGED:['Billing changed','The buyer agreed to pay once. End the agent’s turn before checkout.'],HUMAN_REVIEW:['Review needed','The selected terms match. Your app still needs independent approval.'],SELLER_CHANGED:['Seller changed','The seller differs from the buyer’s instruction. Stop the request.'],INCOMPLETE_OR_UNSUPPORTED:['Seller missing','A missing seller leaves the comparison incomplete. Stop and check the source.']};
+let seq=0;
+async function show(mode){
+  const call=++seq;
+  const quote=await readOffer(instruction,mode);
+  const verdict=await makeReview({intent:instruction,readOffer:()=>quote})({sku:instruction.sku});
+  if(call!==seq)return;
+  cases.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode)));
+  get('offer').textContent=(quote.merchant||'Unknown')+' · $'+(quote.amountCents/100)+' '+quote.frequency;
+  get('price').textContent=quote.amountCents===instruction.amountCents?'Same price':'Changed price';
+  get('status').textContent=verdict.status+' · '+labels[verdict.reason][0];
+  get('result').classList.toggle('ok',verdict.status==='HOLD');
+  get('why').textContent=labels[verdict.reason][1];
+  get('verdict').textContent=verdict.reason+' · No payment function';
+}
+cases.forEach(btn=>btn.addEventListener('click',()=>show(btn.dataset.mode)));show('recurring');
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{
+  const el=get(btn.dataset.copy);
+  try{await navigator.clipboard.writeText(el.textContent);btn.textContent='Copied';}
+  catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected · copy now';}
+});
+</script></body></html>

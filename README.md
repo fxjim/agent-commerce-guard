@@ -1,5 +1,7 @@
 # Agent Commerce Guard
 
+**[Building a purchasing agent? Test checkout before it orders.](https://fxjim.github.io/agent-commerce-guard/developers/)** Catch an $18 one-time purchase changing to $18 monthly. [Download the free Node example](https://fxjim.github.io/agent-commerce-guard/developers/guard-preflight.zip), extract it and run `node try.mjs`. Six local cases, no account or wallet. Both STOP and HOLD end the agent’s turn. [View the integration](./developers/README.md).
+
 [Compare two purchase lists for free](https://fxjim.github.io/agent-commerce-guard/compare/) · Same $20, changed merchant or monthly billing. [Run the toolkit example](#compare-intended-purchases-with-received-rows).
 
 **[Check the seller before a transfer lookup](https://fxjim.github.io/agent-commerce-guard/seller-check/).** Check who sold the order before choosing a transfer lookup. Ask for a missing seller name only. Stop for another seller, x402 or a hosted review. Only a direct Base USDC transfer for the Agent Commerce Guard toolkit fits. Never infer payment or delivery. The browser check stays local. For public examples use POST https://agent-commerce-guard.vercel.app/api/seller-check with seller, product and channel. Do not submit transaction details. Manual verification links wait for you to confirm the order and choose Verify.

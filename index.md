@@ -1,5 +1,7 @@
 # Agent Commerce Guard
 
+**[Building a purchasing agent? Test checkout before it orders.](https://fxjim.github.io/agent-commerce-guard/developers/)** Catch an $18 one-time purchase changing to $18 monthly. [Download the free Node example](https://fxjim.github.io/agent-commerce-guard/developers/guard-preflight.zip), extract it and run `node try.mjs`. Six local cases, no account or wallet. Both STOP and HOLD end the agent’s turn. [View the integration](./developers/README.md).
+
 **[Try the free purchase comparison](https://fxjim.github.io/agent-commerce-guard/compare/).** Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped. In the extracted 0.1.4 folder run `node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json`. Expect a stop because print-a changes from once to monthly. [Guide](https://agent-commerce-guard.vercel.app/landing/compare#guide).
 
 **[Did the agent pay twice? Try the $18 receipt replay](https://fxjim.github.io/agent-commerce-guard/replay/)**
