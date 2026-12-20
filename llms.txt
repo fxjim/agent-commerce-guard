@@ -7,6 +7,8 @@ Free test files https://fxjim.github.io/agent-commerce-guard/developers/guard-ch
 Free Node checkout review for developers building purchasing agents · https://fxjim.github.io/agent-commerce-guard/developers/
 Download https://fxjim.github.io/agent-commerce-guard/developers/guard-preflight.zip and inspect the source. Run node try.mjs with fictional data. The agent selects a SKU. The host compares the final seller, total and billing terms with independent instructions. STOP and HOLD both end the agent turn. No purchase, wallet, account or payment tool. This is separate from the paid toolkit and the private checkout SDK.
 
+Compare batches in the local 0.1.4 toolkit · https://fxjim.github.io/agent-commerce-guard/developers/#toolkit · Optional 1 USDC on Base. Test the comparison in the free browser example first. A match never authorizes spending. The private checkout SDK is separate.
+
 Compare two purchase lists locally · https://agent-commerce-guard.vercel.app/landing/compare
 Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped. Free browser example or local toolkit 0.1.4 command: node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json. The hosted evaluator alone does not perform this comparison.
 

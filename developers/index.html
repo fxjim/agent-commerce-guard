@@ -19,7 +19,7 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 .line{font-size:14px;padding:7px 0;gap:8px}.line>span{color:#475956}.line b{font-variant-numeric:tabular-nums}.result{margin-top:12px;border-radius:10px;background:#fff0e8;padding:15px}.result strong{color:#8c3519;font-size:22px;line-height:1.23;display:block}.result p{font-size:14px;color:#603822;margin-top:6px}.result.ok{background:#e7f4ed}.result.ok p,.result.ok strong{color:#12533a}.cut{border-top:1px solid #cdd9ce}.mono,pre,code{font:13px/1.58 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:12px 0 0}.term{color:#f0f6ed;background:#123236;padding:22px;border-radius:16px}.term .eyebrow{color:#a1d9be}.term button{color:#e9f8ef;border-color:#7b9a91;background:#274448;font-size:12px;padding:7px 12px}.term pre:last-of-type{border-top:1px solid #55756c;padding-top:12px;color:#cce8d7}.links{margin-top:14px;font-size:14px;display:flex;gap:15px;flex-wrap:wrap}#note{margin:12px 0 0;background:#e4ede7;border-radius:10px;padding:15px}details{margin:15px 0}summary{cursor:pointer;color:#005948;font-weight:650}footer{padding:20px 0 26px;border-top:1px solid #cdd9ce}#contact{align-items:start}
 @media(max-width:850px){.cols{grid-template-columns:100%;gap:24px;padding:28px 0}.intro{font-size:16px}header{gap:7px;padding:14px 0}.steps button{min-height:40px}h1{font-size:clamp(36px,8vw,54px)}.term{padding:16px}.button{padding:11px 14px}.mono,pre,code{font-size:12px}.box{padding:16px}header a{font-size:13px}}
 #test .steps{margin:8px 0 18px}#test .steps button[aria-pressed=true]{color:#133b30;background:#e0f5bd;border-color:#e0f5bd}#test .term small{color:#ceded9;margin-top:16px}#test .term pre{border:0;border-radius:6px;padding:10px 12px;background:#08272a;margin:2px 0 5px}#test .term p{font-size:14px;margin:6px 0 16px}#test .good{color:#b7e9ae}#test .bad{color:#ffc1a2}#test{scroll-margin-top:12px}#test .term button:focus-visible{outline-color:#c6efb1}
-</style></head>
+#toolkit .box h3{margin:10px 0}#kitCmd{padding:12px;background:#eff4eb;color:#163d32;border-radius:6px;margin-bottom:8px}#toolkit{scroll-margin-top:12px}</style></head>
 <body>
 <header><span><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="3.5" d="m10 19 6 6 11-12"/></svg>Agent Commerce Guard</span><a href="#test">Test your handler ↓</a></header>
 <main>
@@ -27,8 +27,8 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 <div><div class="eyebrow">For purchasing-agent developers</div>
 <h1>Same $18.<br>Now it’s monthly.</h1>
 <p class="intro">Your agent found the right atlas at the right price. At checkout, the seller switched a one-time order to a subscription. Catch the change before your app submits the order.</p>
-<div class="buttons"><a class="button" href="#test">Test in Python or Node ↓</a><a href="#source">View the Node example</a></div>
-<small>Free local example · No account, wallet or API key</small>
+<div class="buttons"><a class="button" href="#test">Test in Python or Node ↓</a><a href="#toolkit">Compare batches · 1 USDC</a></div>
+<small>Free local test · No account, wallet or API key · <a href="#source">View the Node example</a></small>
 </div>
 <section class="box" aria-label="Fictional checkout">
 <div class="eyebrow">Try a fictional checkout</div>
@@ -64,6 +64,20 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 <p class="bad">3/12 passed · 9 mock submits</p></div>
 <small>The second command fails on purpose. The monthly order still costs $18, so the faulty handler calls the counter despite STOP.</small>
 </div>
+</section>
+<section class="cols cut" id="toolkit" aria-labelledby="kitTitle">
+<div><div class="eyebrow">Optional purchase &nbsp; / &nbsp; 1 USDC on Base</div>
+<h2 id="kitTitle">Need to compare every order in a batch?</h2>
+<p>Keep the free test if you only need to check your handler. For a batch, the local toolkit compares a separate list of approved terms with the rows your agent returns. Your app can use the exit code to pause the order.</p>
+<div class="buttons"><a class="button" href="../compare/">Try the comparison free</a><a id="payKit" href="https://agent-commerce-guard.vercel.app/pay">Buy toolkit 0.1.4 · 1 USDC ↗</a></div>
+<small>One local machine · Node 20+ · <a href="../LICENSE.md">Evaluation terms</a>. The private checkout SDK is separate. A match never authorizes payment.</small></div>
+<div class="box"><div class="eyebrow">Inside the download</div>
+<h3>Two $20 orders, one change</h3>
+<p>One print now renews monthly. The other hasn’t changed. Run the included example after extracting the toolkit.</p>
+<pre id="kitCmd">node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json</pre>
+<div class="line"><span>Changed billing</span><b>STOP · exit 2</b></div>
+<div class="line"><span>Same rows reordered</span><b>Terms only · exit 0</b></div>
+<small>Exit 1 means the comparison failed. Your app must handle errors and enforce holds. <a href="https://fxjim.github.io/agent-commerce-guard/sample/">Inspect the package</a></small></div>
 </section>
 <section class="cols cut" id="run">
 <div><div class="eyebrow">01 &nbsp; / &nbsp; Node quickstart</div><h2>See the decision in your terminal.</h2>
@@ -158,7 +172,7 @@ I’d like to evaluate the checkout SDK.</pre>
 <small>Nothing is sent here. Share fictional results only. Keep names, orders, credentials and payment details private. The paid toolkit 0.1.4 is separate.</small></div>
 </section>
 </main>
-<footer><span>Free example · No checkout or payment service</span><a href="./LICENSE.md">Evaluation terms</a></footer>
+<footer><span>The free test never places an order</span><a href="./LICENSE.md">Evaluation terms</a></footer>
 <script>
 // Free Guard checkout example. Use only fictional data during evaluation.
 // The model selects an item. The host supplies BOTH the buyer's terms and the store quote.
