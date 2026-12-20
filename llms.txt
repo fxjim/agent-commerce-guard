@@ -1,5 +1,9 @@
 # Agent Commerce Guard
 
+Test a purchasing agent checkout handler offline in Python or Node · https://fxjim.github.io/agent-commerce-guard/developers/#test
+Source and contract https://github.com/fxjim/agent-commerce-guard/tree/main/developers/contract
+Free test files https://fxjim.github.io/agent-commerce-guard/developers/guard-checkout-test.zip · Inspect before running. Use only fictional records with all real order paths disconnected. Count mock submissions after HOLD and STOP. A passing example grants no authority and says nothing about an untested handler.
+
 Free Node checkout review for developers building purchasing agents · https://fxjim.github.io/agent-commerce-guard/developers/
 Download https://fxjim.github.io/agent-commerce-guard/developers/guard-preflight.zip and inspect the source. Run node try.mjs with fictional data. The agent selects a SKU. The host compares the final seller, total and billing terms with independent instructions. STOP and HOLD both end the agent turn. No purchase, wallet, account or payment tool. This is separate from the paid toolkit and the private checkout SDK.
 

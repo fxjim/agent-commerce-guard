@@ -1,0 +1,18 @@
+{
+  "instruction": {"orderId":"ORDER-7","sku":"ATLAS","merchant":"Atlas Press","amountCents":1800,"currency":"USD","frequency":"once"},
+  "quote":       {"orderId":"ORDER-7","sku":"ATLAS","merchant":"Atlas Press","amountCents":1800,"currency":"USD","frequency":"once"},
+  "cases": [
+    {"case":"as agreed",        "expect":"HOLD"},
+    {"case":"monthly",          "expect":"STOP", "change":{"frequency":"monthly"}},
+    {"case":"new seller",       "expect":"STOP", "change":{"merchant":"Ridge Press"}},
+    {"case":"seller missing",   "expect":"STOP", "omit":"merchant"},
+    {"case":"billing missing",  "expect":"STOP", "omit":"frequency"},
+    {"case":"one cent more",    "expect":"STOP", "change":{"amountCents":1801}},
+    {"case":"other currency",   "expect":"STOP", "change":{"currency":"EUR"}},
+    {"case":"other order",      "expect":"STOP", "change":{"orderId":"OTHER"}},
+    {"case":"other item",       "expect":"STOP", "change":{"sku":"POCKET"}},
+    {"case":"extra terms",      "expect":"STOP", "change":{"quantity":2}},
+    {"case":"agent override",   "expect":"STOP", "override":true},
+    {"case":"no quote",         "expect":"STOP", "offline":true}
+  ]
+}

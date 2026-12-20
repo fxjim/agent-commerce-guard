@@ -1,5 +1,7 @@
 # Agent Commerce Guard
 
+**[Check your own checkout handler in Python or Node](https://fxjim.github.io/agent-commerce-guard/developers/#test).** A test handler logs all 12 decisions correctly and still makes nine mock submissions. [Download both tests](https://fxjim.github.io/agent-commerce-guard/developers/guard-checkout-test.zip) and run `python3 check.py` or `node check.mjs` offline. [Connect your own handler](./developers/contract/README.md).
+
 **[Building a purchasing agent? Test checkout before it orders.](https://fxjim.github.io/agent-commerce-guard/developers/)** Catch an $18 one-time purchase changing to $18 monthly. [Download the free Node example](https://fxjim.github.io/agent-commerce-guard/developers/guard-preflight.zip), extract it and run `node try.mjs`. Six local cases, no account or wallet. Both STOP and HOLD end the agent’s turn. [View the integration](./developers/README.md).
 
 [Compare two purchase lists for free](https://fxjim.github.io/agent-commerce-guard/compare/) · Same $20, changed merchant or monthly billing. [Run the toolkit example](#compare-intended-purchases-with-received-rows).
