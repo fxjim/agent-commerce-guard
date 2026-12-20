@@ -1,5 +1,7 @@
 # Agent Commerce Guard
 
+[Try the $23 checkout example](https://agent-commerce-guard.vercel.app/landing/checkout-review). Two $23 quotes can spend different rewards. Check fees, discounts, store credit and early submission attempts before an agent orders. Run `node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json` in the extracted toolkit. Expect STOP (exit 2). Use unchanged.json instead of reward.json for HOLD (exit 3). Treat errors as a stop. Neither result authorizes submission.
+
 **[Check your own checkout handler in Python or Node](https://fxjim.github.io/agent-commerce-guard/developers/#test).** A test handler logs all 12 decisions correctly and still makes nine mock submissions. [Download both tests](https://fxjim.github.io/agent-commerce-guard/developers/guard-checkout-test.zip) and run `python3 check.py` or `node check.mjs` offline. [Connect your own handler](./developers/contract/README.md).
 
 [Compare batches in a local workflow](https://fxjim.github.io/agent-commerce-guard/developers/#toolkit). The optional [1 USDC Base toolkit](https://agent-commerce-guard.vercel.app/pay) checks a separate purchase list against returned rows and gives your app an exit code to enforce. [Try the comparison free](https://fxjim.github.io/agent-commerce-guard/compare/). The private checkout SDK is separate.
@@ -39,7 +41,7 @@ Expect `catalog-1` allow, `print-1` review and `print-2` deny. Confirm the IDs. 
 
 Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.
 
-> **Toolkit 0.1.4 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Use the separate reconcile command to compare purchase rows. Receipt Replay remains a free example.
+> **Toolkit 0.1.5 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Use the separate reconcile command to compare purchase rows. Receipt Replay remains a free example.
 
 **Already own 0.1.1?** [Get the free input fix](https://fxjim.github.io/agent-commerce-guard/sample/#input-fix) for your original `agent-commerce-guard-0.1.1.tgz`. If you used x402, skip the payment command. No wallet or receipt is needed. The [ZIP](https://fxjim.github.io/agent-commerce-guard/sample/input-fix-0.1.1.zip) prepares a separate local copy. Toolkit 0.1.2 and later already include this check.
 
@@ -77,7 +79,7 @@ support before payment, then verifies the Base USDC transaction server-side.
 For a direct Base toolkit purchase, confirm the order and choose Verify. Refreshing preserves the supplied transaction hash in the URL. Keep it private. A comparison result never unlocks a download.
 
 The public package proof shows the exact CLI report format and file inventory
-before payment. Regression tests compare the samples to the released 0.1.4
+before payment. Regression tests compare the samples to the released 0.1.5
 evaluator and the current engine and verify each advertised file against the paid tarball:
 
 - https://agent-commerce-guard.vercel.app/sample-report
@@ -86,7 +88,7 @@ evaluator and the current engine and verify each advertised file against the pai
 
 ## Financial approval and migration
 
-For the hosted evaluator or toolkit 0.1.4, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
+For the hosted evaluator or toolkit 0.1.5, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
 
 Keep actual commitments in top-level `amountUsd` and `budgetUsd`. Either positive value declares financial exposure even in a mixed task. Keep past figures in a separate `reference` object, which is context only. It cannot approve or offset an actual cost. Financial action words can also trigger review. Never move a real expense into history.
 
@@ -101,7 +103,7 @@ The first is read-only history. The second requires denial. Check your manifests
 
 ## First offline report
 
-Unpack `agent-commerce-guard-0.1.4.tgz` in a fresh folder. Open a terminal
+Unpack `agent-commerce-guard-0.1.5.tgz` in a fresh folder. Open a terminal
 in the extracted `package` folder containing `bin` and `examples`.
 With Node.js 20 or newer, run this sample offline without installing dependencies.
 
@@ -116,7 +118,7 @@ x402 handlers need additional packages.
 
 ### Compare intended purchases with received rows
 
-[Try the free two-row comparison](https://agent-commerce-guard.vercel.app/landing/compare) in your browser. Toolkit 0.1.4 adds the same check as a separate offline command. From the extracted folder, with Node.js 20 or later, run these fictional examples individually.
+[Try the free two-row comparison](https://agent-commerce-guard.vercel.app/landing/compare) in your browser. Toolkit 0.1.5 adds the same check as a separate offline command. From the extracted folder, with Node.js 20 or later, run these fictional examples individually.
 
 ```sh
 node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json
@@ -133,7 +135,7 @@ Exit 1 means no usable comparison. Exit 2 means stop or pause for review. Check 
 
 ### Which purchase did Guard assess?
 
-In 0.1.4 the local Markdown report shows supplied purchase fields beside each decision. Try these fictional rows in `prints.json`. The first two have the same price and different merchants. The third omits the payee.
+In 0.1.5 the local Markdown report shows supplied purchase fields beside each decision. Try these fictional rows in `prints.json`. The first two have the same price and different merchants. The third omits the payee.
 
 ```json
 [
@@ -161,7 +163,7 @@ The local CLI expects one action or a plain array. Try this fictional input in a
 {"actions":[{"id":"draft","action":"Draft a note"}]}
 ```
 
-Run `node bin/agent-commerce-guard.js evaluate draft.json --format json`. In 0.1.4 the CLI reports an API wrapper on stderr, exits 1 and prints no report. Replace the file contents with the plain array below and rerun the same command. Expect exit 0 and one `allow` for `draft`.
+Run `node bin/agent-commerce-guard.js evaluate draft.json --format json`. In 0.1.5 the CLI reports an API wrapper on stderr, exits 1 and prints no report. Replace the file contents with the plain array below and rerun the same command. Expect exit 0 and one `allow` for `draft`.
 
 ```json
 [{"id":"draft","action":"Draft a note"}]
@@ -408,11 +410,11 @@ The launch pass is available for `1 USDC` on Base.
 - Pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1
 - Public launch discussion: https://github.com/fxjim/agent-commerce-guard/discussions/2
 - Package unlock: pay with Base Account or a browser wallet, or paste the Base transaction hash after manual payment.
-- Current paid package shasum: `b6b12677337b70af755e2da3487e5f63666187a2`
+- Current paid package shasum: `c584d39cddd7307c6aec80d22e49a5a1d2a7c112`
 
 ## What It Includes
 
-**Local download · v0.1.4** (Node.js 20 or newer, one-machine evaluation license)
+**Local download · v0.1.5** (Node.js 20 or newer, one-machine evaluation license)
 
 - `acg reconcile` compares intended purchase rows with a second list or local JSON report.
 - `acg evaluate` checks proposed actions, `acg scan` flags matching text in files and `acg init` copies starter files.

@@ -1,5 +1,7 @@
 # Catch a checkout change before a purchasing agent orders
 
+[Try the $23 checkout example](https://agent-commerce-guard.vercel.app/landing/checkout-review). Two $23 quotes can spend different rewards. Check fees, discounts, store credit and early submission attempts before an agent orders. Run `node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json` in the extracted toolkit. Expect STOP (exit 2). Use unchanged.json instead of reward.json for HOLD (exit 3). Treat errors as a stop. Neither result authorizes submission.
+
 The buyer agreed to one $18 atlas. The checkout still shows $18, but the charge now repeats every month. A price-only check misses that switch.
 
 Run this example in Node 20 or later. The extracted folder needs no installation, API key, account or network connection.
@@ -40,7 +42,7 @@ Run the original and switched offers through your adapter with payment disabled.
 
 ## Want to test the checkout SDK?
 
-This small example compares terms. It has no journal, operator identity, release mechanism or payment service. The separate private evaluation SDK keeps the same request_checkout name and SKU argument. It adds a host-owned order journal, review decisions and receipt lookup. The paid 0.1.4 toolkit is a different product. No purchase is required to ask for access.
+This small example compares terms. It has no journal, operator identity, release mechanism or payment service. The separate private evaluation SDK keeps the same request_checkout name and SKU argument. It adds a host-owned order journal, review decisions and receipt lookup. The paid 0.1.5 toolkit is a different product. No purchase is required to ask for access.
 
 [Use the existing public support thread](https://github.com/fxjim/agent-commerce-guard/issues/1). Mention the framework, where you can pause the order and the outcome with synthetic data. Say if you want to try the SDK. Do not post personal information, customer records, screenshots, private code, order IDs, wallet details or credentials. No automatic enrollment.
 

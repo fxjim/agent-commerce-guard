@@ -2,10 +2,10 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Agent Commerce Guard API",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "summary": "Free purchase approval policy review for up to 5 public actions. Advisory only. No execution.",
     "description": "Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.",
-    "x-guidance": "POST /api/policy-review returns decisions only. POST /api/demo-evaluate also returns purchase metadata. GET /api/x402-download is the toolkit. POST /api/x402-evaluate supports up to ten actions per paid request under the same rules. Toolkit 0.1.4 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment. x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically. PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes. Before a transfer lookup check the seller with POST /api/seller-check. Never infer a seller from search results.",
+    "x-guidance": "POST /api/policy-review returns decisions only. POST /api/demo-evaluate also returns purchase metadata. GET /api/x402-download is the toolkit. POST /api/x402-evaluate supports up to ten actions per paid request under the same rules. Toolkit 0.1.5 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment. x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically. PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes. Before a transfer lookup check the seller with POST /api/seller-check. Never infer a seller from search results.",
     "contact": {
       "url": "https://github.com/fxjim/agent-commerce-guard/issues/1"
     },
@@ -18,8 +18,19 @@
     "x-local-comparison": {
       "browser": "https://agent-commerce-guard.vercel.app/landing/compare",
       "example": "node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json",
-      "mode": "Local only. The browser example is free. The reconcile command is in toolkit 0.1.4.",
+      "mode": "Local only. The browser example is free. The reconcile command is in toolkit 0.1.5.",
       "scope": "Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped."
+    },
+    "x-local-checkout": {
+      "browser": "https://agent-commerce-guard.vercel.app/landing/checkout-review",
+      "example": "node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json",
+      "mode": "Toolkit 0.1.5 offline only. One item type, one-time USD. No release or payment.",
+      "exitCodes": {
+        "1": "Input error. Stop.",
+        "2": "STOP",
+        "3": "HOLD for separate human review"
+      },
+      "activity": "Independent pre-release counters for this order across revisions. Omitted means unknown."
     }
   },
   "servers": [
@@ -1045,7 +1056,7 @@
             "properties": {
               "filename": {
                 "type": "string",
-                "example": "agent-commerce-guard-0.1.4.tgz"
+                "example": "agent-commerce-guard-0.1.5.tgz"
               },
               "bytes": {
                 "type": "integer",
@@ -1061,7 +1072,7 @@
               },
               "verifyCommand": {
                 "type": "string",
-                "example": "shasum agent-commerce-guard-0.1.4.tgz"
+                "example": "shasum agent-commerce-guard-0.1.5.tgz"
               },
               "metadataUrl": {
                 "type": "string",
@@ -1098,7 +1109,7 @@
           },
           "version": {
             "type": "string",
-            "example": "0.1.4"
+            "example": "0.1.5"
           },
           "artifact": {
             "type": "object",
@@ -1116,7 +1127,7 @@
               },
               "filename": {
                 "type": "string",
-                "example": "agent-commerce-guard-0.1.4.tgz"
+                "example": "agent-commerce-guard-0.1.5.tgz"
               },
               "bytes": {
                 "type": "integer",
@@ -1132,7 +1143,7 @@
               },
               "verifyCommand": {
                 "type": "string",
-                "example": "shasum agent-commerce-guard-0.1.4.tgz"
+                "example": "shasum agent-commerce-guard-0.1.5.tgz"
               }
             }
           },
@@ -1246,7 +1257,7 @@
           },
           "version": {
             "type": "string",
-            "example": "0.1.4"
+            "example": "0.1.5"
           },
           "status": {
             "type": "string",

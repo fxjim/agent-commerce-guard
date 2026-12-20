@@ -1,7 +1,7 @@
 {
   "name": "Agent Commerce Guard Service Status",
   "product": "Agent Commerce Guard",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "status": "unverified",
   "statusScope": "configuration_only",
   "freeReview": {
@@ -46,11 +46,11 @@
   },
   "artifact": {
     "type": "npm-tarball",
-    "filename": "agent-commerce-guard-0.1.4.tgz",
-    "bytes": 129238,
-    "shasum": "b6b12677337b70af755e2da3487e5f63666187a2",
+    "filename": "agent-commerce-guard-0.1.5.tgz",
+    "bytes": 146325,
+    "shasum": "c584d39cddd7307c6aec80d22e49a5a1d2a7c112",
     "shasumAlgorithm": "sha1",
-    "verifyCommand": "shasum agent-commerce-guard-0.1.4.tgz"
+    "verifyCommand": "shasum agent-commerce-guard-0.1.5.tgz"
   },
   "license": {
     "name": "Agent Commerce Guard Commercial Evaluation License",

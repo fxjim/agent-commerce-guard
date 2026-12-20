@@ -29,7 +29,8 @@ article,details{border:1px solid #ccd5cc;border-radius:16px;background:white;mar
 <button id="apply" disabled>Compare changes</button> <button id="reset" disabled>Reset example</button>
 <details><summary>See comparison output</summary><pre id="output"></pre></details>
 </details>
-<details id="guide"><summary>Run the same check in toolkit 0.1.4</summary>
+<p class="small">Checking one order? <a href="https://fxjim.github.io/agent-commerce-guard/checkout-review/">Try a $23 checkout with changed rewards →</a></p>
+<details id="guide"><summary>Run the same check in toolkit 0.1.5</summary>
 <p>Use Node.js 20 or newer in your extracted package folder. The first command flags monthly billing. The second reverses the original order with no change in terms.</p>
 <pre>node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json
 node bin/agent-commerce-guard.js reconcile examples/intended.json examples/reordered.json</pre>

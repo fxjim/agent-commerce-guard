@@ -76,7 +76,7 @@
             "output": {
               "type": "binary",
               "example": {
-                "package": "agent-commerce-guard-0.1.4.tgz",
+                "package": "agent-commerce-guard-0.1.5.tgz",
                 "contents": [
                   "acg CLI",
                   "agent-commerce policy rules",

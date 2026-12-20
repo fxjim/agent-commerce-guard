@@ -1,7 +1,9 @@
 # Agent Commerce Guard
 
+[Try the $23 checkout example](https://agent-commerce-guard.vercel.app/landing/checkout-review). Two $23 quotes can spend different rewards. Check fees, discounts, store credit and early submission attempts before an agent orders. Run `node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json` in the extracted toolkit. Expect STOP (exit 2). Use unchanged.json instead of reward.json for HOLD (exit 3). Treat errors as a stop. Neither result authorizes submission.
+
 Compare two purchase lists locally · https://agent-commerce-guard.vercel.app/landing/compare
-Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped. Free browser example or local toolkit 0.1.4 command: node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json. The hosted evaluator alone does not perform this comparison.
+Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped. Free browser example or local toolkit 0.1.5 command: node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json. The hosted evaluator alone does not perform this comparison.
 
 Free seller check · https://fxjim.github.io/agent-commerce-guard/seller-check/
 Check who sold the order before choosing a transfer lookup. Ask for a missing seller name only. Stop for another seller, x402 or a hosted review. Only a direct Base USDC transfer for the Agent Commerce Guard toolkit fits. Never infer payment or delivery. For public examples only, POST https://agent-commerce-guard.vercel.app/api/seller-check with seller, product and channel. Do not send payment details.
@@ -19,7 +21,7 @@ PayAI free credits only on the seller side. Each x402 offer still costs the buye
 
 Expected in order: catalog-1 allow, print-1 review, print-2 deny. Private records stay local. The sample needs no purchase.
 
-Toolkit 0.1.4 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment.
+Toolkit 0.1.5 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment.
 
 Primary URL: https://agent-commerce-guard.vercel.app
 GitHub Pages launch page: https://fxjim.github.io/agent-commerce-guard/

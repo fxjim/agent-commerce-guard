@@ -175,7 +175,7 @@
         "output": {
           "type": "binary",
           "example": {
-            "package": "agent-commerce-guard-0.1.4.tgz",
+            "package": "agent-commerce-guard-0.1.5.tgz",
             "contents": [
               "acg CLI",
               "agent-commerce policy rules",
@@ -323,7 +323,18 @@
   "localComparison": {
     "browser": "https://agent-commerce-guard.vercel.app/landing/compare",
     "example": "node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json",
-    "mode": "Local only. The browser example is free. The reconcile command is in toolkit 0.1.4.",
+    "mode": "Local only. The browser example is free. The reconcile command is in toolkit 0.1.5.",
     "scope": "Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped."
+  },
+  "localCheckout": {
+    "browser": "https://agent-commerce-guard.vercel.app/landing/checkout-review",
+    "example": "node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json",
+    "mode": "Toolkit 0.1.5 offline only. One item type, one-time USD. No release or payment.",
+    "exitCodes": {
+      "1": "Input error. Stop.",
+      "2": "STOP",
+      "3": "HOLD for separate human review"
+    },
+    "activity": "Independent pre-release counters for this order across revisions. Omitted means unknown."
   }
 }
