@@ -96,9 +96,9 @@ Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only a
 MCP guided prompt: `review-before-purchase` performs a non-executing policy and offer handoff, stops for explicit approval, and checks the chosen route separately. For x402 check the original response and expected result. Only for a direct Base transfer use /verify or /success. Keep transaction details private.
 MCP Registry metadata: https://agent-commerce-guard.vercel.app/server.json
 Official MCP Registry listing: https://registry.modelcontextprotocol.io/?search=agent-commerce-guard
-Stable GitHub Action: `fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428`
-Latest GitHub Action release: https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2
-GitHub Action sample workflow: https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions
+GitHub Action (fixed public sample only): `fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428`
+Latest GitHub Action release: https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.3
+GitHub Action sample workflow: https://github.com/fxjim/agent-commerce-guard/tree/a2400ac3d383684cd07739ca5e6212f63dd44a4e/examples/github-actions
 GitHub launch repo: https://github.com/fxjim/agent-commerce-guard
 Pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1
 Launch discussion: https://github.com/fxjim/agent-commerce-guard/discussions/2
