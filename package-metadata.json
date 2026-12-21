@@ -127,7 +127,7 @@
       "stableRef": "0cf976de16d62eae35f1093686b1c6426b92b428",
       "publicSampleOnly": true,
       "actionUrl": "https://github.com/fxjim/agent-commerce-guard/blob/0cf976de16d62eae35f1093686b1c6426b92b428/action.yml",
-      "sampleWorkflowUrl": "https://github.com/fxjim/agent-commerce-guard/tree/0cf976de16d62eae35f1093686b1c6426b92b428/examples/github-actions"
+      "sampleWorkflowUrl": "https://github.com/fxjim/agent-commerce-guard/tree/a2400ac3d383684cd07739ca5e6212f63dd44a4e/examples/github-actions"
     },
     "status": "https://agent-commerce-guard.vercel.app/status.json",
     "wellKnownStatus": "https://agent-commerce-guard.vercel.app/.well-known/status.json",

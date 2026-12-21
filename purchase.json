@@ -36,7 +36,7 @@
       "uses": "fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428",
       "stableRef": "0cf976de16d62eae35f1093686b1c6426b92b428",
       "actionUrl": "https://github.com/fxjim/agent-commerce-guard/blob/0cf976de16d62eae35f1093686b1c6426b92b428/action.yml",
-      "sampleWorkflowUrl": "https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions",
+      "sampleWorkflowUrl": "https://github.com/fxjim/agent-commerce-guard/tree/a2400ac3d383684cd07739ca5e6212f63dd44a4e/examples/github-actions",
       "publicSampleOnly": true
     },
     "shortPay": "https://agent-commerce-guard.vercel.app/pay",

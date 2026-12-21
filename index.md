@@ -76,9 +76,9 @@ Preview the regression-tested CLI report and tarball-backed file inventory at ht
 - Pages well-known wallet checkout handoff: https://fxjim.github.io/agent-commerce-guard/.well-known/base-mcp.json
 - Remote MCP setup: https://agent-commerce-guard.vercel.app/mcp
 - Pages MCP setup mirror: https://fxjim.github.io/agent-commerce-guard/mcp/
-- Stable GitHub Action: `fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428`
-- Latest GitHub Action release: https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2
-- GitHub Action sample workflow: https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions
+- GitHub Action (fixed public sample only): `fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428`
+- Latest GitHub Action release: https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.3
+- GitHub Action sample workflow: https://github.com/fxjim/agent-commerce-guard/tree/a2400ac3d383684cd07739ca5e6212f63dd44a4e/examples/github-actions
 - Short checkout page QR: https://agent-commerce-guard.vercel.app/qr
 - Vercel LLM summary: https://agent-commerce-guard.vercel.app/llms.txt
 - Vercel well-known LLM summary: https://agent-commerce-guard.vercel.app/.well-known/llms.txt

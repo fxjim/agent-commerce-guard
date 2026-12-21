@@ -88,7 +88,7 @@ npx skills add https://agent-commerce-guard.vercel.app --skill buy-agent-commerc
 npx skills add https://fxjim.github.io/agent-commerce-guard --skill buy-agent-commerce-guard
 ```
 
-Guard a GitHub workflow with the stable free Action:
+For the smoke test, copy the [unchanged public sample](https://github.com/fxjim/agent-commerce-guard/tree/a2400ac3d383684cd07739ca5e6212f63dd44a4e/examples/github-actions) into the same path in your repository and check out that repository first. The Action sends a fixed public example. Review private inputs locally.
 
 ```yaml
 - uses: fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428
@@ -100,8 +100,8 @@ Guard a GitHub workflow with the stable free Action:
 Current release and sample workflow:
 
 ```text
-https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2
-https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions
+https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.3
+https://github.com/fxjim/agent-commerce-guard/tree/a2400ac3d383684cd07739ca5e6212f63dd44a4e/examples/github-actions
 ```
 
 Buyer skill discovery:
