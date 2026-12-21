@@ -55,6 +55,7 @@ node mine.mjs</pre>
 <p class="quiet">The first command compares two deliberately incomplete handlers. The second prints the decisions and calls for one handler. It exits 2 while any test fails.</p>
 <details><summary>Why do three tests still fail?</summary><p class="quiet">Both examples miss conflicting billing fields and a repeated JSON field. They also reject a valid one-time offer that uses a different field name. Check the original seller response before converting it to a cart.</p></details>
 </div></section>
+<section class="grid cut" id="pilot"><div><div class="tag">Optional service · $500</div><h2>What if both agents buy at once?</h2></div><div><p>See the results for two $6 orders against one $10 limit. Test your own disconnected checkout and keep the regression test.</p><a href="../pilot/">See the checkout pilot and sample result →</a></div></section>
 <section class="grid cut" id="batch">
 <div><div class="tag">Optional toolkit · 1 USDC on Base</div>
 <h2>Catch a duplicate in a batch before checkout</h2>

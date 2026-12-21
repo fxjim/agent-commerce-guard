@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Shared spending limits for purchasing agents · $500 checkout pilot</title>
+<meta name="description" content="Test one disconnected checkout for concurrent orders, retries and legitimate repeat purchases. Get the observed order history and a regression test your team can rerun.">
+<style>
+*{box-sizing:border-box}html{color:#122e28;background:#fbfcf7;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{max-width:1150px;margin:auto;padding:0 5% 42px}a{color:#00634e;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid #b94721;outline-offset:4px}header,footer,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}header,footer{padding:1.2rem 0;font-size:.87rem}header a:first-child{display:flex;gap:10px;align-items:center;font-weight:760;text-decoration:none}svg{width:28px}
+section,footer{border-top:1px solid #ced9cd}section{padding:clamp(2rem,5vw,4rem) 0}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:clamp(1.45rem,5vw,3.4rem)}
+.eyebrow,small{font:700 .74rem/1.5 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:#00634e}h1,h2,h3,p{margin:0}h1,h2{font-weight:720;letter-spacing:-.045em;line-height:1.07}h1{font-size:clamp(2.25rem,5.1vw,3.85rem);margin:1.05rem 0}h2{font-size:clamp(1.65rem,3.1vw,2.4rem);margin-bottom:.7rem}h3{font-size:1.1rem;line-height:1.3;margin-bottom:.45rem}
+p{color:#39514b;max-width:66ch}.intro{font-size:1.08rem}.cta{display:inline-block;padding:.8rem 1.1rem;border-radius:8px;background:#00634e;color:white;font-size:.95rem;text-align:center;font-weight:680;text-decoration:none;margin:1.3rem 0 .55rem}.cta:hover{background:#10362f}.dim{font-size:.84rem;line-height:1.5}
+figure{background:#102f28;color:white;border-radius:17px;padding:clamp(1rem,2.6vw,1.8rem);margin:0;min-width:0;font-variant-numeric:tabular-nums}figure small{color:#c8f080}.head{margin-bottom:1.25rem}.head b{font-size:1.5rem}.row{font-size:.9rem;align-items:baseline}.row strong{font-size:1.2rem}.bar{display:flex;gap:3px;margin:.5rem 0}.bar span{display:flex;justify-content:center;align-items:center;flex:1;background:#bced8d;color:#133529;border-radius:4px;height:2.2rem;font-weight:bold}.bar .over{background:#ffbf94}.bar .stop{background:#25483f;border:1px dashed #a0bbad;color:#f1fcf6}.ok{color:#cef994}.warn{color:#ffbf94}figure p,figcaption{color:#d4e5dd;font-size:.83rem}figure p{margin-bottom:1.15rem}figcaption{border-top:1px solid #57726a;padding-top:1rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin:1.5rem 0}.cards article{border-top:2px solid #8bb49d;padding-top:.8rem}.cards p{font-size:.94rem}details{padding:1rem 1.1rem;border-radius:9px;background:#edf3e9}summary{cursor:pointer;color:#12463d;font-weight:660}details p{margin:.6rem 0}.terms{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem}.terms .cta{margin-top:.8rem}.terms p+p{margin-top:.8rem}
+@media(max-width:800px){.hero,.cards,.terms{grid-template-columns:1fr}.cards{gap:1.2rem}figure{max-width:535px}.head{margin-bottom:.85rem}.terms{gap:.8rem}}
+@media(max-width:430px){html{font-size:16px}header{gap:.6rem}h1{font-size:2.18rem}.row{gap:.25rem}.bar span{font-size:.85rem}.head{gap:.3rem}}
+@media print{figure{print-color-adjust:exact}section{padding:1rem 0}.cta{background:white;color:#00634e;padding:0}section,figure{break-inside:avoid}}
+</style></head>
+<body>
+<header><a href="../"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="4" d="m10 20 6 6 11-13"/></svg>Agent Commerce Guard</a><a href="../retry/">Free retry kit ↗</a></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">Checkout pilot · $500 fixed</div>
+<h1>Can two agents spend $12 from one $10 budget?</h1>
+<p class="intro">Each agent sees an affordable $6 order. We test what reaches your mock seller when both try to buy at once.</p>
+<a class="cta" href="#scope">See what the pilot covers ↓</a>
+<p class="dim">One checkout · Fictional orders · No payment credentials</p></div>
+<figure aria-label="Recorded test of two separate orders">
+<div class="head"><small>Mock seller log</small><b>$10 limit</b></div>
+<div class="row"><span>Limit per request</span><strong class="warn">$12 spent</strong></div>
+<div class="bar"><span>$6 sent</span><span class="over">$6 sent</span></div>
+<p>Two distinct orders passed separate checks. Together they went $2 over budget.</p>
+<div class="row"><span>One shared limit</span><strong class="ok">$6 spent</strong></div>
+<div class="bar"><span>$6 sent</span><span class="stop">$6 stopped</span></div>
+<p>A fresh process then placed an approved $4 order. The seller received exactly $10 in total.</p>
+<figcaption>Recorded in a local Guard prototype with two processes on one computer and simulated approvals. Your checkout may already handle this correctly.</figcaption>
+</figure>
+</section>
+<section id="scope"><h2>Three tests on your checkout</h2>
+<p>For teams with a purchasing agent, a disconnected test environment and a way to count calls at the seller. We compare your current controls with the simplest change needed.</p>
+<div class="cards">
+<article><h3>01 &nbsp; Race the budget</h3><p>Start both $6 orders together. Check that one reaches the seller and $4 is still available.</p></article>
+<article><h3>02 &nbsp; Lose the reply</h3><p>Let the seller accept an order, then interrupt the reply. Hand the request to the other agent with a fresh cart. Check for a second submission and a premature refund of the budget.</p></article>
+<article><h3>03 &nbsp; Buy again on purpose</h3><p>Give the next agent a new buyer instruction within the balance. Confirm it can place the new order exactly once after a restart.</p></article>
+</div>
+<details><summary>What if your current controls pass?</summary><p>We document the passes, limits and observed calls. You keep a test to rerun when you change your checkout. A passing result covers the agreed cases only. If you can answer these questions with the <a href="../retry/">free retry kit</a> and your own budget test, start there.</p></details>
+</section>
+<section class="terms" id="request"><div><h2>What you keep</h2><p>A runnable regression test for one agreed mock checkout, a before-and-after record of seller calls where a change is needed, and a short recommendation your engineers can use.</p>
+<p class="dim">No live charges, production access, installation, security certification or private SDK license. The separate 1 USDC evaluation toolkit cannot book this service.</p></div>
+<div><h2>$500 per pilot</h2><p>We agree on scope and timing in writing first. $250 at booking and $250 on delivery. Requesting a scope review is free.</p>
+<a class="cta" id="interest" href="https://github.com/fxjim/agent-commerce-guard/issues/new?title=Checkout+pilot+scope+review&amp;body=I+would+like+to+discuss+the+%24500+checkout+pilot.+Fictional+example%3A+two+agents+share+%2410+and+each+sees+a+%246+order.+Can+we+check+the+fit+for+one+disconnected+checkout%3F%0A%0APlease+use+this+public+issue+only+for+general+next+steps." rel="noreferrer">Request a scope review on GitHub ↗</a>
+<p class="dim">Opens a public issue draft. GitHub sign-in required. Use the fictional example only. Posting is optional. Leave out code, customer details, credentials and payment information.</p></div>
+</section>
+</main>
+<footer><a href="../">Guard for developers</a><a href="../retry/">Try the free test kit</a></footer>
+</body></html>

@@ -2,6 +2,8 @@
 
 **[Can a retry buy the same item twice?](https://fxjim.github.io/agent-commerce-guard/developers/retry/)** Run 13 mock checkout tests in your browser. Compare a lost reply, a second checkout path and a genuine repeat purchase. [Download the free Node kit](https://fxjim.github.io/agent-commerce-guard/developers/checkout-retry-test.zip), extract it and run `node compare.mjs` with Node 22.16+. No wallet, dependencies or live orders.
 
+**[Can two agents spend $12 from one $10 budget?](https://fxjim.github.io/agent-commerce-guard/developers/pilot/)** See a mock seller log and the $500 fixed-price pilot for one disconnected checkout. You keep the regression test.
+
 [Try the $23 checkout example](https://agent-commerce-guard.vercel.app/landing/checkout-review). Two $23 quotes can spend different rewards. Check fees, discounts, store credit and early submission attempts before an agent orders. Run `node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json` in the extracted toolkit. Expect STOP (exit 2). Use unchanged.json instead of reward.json for HOLD (exit 3). Treat errors as a stop. Neither result authorizes submission.
 
 **[Check your own checkout handler in Python or Node](https://fxjim.github.io/agent-commerce-guard/developers/#test).** A test handler logs all 12 decisions correctly and still makes nine mock submissions. [Download both tests](https://fxjim.github.io/agent-commerce-guard/developers/guard-checkout-test.zip) and run `python3 check.py` or `node check.mjs` offline. [Connect your own handler](./developers/contract/README.md).
