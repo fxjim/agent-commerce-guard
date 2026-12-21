@@ -952,6 +952,27 @@
           "x402DownloadUrl": {
             "type": "string",
             "format": "uri"
+          },
+          "verifyPageUrlTemplate": {
+            "type": "string",
+            "const": "https://agent-commerce-guard.vercel.app/verify"
+          },
+          "successPageUrlTemplate": {
+            "type": "string",
+            "const": "https://agent-commerce-guard.vercel.app/success"
+          },
+          "orderStatusPost": {
+            "type": "string",
+            "const": "https://agent-commerce-guard.vercel.app/api/base-payment-status"
+          },
+          "receiptDownloadPost": {
+            "type": "string",
+            "const": "https://agent-commerce-guard.vercel.app/api/base-download"
+          },
+          "requiresOrder": {
+            "type": "boolean",
+            "const": true,
+            "description": "Direct checkout requires an order and a private receipt. Use the original x402 response or its recovery key for x402."
           }
         }
       },
@@ -1040,8 +1061,35 @@
               "verifyBeforePayment": {
                 "type": "boolean",
                 "const": true
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
               }
             }
+          },
+          "requiresOrder": {
+            "type": "boolean",
+            "const": true,
+            "description": "Direct checkout requires an order and a private receipt. Use the original x402 response or its recovery key for x402."
+          },
+          "recovery": {
+            "type": "object",
+            "properties": {
+              "optionalBeforePayment": {
+                "type": "string"
+              },
+              "lookup": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "lookup"
+            ]
+          },
+          "packageSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
           }
         }
       },
@@ -1177,6 +1225,33 @@
           },
           "license": {
             "$ref": "#/components/schemas/LicenseInfo"
+          },
+          "manualUnlock": {
+            "type": "object",
+            "properties": {
+              "verifyPageUrlTemplate": {
+                "type": "string",
+                "const": "https://agent-commerce-guard.vercel.app/verify"
+              },
+              "successPageUrlTemplate": {
+                "type": "string",
+                "const": "https://agent-commerce-guard.vercel.app/success"
+              },
+              "orderStatusPost": {
+                "type": "string",
+                "const": "https://agent-commerce-guard.vercel.app/api/base-payment-status"
+              },
+              "receiptDownloadPost": {
+                "type": "string",
+                "const": "https://agent-commerce-guard.vercel.app/api/base-download"
+              }
+            },
+            "required": [
+              "verifyPageUrlTemplate",
+              "successPageUrlTemplate",
+              "orderStatusPost",
+              "receiptDownloadPost"
+            ]
           }
         }
       },
