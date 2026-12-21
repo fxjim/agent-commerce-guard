@@ -11,8 +11,10 @@ jobs:
   preflight:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: fxjim/agent-commerce-guard@v1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          manifest: agent-commerce-actions.json
+          persist-credentials: false
+      - uses: fxjim/agent-commerce-guard@ad9a2b798fb2f9b9484a279a2f2df139543268a9
+        with:
+          manifest: examples/github-actions/actions.json
           fail-on: deny

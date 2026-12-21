@@ -18,8 +18,10 @@ jobs:
           persist-credentials: false
       - name: Verify public tree and release digest
         run: |
-          test -z "$(git ls-files | grep -Ei '(^|/)([.]env|secrets?|output|node_modules|private|sdk)([./-]|$)|[.](tgz|tar|zip|key|p12|pem|sqlite|env)$' || true)"
+          test -z "$(git ls-files | grep -Ei '(^|/)([.]env|secrets?|output|node_modules|private|sdk)([./-]|$)|[.](tgz|tar|key|p12|pem|sqlite|env)$' || true)"
           test -z "$(git ls-files --stage | grep '^120000 ' || true)"
+          sha256sum --check .github/public-archives.sha256
+          diff -u <(cut -c67- .github/public-archives.sha256) <(git ls-files "*.zip")
           bash -n scripts/run-action.sh
           if test -f release.json; then
             jq -e '.sha256 | test("^[0-9a-f]{64}$")' release.json
