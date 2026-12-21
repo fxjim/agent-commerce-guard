@@ -1,5 +1,7 @@
 # Catch a checkout change before a purchasing agent orders
 
+**[Same $18. Different deal.](https://fxjim.github.io/agent-commerce-guard/developers/terms/)** A 30-day return window falls to 21 at handoff. Try a buyer minimum of 21, then 22. Inspect the reason, save a fictional result in your browser or download the free Node exercise. The standalone simulation cannot authorize or place orders.
+
 **[Can a retry buy the same item twice?](https://fxjim.github.io/agent-commerce-guard/developers/retry/)** Run 13 mock checkout tests in your browser. Compare a lost reply, a second checkout path and a genuine repeat purchase. [Download the free Node kit](https://fxjim.github.io/agent-commerce-guard/developers/checkout-retry-test.zip), extract it and run `node compare.mjs` with Node 22.16+. No wallet, dependencies or live orders.
 
 [Try the $23 checkout example](https://agent-commerce-guard.vercel.app/landing/checkout-review). Two $23 quotes can spend different rewards. Check fees, discounts, store credit and early submission attempts before an agent orders. Run `node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json` in the extracted toolkit. Expect STOP (exit 2). Use unchanged.json instead of reward.json for HOLD (exit 3). Treat errors as a stop. Neither result authorizes submission.
