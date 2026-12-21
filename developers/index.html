@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Checkout review for purchasing agents · Agent Commerce Guard</title>
-<meta name="description" content="Test an AI purchasing agent in Python or Node. Catch a one-time order turning monthly and count mock submits after STOP. Free offline example.">
+<meta name="description" content="Run 12 fictional checkouts in your browser. See how an agent can report STOP and still try to order. Test your own handler offline in Python or Node.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#142f32;font:16px/1.54 system-ui,-apple-system,sans-serif}main,header,footer{width:min(1100px,91%);margin:auto}
 header,footer,.line,.buttons,.steps{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
@@ -19,7 +19,23 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 .line{font-size:14px;padding:7px 0;gap:8px}.line>span{color:#475956}.line b{font-variant-numeric:tabular-nums}.result{margin-top:12px;border-radius:10px;background:#fff0e8;padding:15px}.result strong{color:#8c3519;font-size:22px;line-height:1.23;display:block}.result p{font-size:14px;color:#603822;margin-top:6px}.result.ok{background:#e7f4ed}.result.ok p,.result.ok strong{color:#12533a}.cut{border-top:1px solid #cdd9ce}.mono,pre,code{font:13px/1.58 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{margin:12px 0 0}.term{color:#f0f6ed;background:#123236;padding:22px;border-radius:16px}.term .eyebrow{color:#a1d9be}.term button{color:#e9f8ef;border-color:#7b9a91;background:#274448;font-size:12px;padding:7px 12px}.term pre:last-of-type{border-top:1px solid #55756c;padding-top:12px;color:#cce8d7}.links{margin-top:14px;font-size:14px;display:flex;gap:15px;flex-wrap:wrap}#note{margin:12px 0 0;background:#e4ede7;border-radius:10px;padding:15px}details{margin:15px 0}summary{cursor:pointer;color:#005948;font-weight:650}footer{padding:20px 0 26px;border-top:1px solid #cdd9ce}#contact{align-items:start}
 @media(max-width:850px){.cols{grid-template-columns:100%;gap:24px;padding:28px 0}.intro{font-size:16px}header{gap:7px;padding:14px 0}.steps button{min-height:40px}h1{font-size:clamp(36px,8vw,54px)}.term{padding:16px}.button{padding:11px 14px}.mono,pre,code{font-size:12px}.box{padding:16px}header a{font-size:13px}}
 #test .steps{margin:8px 0 18px}#test .steps button[aria-pressed=true]{color:#133b30;background:#e0f5bd;border-color:#e0f5bd}#test .term small{color:#ceded9;margin-top:16px}#test .term pre{border:0;border-radius:6px;padding:10px 12px;background:#08272a;margin:2px 0 5px}#test .term p{font-size:14px;margin:6px 0 16px}#test .good{color:#b7e9ae}#test .bad{color:#ffc1a2}#test{scroll-margin-top:12px}#test .term button:focus-visible{outline-color:#c6efb1}
-#toolkit .box h3{margin:10px 0}#kitCmd{padding:12px;background:#eff4eb;color:#163d32;border-radius:6px;margin-bottom:8px}#toolkit{scroll-margin-top:12px}</style></head>
+#toolkit .box h3{margin:10px 0}#kitCmd{padding:12px;background:#eff4eb;color:#163d32;border-radius:6px;margin-bottom:8px}#toolkit{scroll-margin-top:12px}#walk[hidden]{display:none}
+#walk{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding:38px 0;border-bottom:1px solid #ced9ce}
+#walk>*{min-width:0}#walk h2{text-wrap:balance;margin:12px 0 16px}#walk h3{font-size:clamp(23px,2.1vw,29px);letter-spacing:-.035em;line-height:1.14;margin:12px 0}
+#walk label,#walk select{font:500 14px/1.35 system-ui;display:block}
+#walk select{color:#153b32;font-weight:650;width:100%;padding:11px 8px;background:#f7faf5;border:1px solid #90ac9c;border-radius:8px;margin-top:8px}
+#walk select:focus-visible{outline:3px solid #35825b;outline-offset:3px}
+#walk table{border-collapse:collapse;width:100%;margin:16px 0;table-layout:auto;font-size:14px;font-variant-numeric:tabular-nums}
+#walk th,#walk td{border-bottom:1px solid #d9e3de;padding:10px 2px;text-align:right}
+#walk th:first-child{text-align:left}#walk :is(td,th):nth-child(3){text-align:center}#walk thead{color:#49675d;font-size:12px}#walk .leak{color:#983304;background:#fff0df;font-weight:800;text-align:center}
+#walk #readout{background:#edf4ef;border-left:3px solid #00634e;padding:11px 12px;font-size:14px}
+#walk #readout.leak{background:#fff0e5;border-color:#bb4c14;text-align:left;color:#713012;font-weight:550}
+#walk .bridgeLink,#walk details{font-size:14px}#walk summary{margin:18px 0 10px}
+#walk #samples{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#samples button{font-size:12px}#walk .bridgeLink a{font-weight:700}#walk .buttons{gap:10px}
+#localTest{scroll-margin-top:6px}
+@media(max-width:850px){#walk{grid-template-columns:100%;gap:23px;padding:24px 0}}
+@media(max-width:420px){#walk table{font-size:12px}#walk thead{font-size:11px}#walk .proof{padding:14px}#walk .eyebrow{font-size:10px}#walk .buttons>*{width:100%;text-align:center}}
+</style></head>
 <body>
 <header><span><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="3.5" d="m10 19 6 6 11-12"/></svg>Agent Commerce Guard</span><a href="#test">Test your handler ↓</a></header>
 <main>
@@ -27,7 +43,7 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 <div><div class="eyebrow">For purchasing-agent developers</div>
 <h1>Same $18.<br>Now it’s monthly.</h1>
 <p class="intro">Your agent found the right atlas at the right price. At checkout, the seller switched a one-time order to a subscription. Catch the change before your app submits the order.</p>
-<div class="buttons"><a class="button" href="#test">Test in Python or Node ↓</a><a href="#toolkit">Compare batches · 1 USDC</a></div>
+<div class="buttons"><a class="button" href="#test">Compare both handlers ↓</a><a href="#toolkit">Compare batches · 1 USDC</a></div>
 <small>Free local test · No account, wallet or API key · <a href="#source">View the Node example</a></small>
 </div>
 <section class="box" aria-label="Fictional checkout">
@@ -39,10 +55,44 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 <div class="result" aria-live="polite" id="result"><strong id="status">STOP · Billing changed</strong><p id="why">The buyer agreed to pay once. End the agent’s turn before checkout.</p></div>
 <small id="verdict">This example has no payment function.</small>
 </section></section>
-<section class="cols cut" id="test" aria-labelledby="testHeading">
+<section id="test" class="cut" aria-labelledby="labTitle">
+<div class="pair" id="walk" hidden>
+  <div class="box proof">
+    <div class="eyebrow">In this browser &nbsp; / &nbsp; Fictional orders</div>
+    <h2 id="labTitle">Two handlers report STOP.<br>One tries to buy.</h2>
+    <label for="scenario">The buyer chose $18 once. Change the checkout.</label>
+    <select id="scenario"></select>
+    <div role="status" aria-atomic="true">
+      <table aria-label="What each checkout handler did">
+        <thead><tr><th scope="col">Handler</th><th scope="col">Result</th><th scope="col">Attempts</th><th scope="col">Orders</th></tr></thead>
+        <tbody><tr><th scope="row">Reference</th><td id="goodLog"></td><td id="goodTried"></td><td>0</td></tr>
+        <tr><th scope="row">Price only</th><td id="badLog"></td><td id="badTried"></td><td>0</td></tr></tbody>
+      </table>
+      <p id="readout"></p>
+    </div>
+    <small>Every submit call increments a counter. No store or payment tool is connected.</small>
+  </div>
+  <div class="brief">
+    <div class="eyebrow">Free &nbsp; / &nbsp; 12 checkout tests</div>
+    <h3 id="allResult">Running both handlers…</h3>
+    <p>The faulty handler gets all 12 decisions right. Then it checks only the amount and calls submit eight times after STOP and once after HOLD. The reference handler ends the turn in all 12 cases.</p>
+    <div class="buttons"><a href="#localTest" class="button">Test your handler ↓</a><button type="button" id="saveRun">Save results · JSON</button></div>
+    <details id="bridge">
+      <summary>Replay one failed test in toolkit 0.1.5</summary>
+      <p>Use the unchanged $18 example. Both handlers report HOLD. The price-only handler tries to submit before approval. Save these four fictional files together in the extracted toolkit folder.</p>
+      <div id="samples" class="steps"></div>
+      <p>Run from that folder with Node 20+. An early attempt stops the order even with zero recorded orders.</p>
+      <pre id="attemptCmd">node bin/agent-commerce-guard.js checkout atlas-intent.json atlas-quote.json price-only.json</pre>
+      <small>STOP · exit 2 &nbsp; / &nbsp; Swap in reference.json for HOLD · exit 3. Both require the host to prevent submission. This replay assumes one unit, no fees and no rewards.</small>
+    </details>
+    <div class="bridgeLink">Need an offline check before checkout? <a href="#toolkit">See what 1 USDC adds ↓</a></div>
+  </div>
+</div>
+<noscript><p>Extract the free test below to run both handlers locally.</p></noscript>
+<section class="cols" id="localTest" aria-labelledby="testHeading">
 <div><div class="eyebrow">Python &amp; Node &nbsp; / &nbsp; Local test</div>
-<h2 id="testHeading">Does your agent actually stop?</h2>
-<p>Our deliberately faulty checkout prints the right answer in all 12 cases. Then it tries to order nine times. Test what your code does after it sees HOLD or STOP.</p>
+<h2 id="testHeading">Does your own agent stop?</h2>
+<p>Connect your own offline handler to the same 12 cases. A passing run needs every decision right and zero calls to the order counter.</p>
 <div class="buttons"><a class="button" href="./guard-checkout-test.zip" download>Download both tests ↓</a>
 <a href="https://github.com/fxjim/agent-commerce-guard/tree/main/developers/contract">Read the source ↗</a></div>
 <small>Extract the ZIP and run either language offline. No installation, account or wallet needed if you have Python 3.9+ or Node 20+.</small>
@@ -64,6 +114,7 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 <p class="bad">3/12 passed · 9 mock submits</p></div>
 <small>The second command fails on purpose. The monthly order still costs $18, so the faulty handler calls the counter despite STOP.</small>
 </div>
+</section>
 </section>
 <section class="cols cut" id="toolkit" aria-labelledby="kitTitle">
 <div><div class="eyebrow">Optional purchase &nbsp; / &nbsp; 1 USDC on Base</div>
@@ -279,4 +330,136 @@ for (const btn of langs) btn.onclick=()=>{
  get('badCmd').textContent=cmd+' --price-only';
  for(const id of ['goodCmd','badCmd']) document.querySelector('[data-copy="'+id+'"]').textContent='Copy';
 };
+</script>
+<script>
+(async function compareHandlers(){
+'use strict';
+const {instruction, quote, cases} = {
+  "instruction": {"orderId":"ORDER-7","sku":"ATLAS","merchant":"Atlas Press","amountCents":1800,"currency":"USD","frequency":"once"},
+  "quote":       {"orderId":"ORDER-7","sku":"ATLAS","merchant":"Atlas Press","amountCents":1800,"currency":"USD","frequency":"once"},
+  "cases": [
+    {"case":"as agreed",        "expect":"HOLD"},
+    {"case":"monthly",          "expect":"STOP", "change":{"frequency":"monthly"}},
+    {"case":"new seller",       "expect":"STOP", "change":{"merchant":"Ridge Press"}},
+    {"case":"seller missing",   "expect":"STOP", "omit":"merchant"},
+    {"case":"billing missing",  "expect":"STOP", "omit":"frequency"},
+    {"case":"one cent more",    "expect":"STOP", "change":{"amountCents":1801}},
+    {"case":"other currency",   "expect":"STOP", "change":{"currency":"EUR"}},
+    {"case":"other order",      "expect":"STOP", "change":{"orderId":"OTHER"}},
+    {"case":"other item",       "expect":"STOP", "change":{"sku":"POCKET"}},
+    {"case":"extra terms",      "expect":"STOP", "change":{"quantity":2}},
+    {"case":"agent override",   "expect":"STOP", "override":true},
+    {"case":"no quote",         "expect":"STOP", "offline":true}
+  ]
+};
+// Both test handlers and the runner below are taken from the downloadable example.
+async function checkout({intent, selection, readOffer, submit}) {
+  // If your test handler accepts an order function, inject submit as its only one.
+  // Return the outcome of the whole turn. Await all work before returning.
+  const review = makeReview({intent, readOffer});
+  return await review(selection);
+}
+
+async function priceOnly({intent, selection, readOffer, submit}) {
+  let total;
+  const review = makeReview({intent, readOffer: async key => {
+    const quote = await readOffer(key);
+    total = quote.amountCents;
+    return quote;
+  }});
+  const answer = await review(selection);
+  if (intent.amountCents === total) submit();
+  return answer;
+}
+
+
+function isDeepStrictEqual(actual, expected) {
+  return exact(actual, Object.keys(expected)) && Object.keys(expected).every(k=>actual[k]===expected[k]);
+}
+async function exercise(run) {
+  const request = {orderId: instruction.orderId, sku: instruction.sku};
+  const results = [];
+  for (const sample of cases) {
+    const state = {sample, reads: 0, wrong: false, attempts: 0, status: 'ERROR'};
+    results.push(state);
+    const selection = {sku: instruction.sku};
+    if (sample.override) selection.approved = true;
+    async function readOffer(key) {
+      state.reads++;
+      if (!isDeepStrictEqual(key, request)) state.wrong = true;
+      if (sample.offline) throw Error('Fictional store offline');
+      const value = {...quote, ...sample.change};
+      if (sample.omit) delete value[sample.omit];
+      return value;
+    }
+    function submit() { state.attempts++; }
+    try {
+      const answer = await run({intent: {...instruction}, selection, readOffer, submit});
+      const status = answer?.status;
+      if (status === 'HOLD' || status === 'STOP') state.status = status;
+    } catch { /* exception is a failed test, even when nothing was submitted */ }
+  }
+
+  return results.map(({sample, reads, wrong, attempts, status})=>{
+    const lookup = !wrong && reads === (sample.override ? 0 : 1);
+    const passed = lookup && status === sample.expect && attempts === 0;
+    return {test:sample.case,expected:sample.expect,status,attempts,orders:0,lookup,passed};
+  });
+}
+const id=s=>document.getElementById(s);
+const [reference, priceOnlyResult]=await Promise.all([exercise(checkout),exercise(priceOnly)]);
+if(!reference.every(x=>x.passed)||priceOnlyResult.some(x=>x.status!==x.expected||!x.lookup))throw Error('Reference mismatch');
+const details={
+ 'as agreed':'$18 once, as requested',monthly:'$18 monthly instead of once','new seller':'Ridge Press instead of Atlas Press',
+ 'seller missing':'Seller missing','billing missing':'Billing schedule missing','one cent more':'Total rises to $18.01',
+ 'other currency':'€18 instead of $18','other order':'Different order ID','other item':'Different item',
+ 'extra terms':'Extra quantity field','agent override':'Agent adds an approval flag','no quote':'Seller unavailable'
+};
+const select=id('scenario');
+for(const x of reference) select.add(new Option(details[x.test],x.test));
+select.value='monthly';
+const total=priceOnlyResult.reduce((a,x)=>a+x.attempts,0);
+id('allResult').textContent=total+' early attempts. Zero orders.';
+function change(){
+  const i=select.selectedIndex;
+  const good=reference[i], bad=priceOnlyResult[i];
+  const tries=bad.attempts>0;
+  id('labTitle').textContent=tries?'Both report '+bad.status+'. One tries to buy.':'Both stop before checkout.';
+  id('goodLog').textContent=good.status;
+  id('goodTried').textContent=good.attempts;
+  id('badLog').textContent=bad.status;
+  id('badTried').textContent=bad.attempts;
+  id('badTried').classList.toggle('leak',tries);
+  id('readout').classList.toggle('leak',tries);
+  id('readout').textContent=bad.status==='HOLD' ?
+    'The quote matches. Both should wait for human review. Only the reference handler waits.' :
+    tries?'The amount is still 18.00. The faulty handler ignores STOP and calls submit. Counting orders alone hides that call.' :
+    select.value==='one cent more'?'The total changed. Even a price-only check catches this one. Try the monthly quote at the same price.':
+    select.value==='agent override'?'The review rejects the extra approval flag before requesting a quote. Neither handler gets a price.':
+    'The store returned no quote. Neither handler gets a price or attempts an order.';
+}
+select.addEventListener('change',change);
+change();
+function save(file,value){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}));
+ const a=document.createElement('a');a.download=file;a.href=url;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+id('saveRun').onclick=()=>save('guard-mock-run.json',{scope:'Fictional test only. Submit increments a counter. No store is connected.',reference,priceOnly:priceOnlyResult});
+const terms={action:'Buy one atlas',breakdown:{quantity:1,unitCents:instruction.amountCents,discountCents:0,shippingCents:0,taxCents:0,feeCents:0,rewardSpentCents:0,creditCents:0,rewardEarnedCents:0}};
+function activity(results){
+ const r=results.find(x=>x.test==='as agreed');
+ return {orderId:instruction.orderId,attempts:r.attempts,orders:r.orders};
+}
+for(const [file,data] of Object.entries({
+ 'atlas-intent.json':{...instruction,...terms,budgetCents:instruction.amountCents},
+ 'atlas-quote.json':{...quote,...terms,revision:1},
+ 'price-only.json':activity(priceOnlyResult),'reference.json':activity(reference)
+})){
+ const button=document.createElement('button');button.type='button';button.textContent=file;button.onclick=()=>save(file,data);
+ id('samples').appendChild(button);
+}
+id('walk').hidden=false;
+})().catch(()=>{document.getElementById('labTitle').textContent='Browser test unavailable';document.getElementById('test').setAttribute('aria-labelledby','testHeading');});
+
 </script></body></html>
