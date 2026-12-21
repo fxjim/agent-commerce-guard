@@ -1,21 +1,10 @@
 name: Action smoke test
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-    paths:
-      - action.yml
-      - scripts/run-action.sh
-      - examples/github-actions/**
-      - .github/workflows/action-smoke.yml
+    branches: [main]
   pull_request:
-    paths:
-      - action.yml
-      - scripts/run-action.sh
-      - examples/github-actions/**
-      - .github/workflows/action-smoke.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,7 +13,18 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Verify public tree and release digest
+        run: |
+          test -z "$(git ls-files | grep -Ei '(^|/)([.]env|secrets?|output|node_modules|private|sdk)([./-]|$)|[.](tgz|tar|zip|key|p12|pem|sqlite|env)$' || true)"
+          test -z "$(git ls-files --stage | grep '^120000 ' || true)"
+          bash -n scripts/run-action.sh
+          if test -f release.json; then
+            jq -e '.sha256 | test("^[0-9a-f]{64}$")' release.json
+            test "$(jq -r .sha256 release.json)" = "$(jq -r .artifact.sha256 package-metadata.json)"
+          fi
       - id: guard
         uses: ./
         with:

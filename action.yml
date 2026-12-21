@@ -4,9 +4,9 @@ author: fxjim
 
 inputs:
   manifest:
-    description: Path to a JSON action manifest in the checked-out repository.
+    description: Only the approved public fixture is supported. Review private inputs locally.
     required: true
-    default: agent-commerce-actions.json
+    default: examples/github-actions/actions.json
   fail-on:
     description: Fail on deny, review, or never. Defaults to deny.
     required: false
