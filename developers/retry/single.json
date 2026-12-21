@@ -1,0 +1,9 @@
+[
+  {
+    "id": "ask-1",
+    "merchant": "Atlas Press",
+    "action": "Buy one atlas",
+    "frequency": "once",
+    "amountUsd": 18
+  }
+]

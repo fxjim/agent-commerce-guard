@@ -44,7 +44,7 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 <h1>Same $18.<br>Now it’s monthly.</h1>
 <p class="intro">Your agent found the right atlas at the right price. At checkout, the seller switched a one-time order to a subscription. Catch the change before your app submits the order.</p>
 <div class="buttons"><a class="button" href="#test">Compare both handlers ↓</a><a href="#toolkit">Compare batches · 1 USDC</a></div>
-<small>Free local test · No account, wallet or API key · <a href="#source">View the Node example</a></small>
+<small>Free local test · No account, wallet or API key · <a href="./retry/">Test retries and lost replies →</a> · <a href="#source">Node example</a></small>
 </div>
 <section class="box" aria-label="Fictional checkout">
 <div class="eyebrow">Try a fictional checkout</div>
@@ -77,6 +77,7 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
     <h3 id="allResult">Running both handlers…</h3>
     <p>The faulty handler gets all 12 decisions right. Then it checks only the amount and calls submit eight times after STOP and once after HOLD. The reference handler ends the turn in all 12 cases.</p>
     <div class="buttons"><a href="#localTest" class="button">Test your handler ↓</a><button type="button" id="saveRun">Save results · JSON</button></div>
+    <p class="small"><a id="retryTest" href="./retry/">Can a second session buy it twice? Try 13 retry and billing tests →</a></p>
     <details id="bridge">
       <summary>Replay one failed test in toolkit 0.1.5</summary>
       <p>Use the unchanged $18 example. Both handlers report HOLD. The price-only handler tries to submit before approval. Save these four fictional files together in the extracted toolkit folder.</p>

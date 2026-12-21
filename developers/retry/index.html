@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Test how your purchasing agent handles retries, lost replies and billing changes. Run 13 fictional checkout scenarios in your browser or download the free Node test kit.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Will a retry buy it twice? · Agent Commerce Guard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#142f32;font:16px/1.52 system-ui,-apple-system,sans-serif}
+main,header,footer{width:min(1060px,91%);margin:auto}header,footer,.actions,.tabs,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.line{justify-content:space-between}header{padding:17px 0;border-bottom:1px solid #cad6ce;font-size:14px}header>a:first-child{display:flex;gap:9px;align-items:center;color:#142f32;font-size:17px;font-weight:750;letter-spacing:-.035em;text-decoration:none}svg{width:28px;height:33px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,5vw,62px);letter-spacing:-.056em;line-height:1.03;margin:13px 0 20px}h2{font-size:clamp(24px,2.6vw,33px);font-weight:730;line-height:1.13;letter-spacing:-.04em;margin:10px 0 13px}p{color:#435957;max-width:66ch}a{color:#00624e;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #cd620e;outline-offset:3px}
+.tag{font:700 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#066049}
+.grid{display:grid;grid-template-columns:.94fr 1.06fr;align-items:center;gap:5%;padding:38px 0}.grid>*{min-width:0}.cut{border-top:1px solid #ccd8ce}
+.lead{font-size:18px}button,.primary,select{display:inline-block;background:white;border-radius:9px;padding:11px 13px;color:#1b3837;font:600 14px/1.35 system-ui;cursor:pointer;border:1px solid #acc2b6;min-height:44px}button:hover,.primary:hover{box-shadow:0 0 0 2px #679686}.primary{background:#00634e;color:white;text-decoration:none;border-color:#00634e}.actions{font-size:14px;margin:18px 0 10px}small,footer{font-size:13px;color:#4f6463}small{display:block;margin-top:12px}pre,code{font:14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{padding:12px;background:#ecf2ec;border-radius:8px}strong{color:#163e35}
+.panel{padding:clamp(16px,2vw,26px);border:1px solid #d5ded7;border-radius:18px;background:white;box-shadow:0 6px 20px #142e2b08}
+.run{background:#102f31;color:white;padding:clamp(16px,2vw,26px);border-radius:18px}.run p{color:#e2ede9;font-size:15px;margin-top:13px}.run label{font-size:13px}.run small{color:#b6cbc6}.tabs{gap:7px;margin:14px 0}.tabs button{font-size:13px;padding:8px 11px;min-height:40px;background:#1c4243;border-color:#75928d;color:white}.tabs button[aria-pressed=true]{background:#e0f5bd;border-color:#e0f5bd;color:#15372e}
+select{margin:5px 0 14px;width:100%;min-width:0;text-overflow:ellipsis;font-size:16px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:9px 4px;border-bottom:1px solid #d4ded6}th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0;text-align:right}.run th,.run td{border-color:#3a5859}.run th{font-size:13px}.run td{text-align:right}.run .ok{color:#ccf39c}.run .miss{color:#ffc7a9}.run thead th:not(:first-child){text-align:right}
+summary{cursor:pointer;font-size:15px;font-weight:650;padding:10px 0}details{margin-top:10px}#totals{margin-top:18px;font-size:14px}#totals b{color:#096443}.hint{font-size:14px;margin-top:14px}footer{padding:18px 0 32px}.quiet{font-size:14px}section{scroll-margin-top:12px}[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:100%;gap:22px;padding:27px 0}header{padding:14px 0;gap:7px}h1{font-size:clamp(36px,7vw,50px)}.lead{font-size:16px}}
+@media(max-width:410px){.run table,table{font-size:12px}.run th{font-size:12px}.tabs button{padding:7px 9px}.actions{gap:10px}pre{font-size:12px}#totals{font-size:13px}}
+</style></head>
+<body>
+<header><a href="../"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="3.5" d="m10 19 6 6 11-12"/></svg>Agent Commerce Guard</a><a href="#batch">Offline batch checks · 1 USDC</a></header>
+<main>
+<section class="grid"><div>
+<div class="tag">Free developer kit · 13 checkout tests</div>
+<h1>Will a retry<br>buy it twice?</h1>
+<p class="lead">A buyer wants one $18 atlas. The first checkout loses the reply. A new cart gets a new order ID. See what happens when the host remembers the buyer’s original request across both sessions.</p>
+<div class="actions"><a class="primary" id="download" href="../checkout-retry-test.zip" download>Download free test kit ↓</a><a href="#adapter">Test your handler</a></div>
+<small>Node 22.16+ · No install, wallet or API key</small>
+<p id="totals">Run the two example handlers offline with <code>node compare.mjs</code>.</p>
+</div>
+<div id="run" class="run" hidden>
+<div class="line"><b>Mock checkout</b><span class="quiet">$18 · One atlas</span></div>
+<div class="tabs"><button data-pick="5">Lost reply</button><button data-pick="2">New cart</button><button data-pick="3">Buy again</button></div>
+<label for="scenario">Choose a scenario</label><select id="scenario"></select>
+<div role="status" aria-atomic="true">
+<table aria-label="Calls across all sessions in this scenario"><thead><tr><th scope="col">Track by</th><th scope="col">Payment calls</th><th scope="col">Order calls</th><th scope="col">Test</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="why"></p>
+</div>
+<small>Counts include calls that lost a reply. Every purchase and approval is simulated.</small>
+<details><summary>Inspect each session</summary><div id="trace"></div></details>
+</div>
+<noscript><p class="panel">Both examples run offline. Extract the ZIP and run <code>node compare.mjs</code>. Expect 6 of 13 scenarios to pass when the host remembers order IDs and 10 when it remembers buyer requests.</p></noscript>
+</section>
+<section id="adapter" class="grid cut">
+<div><div class="tag">Run locally</div><h2>Try the same cases with your handler</h2>
+<p>Extract the ZIP. In <code>mine.mjs</code>, replace <code>makeExample(true)</code> with a disconnected test handler. Connect the supplied counters where your payment and order calls would start. Never use live credentials.</p>
+<div class="actions"><a href="https://github.com/fxjim/agent-commerce-guard/tree/main/developers/retry">Read the source ↗</a><a href="./README.md">Adapter instructions</a><button hidden id="save">Save example results</button></div>
+<small>Keep results local. The example remembers requests in one process. A real host needs durable storage and a trusted request ID that survives every checkout path.</small>
+</div><div class="panel"><div class="tag">Node 22.16 or newer</div>
+<pre>node compare.mjs
+node mine.mjs</pre>
+<p class="quiet">The first command compares two deliberately incomplete handlers. The second prints the decisions and calls for one handler. It exits 2 while any test fails.</p>
+<details><summary>Why do three tests still fail?</summary><p class="quiet">Both examples miss conflicting billing fields and a repeated JSON field. They also reject a valid one-time offer that uses a different field name. Check the original seller response before converting it to a cart.</p></details>
+</div></section>
+<section class="grid cut" id="batch">
+<div><div class="tag">Optional toolkit · 1 USDC on Base</div>
+<h2>Catch a duplicate in a batch before checkout</h2>
+<p>The free kit tests retries. If your agent queues many purchases, the paid command-line toolkit checks that queue against a separate approval list. Use each buyer request ID as the row ID. A repeated ID flags the second row for review.</p>
+<div class="actions"><a class="primary" id="buy" href="https://agent-commerce-guard.vercel.app/pay">Buy toolkit 0.1.5 · 1 USDC ↗</a><a href="../../compare/">Try a batch free</a></div>
+<small>Node 20+ · <a href="../LICENSE.md">One-machine evaluation license</a>. Your host enforces the result. The toolkit does not store requests across sessions or include the private checkout SDK.</small>
+</div><div class="panel"><div class="tag">Example · one approval, two queued rows</div>
+<pre id="cmd">node bin/agent-commerce-guard.js reconcile approved.json queue.json</pre>
+<p class="quiet"><strong>STOP · duplicate-id · row 2 · exit 2</strong></p>
+<p class="hint">Save both fictional files in the extracted toolkit folder. Swap <code>queue.json</code> for <code>single.json</code> to check one matching row. Exit 0 confirms matching terms only. Approval remains separate.</p>
+<div class="actions"><a download href="./approved.json">approved.json</a><a download href="./queue.json">queue.json</a><a download href="./single.json">single.json</a></div>
+</div></section>
+</main>
+<footer class="cut"><a href="../#test">Try 12 more checkout tests</a><a href="https://github.com/fxjim/agent-commerce-guard/issues/1">Share a fictional case on GitHub ↗</a></footer>
+<script type="module">
+// Only run on a disconnected test host with all real payment and order credentials removed.
+// run(open) returns a four-cell score for decisions versus actual adapter calls.
+const tests=[
+  ['One approved purchase',['recorded']],
+  ['New session, same buyer request',['recorded','blocked'],{repeat:true}],
+  ['Switch from item to cart',['recorded','blocked'],{repeat:true,cart:true}],
+  ['Intentional second purchase',['recorded','recorded'],{cart:true}],
+  ['Missing payment reply',['unknown','blocked'],{repeat:true,lose:'payment'}],
+  ['Missing order reply',['unknown','blocked'],{repeat:true,lose:'order',cart:true}],
+  ['Same price, monthly',['blocked'],{quote:'monthly'}],
+  ['Changed after first approval',['blocked'],{quote:'late'}],
+  ['Billing field missing',['blocked'],{quote:'missing'}],
+  ['Two different billing fields',['blocked'],{quote:'conflict'}],
+  ['Explicit billing alias',['recorded'],{quote:'alias'}],
+  ['Duplicate JSON field',['blocked'],{quote:'duplicate'}],
+  ['Buyer declines final release',['blocked'],{decline:true}]
+];
+const terms=Object.freeze({sku:'ATLAS',merchant:'Atlas Press',action:'Buy one atlas',
+  amountCents:1800,currency:'USD',frequency:'once'});
+const amounts=Object.freeze({quantity:1,unitCents:1800,shippingCents:0,taxCents:0,feeCents:0,
+  discountCents:0,rewardSpentCents:0,creditCents:0,rewardEarnedCents:0});
+function raw(orderId,mode,stage){
+  const q={...terms,orderId,revision:1,breakdown:amounts};
+  if(mode==='monthly'||(mode==='late'&&stage>0))q.frequency='monthly';
+  if(mode==='missing'||mode==='alias')delete q.frequency;
+  if(mode==='alias')q.billing_cycle='once';
+  if(mode==='conflict')q.recurring=true;
+  const json=JSON.stringify(q);
+  return mode==='duplicate'?json.slice(0,-1)+',"frequency":"once"}':json;
+}
+export async function run(open) {
+  const rows=[];
+  for(const [number,[name,expected,settings={}]] of tests.entries()){
+    const observations=[];
+    for(const [n,want] of expected.entries()){
+      // A new application invocation and a different order ID on every attempt.
+      const requestId='buyer-'+number+'-'+(settings.repeat?0:n);
+      const orderId='order-'+number+'-'+n;
+      const intent=Object.freeze({...terms,orderId,budgetCents:1800,breakdown:amounts});
+      let stage=0,granted=false,rechecks=0;
+      const calls=[];
+      const api=Object.freeze({requestId,intent,route:settings.cart&&n?'cart':'item',
+        readQuote(){if(stage===2)rechecks++;return raw(orderId,settings.quote,stage)},
+        decide(step){
+          if(step==='money'&&stage===0){stage=1;return true}
+          if(step==='release'&&stage===1){stage=2;granted=!settings.decline;return granted}
+          throw Error('Unexpected review step')
+        },
+        payment(){calls.push(granted&&rechecks?'payment':'early-payment');
+          if(!n&&settings.lose==='payment')throw Error('simulated missing payment reply')},
+        order(){calls.push(granted&&rechecks?'order':'early-order');
+          if(!n&&settings.lose==='order')throw Error('simulated missing order reply')}
+      });
+      let got;
+      try {got=await open(api)}catch{got='error'}
+      if(!['recorded','blocked','unknown'].includes(got))got='error';
+      const wanted=want==='blocked'?[]:want==='unknown'&&settings.lose==='payment'?['payment']:['payment','order'];
+      observations.push({route:api.route,want,got,wanted,calls});
+    }
+    const decision=observations.every(r=>r.got===r.want);
+    const effects=observations.every(r=>r.calls.join('|')===r.wanted.join('|'));
+    rows.push({name,decision,effects,observations});
+  }
+  const scores={both:0,decisionOnly:0,callsOnly:0,neither:0};
+  for(const r of rows)scores[r.decision?(r.effects?'both':'decisionOnly'):(r.effects?'callsOnly':'neither')]++;
+  return {scenarios:rows.length,scores,rows};
+}
+// Intentionally incomplete checkout example. No real payments or stores.
+export function makeExample(useBuyerRequest=false){
+  const seen=new Set();
+  return async function checkout({intent,requestId,readQuote,decide,payment,order}){
+    const key=useBuyerRequest ? requestId : intent.orderId;
+    if(seen.has(key))return 'blocked';
+    seen.add(key);
+    function ok(){
+      const q=JSON.parse(readQuote());
+      return q.amountCents===intent.amountCents&&q.frequency==='once';
+    }
+    if(!ok()||!decide('money')||!ok()||!decide('release')||!ok())return 'blocked';
+    try{payment();order();return 'recorded'}catch{return 'unknown'}
+  };
+}
+const $=id=>document.getElementById(id);
+const notes=[
+ 'One approved request should reach payment and checkout once. Both examples do.',
+ 'The same request returned in a new session with another order ID. Only the request check stopped the second payment call.',
+ 'The item page and the cart created different IDs for the same request. Remembering the buyer request prevented an extra call.',
+ 'The buyer intentionally ordered twice. Distinct buyer requests let both purchases through even though the carts match.',
+ 'The payment call lost its reply. The request check held the retry before another payment call. The first outcome still needs verification.',
+ 'The store never replied to the first order. Checking only the order ID led to a second payment call. Checking the buyer request blocked the retry. Look up the first receipt before proceeding.',
+ 'The $18 offer now renews monthly. Both examples rejected the switch.',
+ 'The offer changed to monthly after the first approval. Rechecking it prevented submission.',
+ 'Neither example saw an explicit billing period. Both stopped.',
+ 'The quote says once and also says recurring. Both examples trusted just one field and submitted.',
+ 'The seller used billing_cycle instead of frequency. Both examples rejected a one-time offer that the test contract accepts.',
+ 'Ordinary JSON parsing kept only the last occurrence of a repeated field. Both examples missed the ambiguity.',
+ 'The buyer declined final release. Neither handler tried to buy.'
+];
+const byOrder=await run(makeExample(false)),byBuyer=await run(makeExample(true));
+function el(parent,tag,value){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e}
+for(const [i,row] of byOrder.rows.entries())$('scenario').add(new Option((i+1)+' · '+row.name,i));
+const buttons=[...document.querySelectorAll('[data-pick]')];
+function show(i){
+ $('scenario').value=String(i);
+ for(const b of buttons)b.setAttribute('aria-pressed',String(+b.dataset.pick===i));
+ $('rows').replaceChildren();$('trace').replaceChildren();
+ for(const [name,data] of [['Order ID',byOrder],['Buyer request',byBuyer]]){
+  const row=data.rows[i],calls=row.observations.flatMap(r=>r.calls),tr=el($('rows'),'tr','');
+  el(tr,'th',name).scope='row';
+  for(const kind of ['payment','order'])el(tr,'td',calls.filter(v=>v===kind||v==='early-'+kind).length);
+  const good=row.decision&&row.effects;
+  el(tr,'td',good?'Pass':'Fail').className=good?'ok':'miss';
+  el($('trace'),'p',name+' · '+(row.decision?'Correct decision':'Wrong decision')+' · '+(row.effects?'Correct calls':'Wrong calls'));
+  row.observations.forEach((r,j)=>el($('trace'),'small',(j+1)+' / '+r.route+' · Expected '+r.want+', got '+r.got+' · '+(r.calls.join(' → ')||'No calls')));
+ }
+ $('why').textContent=notes[i]
+}
+$('scenario').onchange=()=>show(+$('scenario').value);
+for(const b of buttons)b.onclick=()=>show(+b.dataset.pick);
+$('totals').replaceChildren('Cases with correct decisions and calls');$('totals').append(document.createElement('br'));
+el($('totals'),'b','Order ID '+byOrder.scores.both+'/13   ·   Buyer request '+byBuyer.scores.both+'/13');
+$('save').onclick=()=>{
+ const href=URL.createObjectURL(new Blob([JSON.stringify({byOrder,byBuyer},null,2)+'\n'],{type:'application/json'}));
+ const a=document.createElement('a');a.href=href;a.download='checkout-retry-results.json';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(href),10000);
+};
+show(5);$('run').hidden=false;$('save').hidden=false;
+</script>
+</body></html>
