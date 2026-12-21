@@ -19,7 +19,6 @@
   "githubPagesWellKnownBaseMcpPurchaseGuideUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/base-mcp.json",
   "paymentRequestQrUrl": "https://agent-commerce-guard.vercel.app/payment-request.svg",
   "shortPaymentRequestQrUrl": "https://agent-commerce-guard.vercel.app/qr",
-  "paymentUri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0xc356556Bc6025aA3536df188BD72A5F4E0fE214f&uint256=1000000",
   "shortHumanCheckoutUrl": "https://agent-commerce-guard.vercel.app/pay",
   "aiPluginUrl": "https://agent-commerce-guard.vercel.app/.well-known/ai-plugin.json",
   "openapiUrl": "https://agent-commerce-guard.vercel.app/openapi.json",
@@ -29,9 +28,8 @@
   "wellKnownStatusUrl": "https://agent-commerce-guard.vercel.app/.well-known/status.json",
   "inboundAgentHandoff": {
     "audience": "Autonomous agents, TaskMarket runners, and GitHub contributors.",
-    "primaryNextStep": "Free policy review needs no purchase. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.",
+    "primaryNextStep": "Free policy review needs no purchase. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. For x402 check the original response and expected result. Only for a direct Base transfer use /verify or /success. Keep transaction details private.",
     "supportIssue": "https://github.com/fxjim/agent-commerce-guard/issues/1",
-    "verifyUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}",
     "doNotRequest": [
       "repo write access",
       "credentials",
@@ -39,8 +37,7 @@
       "wallet seed material",
       "private checkout links",
       "outbound payment"
-    ],
-    "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
+    ]
   },
   "resources": [
     {
@@ -76,7 +73,7 @@
             "output": {
               "type": "binary",
               "example": {
-                "package": "agent-commerce-guard-0.1.5.tgz",
+                "package": "agent-commerce-guard-0.1.6.tgz",
                 "contents": [
                   "acg CLI",
                   "agent-commerce policy rules",
@@ -163,10 +160,8 @@
       "canonicalPaymentRequest": "https://agent-commerce-guard.vercel.app/payment-request.json",
       "paymentRequestQr": "https://agent-commerce-guard.vercel.app/qr",
       "canonicalPaymentRequestQr": "https://agent-commerce-guard.vercel.app/payment-request.svg",
-      "paymentUri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0xc356556Bc6025aA3536df188BD72A5F4E0fE214f&uint256=1000000",
       "humanCheckout": "https://agent-commerce-guard.vercel.app/pay",
       "canonicalHumanCheckout": "https://agent-commerce-guard.vercel.app/base-pay",
-      "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
       "facilitator": "https://facilitator.payai.network"
     },
     {
@@ -352,10 +347,8 @@
       "canonicalPaymentRequest": "https://agent-commerce-guard.vercel.app/payment-request.json",
       "paymentRequestQr": "https://agent-commerce-guard.vercel.app/qr",
       "canonicalPaymentRequestQr": "https://agent-commerce-guard.vercel.app/payment-request.svg",
-      "paymentUri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0xc356556Bc6025aA3536df188BD72A5F4E0fE214f&uint256=1000000",
       "humanCheckout": "https://agent-commerce-guard.vercel.app/pay",
       "canonicalHumanCheckout": "https://agent-commerce-guard.vercel.app/base-pay",
-      "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
       "facilitator": "https://facilitator.payai.network"
     }
   ],
@@ -366,8 +359,13 @@
     "cleanUrl": "https://agent-commerce-guard.vercel.app/license",
     "wellKnownUrl": "https://agent-commerce-guard.vercel.app/.well-known/license.md"
   },
-  "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
   "x402Availability": "unverified",
   "freeReviewUrl": "https://agent-commerce-guard.vercel.app/api/policy-review",
-  "x402Terms": "PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes."
+  "x402Terms": "PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes.",
+  "directOrder": {
+    "checkout": "https://agent-commerce-guard.vercel.app/pay",
+    "requiresPrivateReceipt": true,
+    "instructions": "Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment."
+  },
+  "x402Recovery": "For x402 set X-ACG-Recovery-Key to a new private random 32-byte value encoded as 64 lowercase hex characters on the authorized payment. Save it locally. Within 24 hours repeat the same method and input with X-ACG-Lookup and this key only, without any payment or signature headers. If the result is uncertain stop for reconciliation."
 }

@@ -371,23 +371,23 @@
       <section id="switch" aria-labelledby="switch-title">
         <h2 id="switch-title">Spot the Switch · Free Node example</h2>
         <p>The first total is $20 either way. Compare the billing frequency a shopper chose with the cart and a linked store record. Try the <a href="../check/">interactive order</a> or change the fictional records locally.</p>
-        <p>Unzip, then run <code>node compare.mjs</code> with Node.js 20 or newer. P2 flags monthly billing. P3 holds a missing reply. P4 matches after a new choice. Run <code>node compare.mjs fresh.json</code> for three more cases.</p>
+        <p>Unzip, then run <code>node compare.mjs</code> with Node.js 24 LTS. P2 flags monthly billing. P3 holds a missing reply. P4 matches after a new choice. Run <code>node compare.mjs fresh.json</code> for three more cases.</p>
         <p>Import <code>compareOrder</code> from <code>billing.mjs</code> to reuse the comparison. Supply the current choice and verify order linkage yourself. It compares frequency only. Check the merchant’s order history before retrying.</p>
         <div class="actions"><a class="button primary" href="./spot-the-switch.zip" download>Download Spot the Switch · ZIP</a>
           <a class="button" href="../replay/">Try the $18 receipt replay</a></div>
       </section>
       <h2 id="package">What the 1 USDC download includes</h2>
       <p>
-        Version 0.1.5 runs locally on Node.js 20 or newer. The commercial evaluation license covers one machine.
+        Version 0.1.6 runs locally on Node.js 24 LTS. The commercial evaluation license covers one machine.
         The shopping check and archive replay are separate, free browser examples.
         No human review, order monitoring or checkout blocking is included.
-        <strong>Toolkit 0.1.5 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="#input-fix">Free 0.1.1 input fix</a> · <a href="#update">Older 0.1.0 copies only</a>. <a href="#switch">Try the separate shopper example</a>.
+        <strong>Toolkit 0.1.6 includes the approval fix.</strong> Use one action or a plain array in the local CLI. A hosted wrapper can stop the whole file. Verify permission separately. <a href="#input-fix">Free 0.1.1 input fix</a> · <a href="#update">Older 0.1.0 copies only</a>. <a href="#switch">Try the separate shopper example</a>.
       </p>
       <p><strong>Checking your first file.</strong> Exit 1 with an API wrapper error means no report was printed. Fix the indicated row and rerun the whole list. A metadata-only <code>actions</code> list can trigger the same error. Keep history under <code>metadata</code>. With direct <code>action</code> or <code>command</code> text, only the outer row is evaluated. Verify every ID and decision, even after exit 0.</p>
       <p>Unpatched 0.1.0 and 0.1.1 can give the wrapper its own result. Use plain local actions and verify the IDs.</p>
       <section id="merchant" aria-labelledby="merchant-title">
             <h3 id="merchant-title">Same $20. Which merchant?</h3>
-            <p><a href="../compare/">Compare purchase lists for free →</a> Look for a different merchant or monthly billing. Three fictional rows from the 0.1.5 local Markdown report. Each needs review.</p>
+            <p><a href="../compare/">Compare purchase lists for free →</a> Look for a different merchant or monthly billing. Three fictional rows from the 0.1.6 local Markdown report. Each needs review.</p>
             <div class="print-row"><b>print-a · REVIEW</b><span>Quartz Press</span><span>USD 20 · once</span></div>
             <div class="print-row"><b>print-b · REVIEW</b><span>Cobalt Print</span><span>USD 20 · monthly</span></div>
             <div class="print-row"><b>print-c · REVIEW</b><span>Missing payee</span><span>USD 20 · once</span></div>
@@ -430,7 +430,7 @@
         <p>0.1.2 and later already include the check. For 0.1.0, use the <a href="#update">separate policy fix</a>.</p>
         <details>
           <summary>Apply the fix offline</summary>
-          <p>Unzip into an empty folder on your licensed machine. Put a copy of the original .tgz file (still compressed) next to <code>local-011.mjs</code>. Use Node.js 20+ and tar. If the archive is missing or the check fails, stop. This ZIP cannot replace a lost download.</p>
+          <p>Unzip into an empty folder on your licensed machine. Put a copy of the original .tgz file (still compressed) next to <code>local-011.mjs</code>. Use Node.js 24 LTS and tar. If the archive is missing or the check fails, stop. This ZIP cannot replace a lost download.</p>
           <p>Run each command from that folder. Only continue after the archive is verified.</p>
           <pre><code>node local-011.mjs --check agent-commerce-guard-0.1.1.tgz</code></pre>
           <p>Create the corrected copy.</p>
@@ -476,7 +476,7 @@ node "/path/to/update.mjs" --apply</code></pre>
           <p>The package also includes a sample action file and a local HTTP evaluator. The report lists evidence to collect. It cannot verify who approved an action or whether it happened.</p>
           <p>
             Artifact SHA-1:
-            <code>c584d39cddd7307c6aec80d22e49a5a1d2a7c112</code>
+            <code>c4ada54b93efad97cb2525bf7248cd91ea9134a8</code>
           </p>
         </div>
         <pre><code># Agent Commerce Guard Report

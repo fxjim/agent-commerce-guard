@@ -1,22 +1,21 @@
 {
   "name": "Agent Commerce Guard Package Metadata",
   "product": "Agent Commerce Guard",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "artifact": {
     "type": "npm-tarball",
-    "filename": "agent-commerce-guard-0.1.5.tgz",
-    "bytes": 146325,
-    "shasum": "c584d39cddd7307c6aec80d22e49a5a1d2a7c112",
+    "filename": "agent-commerce-guard-0.1.6.tgz",
+    "bytes": 34410,
+    "shasum": "c4ada54b93efad97cb2525bf7248cd91ea9134a8",
+    "sha256": "731febde71a2850739a79f5e6974a1c1bcaa848f53d4e1807b39d227a7b22a66",
+    "manifest": "https://fxjim.github.io/agent-commerce-guard/release.json",
     "shasumAlgorithm": "sha1",
-    "verifyCommand": "shasum agent-commerce-guard-0.1.5.tgz"
+    "verifyCommand": "shasum -a 256 agent-commerce-guard-0.1.6.tgz"
   },
   "packagePreview": {
     "description": "Public proof of the CLI decision format and the buyer-relevant files inside the paid archive.",
     "sampleReportMarkdown": "https://agent-commerce-guard.vercel.app/sample-report",
     "sampleReportJson": "https://agent-commerce-guard.vercel.app/sample-report.json",
-    "githubPagesUrl": "https://fxjim.github.io/agent-commerce-guard/sample/",
-    "githubPagesSampleReportMarkdown": "https://fxjim.github.io/agent-commerce-guard/sample-report.md",
-    "githubPagesSampleReportJson": "https://fxjim.github.io/agent-commerce-guard/sample-report.json",
     "contents": {
       "runtime": [
         "bin/agent-commerce-guard.js",
@@ -58,7 +57,7 @@
     "localCheckout": {
       "browser": "https://agent-commerce-guard.vercel.app/landing/checkout-review",
       "example": "node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json",
-      "mode": "Toolkit 0.1.5 offline only. One item type, one-time USD. No release or payment.",
+      "mode": "Toolkit 0.1.6 offline only. One item type, one-time USD. No release or payment.",
       "exitCodes": {
         "1": "Input error. Stop.",
         "2": "STOP",
@@ -72,9 +71,7 @@
     "type": "commercial-evaluation",
     "url": "https://agent-commerce-guard.vercel.app/LICENSE.md",
     "cleanUrl": "https://agent-commerce-guard.vercel.app/license",
-    "wellKnownUrl": "https://agent-commerce-guard.vercel.app/.well-known/license.md",
-    "githubPagesUrl": "https://fxjim.github.io/agent-commerce-guard/LICENSE.md",
-    "githubPagesWellKnownUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md"
+    "wellKnownUrl": "https://agent-commerce-guard.vercel.app/.well-known/license.md"
   },
   "paidDownload": {
     "method": "GET",
@@ -94,10 +91,6 @@
   "manualPayment": {
     "humanCheckout": "https://agent-commerce-guard.vercel.app/pay",
     "checkoutAlias": "https://agent-commerce-guard.vercel.app/checkout",
-    "shortPaymentRequest": "https://agent-commerce-guard.vercel.app/pay.json",
-    "wellKnownShortPaymentRequest": "https://agent-commerce-guard.vercel.app/.well-known/pay.json",
-    "qrCodeUrl": "https://agent-commerce-guard.vercel.app/qr",
-    "paymentUri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0xc356556Bc6025aA3536df188BD72A5F4E0fE214f&uint256=1000000",
     "baseAccountCheckout": {
       "available": true,
       "checkoutUrl": "https://agent-commerce-guard.vercel.app/pay",
@@ -106,13 +99,17 @@
       "network": "Base mainnet",
       "requiresUserConfirmation": true,
       "serverSideVerificationRequired": true
-    }
+    },
+    "shortPaymentRequest": "https://agent-commerce-guard.vercel.app/pay.json",
+    "wellKnownShortPaymentRequest": "https://agent-commerce-guard.vercel.app/.well-known/pay.json",
+    "qrCodeUrl": "https://agent-commerce-guard.vercel.app/qr",
+    "requiresOrder": true
   },
   "manualUnlock": {
-    "verifyPageUrlTemplate": "https://agent-commerce-guard.vercel.app/verify?tx={tx}",
-    "verifyUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}",
-    "downloadUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-download?tx={tx}",
-    "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
+    "verifyPageUrlTemplate": "https://agent-commerce-guard.vercel.app/verify",
+    "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success",
+    "orderStatusPost": "https://agent-commerce-guard.vercel.app/api/base-payment-status",
+    "receiptDownloadPost": "https://agent-commerce-guard.vercel.app/api/base-download"
   },
   "discovery": {
     "x402": "https://agent-commerce-guard.vercel.app/x402",
@@ -126,33 +123,19 @@
     "llms": "https://agent-commerce-guard.vercel.app/llms.txt",
     "wellKnownLlms": "https://agent-commerce-guard.vercel.app/.well-known/llms.txt",
     "githubAction": {
-      "uses": "fxjim/agent-commerce-guard@v1",
-      "stableRef": "v1",
-      "latestRelease": "v1.0.2",
-      "actionUrl": "https://github.com/fxjim/agent-commerce-guard/blob/v1/action.yml",
-      "releaseUrl": "https://github.com/fxjim/agent-commerce-guard/releases/tag/v1.0.2",
-      "smokeRunUrl": "https://github.com/fxjim/agent-commerce-guard/actions/runs/30139660040",
-      "sampleWorkflowUrl": "https://github.com/fxjim/agent-commerce-guard/tree/v1.0.2/examples/github-actions"
+      "uses": "fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428",
+      "stableRef": "0cf976de16d62eae35f1093686b1c6426b92b428",
+      "publicSampleOnly": true,
+      "actionUrl": "https://github.com/fxjim/agent-commerce-guard/blob/0cf976de16d62eae35f1093686b1c6426b92b428/action.yml",
+      "sampleWorkflowUrl": "https://github.com/fxjim/agent-commerce-guard/tree/0cf976de16d62eae35f1093686b1c6426b92b428/examples/github-actions"
     },
     "status": "https://agent-commerce-guard.vercel.app/status.json",
     "wellKnownStatus": "https://agent-commerce-guard.vercel.app/.well-known/status.json",
-    "license": "https://agent-commerce-guard.vercel.app/LICENSE.md",
-    "licenseClean": "https://agent-commerce-guard.vercel.app/license",
-    "wellKnownLicense": "https://agent-commerce-guard.vercel.app/.well-known/license.md",
-    "githubPages": "https://fxjim.github.io/agent-commerce-guard/",
-    "githubPagesPackageMetadata": "https://fxjim.github.io/agent-commerce-guard/package-metadata.json",
-    "githubPagesWellKnownPackageMetadata": "https://fxjim.github.io/agent-commerce-guard/.well-known/package-metadata.json",
-    "githubPagesStatus": "https://fxjim.github.io/agent-commerce-guard/status.json",
-    "githubPagesWellKnownStatus": "https://fxjim.github.io/agent-commerce-guard/.well-known/status.json",
-    "githubPagesAgentJson": "https://fxjim.github.io/agent-commerce-guard/agent.json",
-    "githubPagesWellKnownAgentJson": "https://fxjim.github.io/agent-commerce-guard/.well-known/agent.json",
     "sampleReportMarkdown": "https://agent-commerce-guard.vercel.app/sample-report",
     "sampleReportJson": "https://agent-commerce-guard.vercel.app/sample-report.json",
-    "githubPagesSample": "https://fxjim.github.io/agent-commerce-guard/sample/",
-    "githubPagesSampleReportMarkdown": "https://fxjim.github.io/agent-commerce-guard/sample-report.md",
-    "githubPagesSampleReportJson": "https://fxjim.github.io/agent-commerce-guard/sample-report.json",
-    "githubPagesLicense": "https://fxjim.github.io/agent-commerce-guard/LICENSE.md",
-    "githubPagesWellKnownLicense": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md"
+    "license": "https://agent-commerce-guard.vercel.app/LICENSE.md",
+    "licenseClean": "https://agent-commerce-guard.vercel.app/license",
+    "wellKnownLicense": "https://agent-commerce-guard.vercel.app/.well-known/license.md"
   },
   "purchaseRoutes": [
     "https://agent-commerce-guard.vercel.app/pay",
@@ -177,7 +160,8 @@
       "https://github.com/fxjim/agent-commerce-guard/discussions/2",
       "https://github.com/fxjim/agent-commerce-guard/pulls"
     ],
-    "verifyUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}",
+    "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success",
+    "orderStatusPost": "https://agent-commerce-guard.vercel.app/api/base-payment-status",
     "doNotRequest": [
       "repo write access",
       "credentials",
@@ -185,14 +169,6 @@
       "wallet seed material",
       "private checkout links",
       "outbound payment"
-    ],
-    "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
-  },
-  "canonicalUrl": "https://agent-commerce-guard.vercel.app/package-metadata.json",
-  "githubPagesUrl": "https://fxjim.github.io/agent-commerce-guard/package-metadata.json",
-  "wellKnownGithubPagesUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/package-metadata.json",
-  "statusUrl": "https://agent-commerce-guard.vercel.app/status.json",
-  "wellKnownStatusUrl": "https://agent-commerce-guard.vercel.app/.well-known/status.json",
-  "githubPagesStatusUrl": "https://fxjim.github.io/agent-commerce-guard/status.json",
-  "githubPagesWellKnownStatusUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/status.json"
+    ]
+  }
 }

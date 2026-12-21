@@ -2,10 +2,10 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Agent Commerce Guard API",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "summary": "Free purchase approval policy review for up to 5 public actions. Advisory only. No execution.",
     "description": "Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.",
-    "x-guidance": "POST /api/policy-review returns decisions only. POST /api/demo-evaluate also returns purchase metadata. GET /api/x402-download is the toolkit. POST /api/x402-evaluate supports up to ten actions per paid request under the same rules. Toolkit 0.1.5 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment. x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically. PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes. Before a transfer lookup check the seller with POST /api/seller-check. Never infer a seller from search results.",
+    "x-guidance": "POST /api/policy-review returns decisions only. POST /api/demo-evaluate also returns purchase metadata. GET /api/x402-download is the toolkit. POST /api/x402-evaluate supports up to ten actions per paid request under the same rules. Toolkit 0.1.6 provides local CLI reports with supplied payee and billing fields on one machine for evaluation, testing and internal development. No redistribution or hosted access without written permission. No warranty. The download and each hosted paid review are separate 1 USDC charges on Base. Explicit owner authorization required for any payment. x402 availability is unverified. A 402 quotes terms only. On a 503 or missing challenge, stop. Never retry a payment or switch payment routes automatically. PayAI free credits only on the seller side. Each x402 offer still costs the buyer 1 USDC on Base. A quote is not proof of payment. If a quote is missing, credits are unavailable or settlement is uncertain, stop. Never automatically repay or switch routes. Before a transfer lookup check the seller with POST /api/seller-check. Never infer a seller from search results.",
     "contact": {
       "url": "https://github.com/fxjim/agent-commerce-guard/issues/1"
     },
@@ -18,13 +18,13 @@
     "x-local-comparison": {
       "browser": "https://agent-commerce-guard.vercel.app/landing/compare",
       "example": "node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json",
-      "mode": "Local only. The browser example is free. The reconcile command is in toolkit 0.1.5.",
+      "mode": "Local only. The browser example is free. The reconcile command is in toolkit 0.1.6.",
       "scope": "Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped."
     },
     "x-local-checkout": {
       "browser": "https://agent-commerce-guard.vercel.app/landing/checkout-review",
       "example": "node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json",
-      "mode": "Toolkit 0.1.5 offline only. One item type, one-time USD. No release or payment.",
+      "mode": "Toolkit 0.1.6 offline only. One item type, one-time USD. No release or payment.",
       "exitCodes": {
         "1": "Input error. Stop.",
         "2": "STOP",
@@ -104,6 +104,26 @@
             "schema": {
               "type": "string",
               "contentEncoding": "base64"
+            }
+          },
+          {
+            "in": "header",
+            "required": false,
+            "name": "X-ACG-Recovery-Key",
+            "description": "Optional client-selected private recovery key for a signed purchase. Never reuse it.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          {
+            "in": "header",
+            "required": false,
+            "name": "X-ACG-Lookup",
+            "description": "For up to 24h, repeat the exact input with the private key and no payment headers. No new settlement.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
             }
           }
         ],
@@ -234,6 +254,26 @@
             "schema": {
               "type": "string",
               "contentEncoding": "base64"
+            }
+          },
+          {
+            "in": "header",
+            "required": false,
+            "name": "X-ACG-Recovery-Key",
+            "description": "Optional client-selected private recovery key for a signed purchase. Never reuse it.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          {
+            "in": "header",
+            "required": false,
+            "name": "X-ACG-Lookup",
+            "description": "For up to 24h, repeat the exact input with the private key and no payment headers. No new settlement.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
             }
           }
         ],
@@ -482,7 +522,7 @@
           "security"
         ],
         "summary": "Use the Agent Commerce Guard MCP server.",
-        "description": "Stateless Streamable HTTP MCP endpoint exposing one policy-only read-only tool, review_agent_commerce_actions, a public offer resource at https://agent-commerce-guard.vercel.app/offer.json, and one non-executing prompt named review-before-purchase. Initialization instructions and the prompt direct clients to the offer, require explicit user approval before payment, and reserve the hash verifier for direct Base transfers only. The tool accepts at most five non-sensitive public actions and 20000 bytes, returns decisions and required evidence only, and does not execute, pay, sign, deploy, post, or reveal purchase instructions.",
+        "description": "Stateless Streamable HTTP MCP endpoint exposing one policy-only read-only tool, review_agent_commerce_actions, a public offer resource at https://agent-commerce-guard.vercel.app/offer.json, and one non-executing prompt named review-before-purchase. Initialization instructions and the prompt direct clients to the offer, require explicit user approval before payment, and require the private receipt for direct toolkit orders. The tool accepts at most five non-sensitive public actions and 20000 bytes, returns decisions and required evidence only, and does not execute, pay, sign, deploy, post, or reveal purchase instructions.",
         "requestBody": {
           "required": true,
           "content": {
@@ -508,76 +548,26 @@
       }
     },
     "/api/base-payment-status": {
-      "get": {
-        "operationId": "basePaymentStatus",
-        "security": [],
-        "tags": [
-          "base-checkout"
-        ],
-        "summary": "Check a direct Base USDC transfer by transaction hash for the Agent Commerce Guard toolkit only.",
-        "parameters": [
+      "post": {
+        "summary": "Private order status via the checkout page",
+        "description": "Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment.",
+        "operationId": "readPrivateOrderStatus",
+        "security": [
           {
-            "name": "tx",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^0x[a-fA-F0-9]{64}$"
-            }
-          },
-          {
-            "name": "seller",
-            "in": "query",
-            "required": false,
-            "description": "Optional order context. If provided, seller, product and channel must all match the direct Guard toolkit transfer.",
-            "schema": {
-              "type": "string",
-              "maxLength": 120
-            }
-          },
-          {
-            "name": "product",
-            "in": "query",
-            "required": false,
-            "description": "Optional order context. If provided, seller, product and channel must all match the direct Guard toolkit transfer.",
-            "schema": {
-              "type": "string",
-              "maxLength": 120
-            }
-          },
-          {
-            "name": "channel",
-            "in": "query",
-            "required": false,
-            "description": "Optional order context. If provided, seller, product and channel must all match the direct Guard toolkit transfer.",
-            "schema": {
-              "type": "string",
-              "maxLength": 120
-            }
-          },
-          {
-            "name": "require",
-            "in": "query",
-            "required": false,
-            "description": "Optional order context. If provided, seller, product and channel must all match the direct Guard toolkit transfer.",
-            "schema": {
-              "type": "string",
-              "maxLength": 120
-            }
+            "orderReceipt": []
           }
         ],
         "responses": {
           "200": {
-            "description": "The successful Base transaction contains a transfer of at least 1 USDC to Guard’s receiver. This check cannot establish settlement for another merchant, x402 fulfillment or delivery."
+            "description": "Ready"
           },
-          "402": {
-            "description": "Payment not found or not qualifying."
+          "202": {
+            "description": "Pending"
           },
-          "400": {
-            "description": "Invalid transaction hash or incomplete, conflicting or unsupported supplied scope."
+          "403": {
+            "description": "Receipt required"
           }
-        },
-        "description": "Only after seller, toolkit and direct transfer match. Check scope with POST /api/seller-check first. A transaction hash alone uses the legacy Guard-only receiver check. Do not send private data to decide scope."
+        }
       }
     },
     "/api/seller-check": {
@@ -951,22 +941,6 @@
             "type": "string",
             "format": "uri"
           },
-          "paymentUri": {
-            "type": "string",
-            "description": "EIP-681 ERC-20 transfer URI for exact 1 USDC on Base."
-          },
-          "verifyPageUrlTemplate": {
-            "type": "string",
-            "format": "uri-template"
-          },
-          "verifyUrlTemplate": {
-            "type": "string",
-            "format": "uri-template"
-          },
-          "downloadUrlTemplate": {
-            "type": "string",
-            "format": "uri-template"
-          },
           "baseCheckoutUrl": {
             "type": "string",
             "format": "uri"
@@ -979,9 +953,26 @@
             "type": "string",
             "format": "uri"
           },
+          "verifyPageUrlTemplate": {
+            "type": "string",
+            "const": "https://agent-commerce-guard.vercel.app/verify"
+          },
           "successPageUrlTemplate": {
             "type": "string",
-            "format": "uri-template"
+            "const": "https://agent-commerce-guard.vercel.app/success"
+          },
+          "orderStatusPost": {
+            "type": "string",
+            "const": "https://agent-commerce-guard.vercel.app/api/base-payment-status"
+          },
+          "receiptDownloadPost": {
+            "type": "string",
+            "const": "https://agent-commerce-guard.vercel.app/api/base-download"
+          },
+          "requiresOrder": {
+            "type": "boolean",
+            "const": true,
+            "description": "Direct checkout requires an order and a private receipt. Use the original x402 response or its recovery key for x402."
           }
         }
       },
@@ -1018,27 +1009,10 @@
             "type": "string",
             "example": "0xc356556Bc6025aA3536df188BD72A5F4E0fE214f"
           },
-          "paymentUri": {
-            "type": "string",
-            "description": "EIP-681 Base USDC payment URI for manual wallet payment.",
-            "example": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0xc356556Bc6025aA3536df188BD72A5F4E0fE214f&uint256=1000000"
-          },
           "wellKnownPaymentRequest": {
             "type": "string",
             "format": "uri",
             "example": "https://agent-commerce-guard.vercel.app/.well-known/pay.json"
-          },
-          "verifyPageUrlTemplate": {
-            "type": "string",
-            "example": "https://agent-commerce-guard.vercel.app/verify?tx={tx}"
-          },
-          "verifyUrlTemplate": {
-            "type": "string",
-            "example": "https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}"
-          },
-          "downloadUrlTemplate": {
-            "type": "string",
-            "example": "https://agent-commerce-guard.vercel.app/api/base-download?tx={tx}"
           },
           "packageMetadata": {
             "type": "string",
@@ -1056,7 +1030,7 @@
             "properties": {
               "filename": {
                 "type": "string",
-                "example": "agent-commerce-guard-0.1.5.tgz"
+                "example": "agent-commerce-guard-0.1.6.tgz"
               },
               "bytes": {
                 "type": "integer",
@@ -1072,7 +1046,7 @@
               },
               "verifyCommand": {
                 "type": "string",
-                "example": "shasum agent-commerce-guard-0.1.5.tgz"
+                "example": "shasum -a 256 agent-commerce-guard-0.1.6.tgz"
               },
               "metadataUrl": {
                 "type": "string",
@@ -1087,12 +1061,35 @@
               "verifyBeforePayment": {
                 "type": "boolean",
                 "const": true
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
               }
             }
           },
-          "successPageUrlTemplate": {
+          "requiresOrder": {
+            "type": "boolean",
+            "const": true,
+            "description": "Direct checkout requires an order and a private receipt. Use the original x402 response or its recovery key for x402."
+          },
+          "recovery": {
+            "type": "object",
+            "properties": {
+              "optionalBeforePayment": {
+                "type": "string"
+              },
+              "lookup": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "lookup"
+            ]
+          },
+          "packageSha256": {
             "type": "string",
-            "example": "https://agent-commerce-guard.vercel.app/success?tx={tx}"
+            "pattern": "^[0-9a-f]{64}$"
           }
         }
       },
@@ -1109,7 +1106,7 @@
           },
           "version": {
             "type": "string",
-            "example": "0.1.5"
+            "example": "0.1.6"
           },
           "artifact": {
             "type": "object",
@@ -1118,7 +1115,8 @@
               "bytes",
               "shasum",
               "shasumAlgorithm",
-              "verifyCommand"
+              "verifyCommand",
+              "sha256"
             ],
             "properties": {
               "type": {
@@ -1127,7 +1125,7 @@
               },
               "filename": {
                 "type": "string",
-                "example": "agent-commerce-guard-0.1.5.tgz"
+                "example": "agent-commerce-guard-0.1.6.tgz"
               },
               "bytes": {
                 "type": "integer",
@@ -1143,7 +1141,11 @@
               },
               "verifyCommand": {
                 "type": "string",
-                "example": "shasum agent-commerce-guard-0.1.5.tgz"
+                "example": "shasum -a 256 agent-commerce-guard-0.1.6.tgz"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
               }
             }
           },
@@ -1198,32 +1200,14 @@
                 "type": "string",
                 "format": "uri"
               },
-              "paymentUri": {
-                "type": "string",
-                "description": "EIP-681 ERC-20 transfer URI for exact 1 USDC on Base."
+              "requiresOrder": {
+                "type": "boolean",
+                "const": true
               }
-            }
-          },
-          "manualUnlock": {
-            "type": "object",
-            "properties": {
-              "verifyPageUrlTemplate": {
-                "type": "string",
-                "format": "uri-template"
-              },
-              "verifyUrlTemplate": {
-                "type": "string",
-                "format": "uri-template"
-              },
-              "downloadUrlTemplate": {
-                "type": "string",
-                "format": "uri-template"
-              },
-              "successPageUrlTemplate": {
-                "type": "string",
-                "format": "uri-template"
-              }
-            }
+            },
+            "required": [
+              "requiresOrder"
+            ]
           },
           "discovery": {
             "type": "object",
@@ -1241,6 +1225,33 @@
           },
           "license": {
             "$ref": "#/components/schemas/LicenseInfo"
+          },
+          "manualUnlock": {
+            "type": "object",
+            "properties": {
+              "verifyPageUrlTemplate": {
+                "type": "string",
+                "const": "https://agent-commerce-guard.vercel.app/verify"
+              },
+              "successPageUrlTemplate": {
+                "type": "string",
+                "const": "https://agent-commerce-guard.vercel.app/success"
+              },
+              "orderStatusPost": {
+                "type": "string",
+                "const": "https://agent-commerce-guard.vercel.app/api/base-payment-status"
+              },
+              "receiptDownloadPost": {
+                "type": "string",
+                "const": "https://agent-commerce-guard.vercel.app/api/base-download"
+              }
+            },
+            "required": [
+              "verifyPageUrlTemplate",
+              "successPageUrlTemplate",
+              "orderStatusPost",
+              "receiptDownloadPost"
+            ]
           }
         }
       },
@@ -1257,7 +1268,7 @@
           },
           "version": {
             "type": "string",
-            "example": "0.1.5"
+            "example": "0.1.6"
           },
           "status": {
             "type": "string",
@@ -1450,10 +1461,17 @@
         ],
         "description": "One public action object under action or 1–5 under actions. Body at most 20,000 bytes. Distinct top-level IDs identify the proposed actions. No private data or nested batches. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction."
       }
+    },
+    "securitySchemes": {
+      "orderReceipt": {
+        "type": "http",
+        "scheme": "bearer"
+      }
     }
   },
   "externalDocs": {
     "description": "Public launch repository and release",
     "url": "https://github.com/fxjim/agent-commerce-guard"
-  }
+  },
+  "x-guard-recovery": "For x402 set X-ACG-Recovery-Key to a new private random 32-byte value encoded as 64 lowercase hex characters on the authorized payment. Save it locally. Within 24 hours repeat the same method and input with X-ACG-Lookup and this key only, without any payment or signature headers. If the result is uncertain stop for reconciliation."
 }

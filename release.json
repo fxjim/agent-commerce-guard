@@ -1,0 +1,12 @@
+{
+  "filename": "agent-commerce-guard-0.1.6.tgz",
+  "bytes": 34410,
+  "shasum": "c4ada54b93efad97cb2525bf7248cd91ea9134a8",
+  "sha256": "731febde71a2850739a79f5e6974a1c1bcaa848f53d4e1807b39d227a7b22a66",
+  "version": "0.1.6",
+  "product": "Agent Commerce Guard offline toolkit",
+  "license": "Single-machine commercial evaluation",
+  "reviewedSourceDigest": "ae3c34ea9952c07114a94b0a54a8302075a87e6d7acc72b39c3a41f53dec34d4",
+  "node": "24.x",
+  "attestationScope": "Reviewed release manifest only. No private code is part of the public build."
+}

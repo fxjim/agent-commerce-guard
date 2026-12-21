@@ -30,8 +30,8 @@ article,details{border:1px solid #ccd5cc;border-radius:16px;background:white;mar
 <details><summary>See comparison output</summary><pre id="output"></pre></details>
 </details>
 <p class="small">Checking one order? <a href="https://fxjim.github.io/agent-commerce-guard/checkout-review/">Try a $23 checkout with changed rewards →</a></p>
-<details id="guide"><summary>Run the same check in toolkit 0.1.5</summary>
-<p>Use Node.js 20 or newer in your extracted package folder. The first command flags monthly billing. The second reverses the original order with no change in terms.</p>
+<details id="guide"><summary>Run the same check in toolkit 0.1.6</summary>
+<p>Use Node.js 24 LTS in your extracted package folder. The first command flags monthly billing. The second reverses the original order with no change in terms.</p>
 <pre>node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json
 node bin/agent-commerce-guard.js reconcile examples/intended.json examples/reordered.json</pre>
 <p>Use one plain row per purchase. Supply a unique <code>id</code>, <code>action</code>, <code>payee</code> or <code>merchant</code>, <code>amountUsd</code> and <code>frequency</code> (once or monthly in this example). For policy results use the complete local JSON evaluation report on the right. Hosted decisions alone lack the source rows.</p>

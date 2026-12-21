@@ -1,12 +1,12 @@
 {
   "name": "Agent Commerce Guard Base USDC Payment Request",
   "product": "Agent Commerce Guard",
-  "version": "1.0.0",
-  "type": "base-usdc-erc20-transfer",
-  "standard": "EIP-681 ERC-20 transfer URI",
+  "version": "2.0.0",
+  "type": "guard-direct-order",
+  "standard": "Guard private order v1",
   "url": "https://agent-commerce-guard.vercel.app/pay",
   "canonicalUrl": "https://agent-commerce-guard.vercel.app/base-pay",
-  "purpose": "Unlock the Agent Commerce Guard launch pass and tx-hash gated package download.",
+  "purpose": "Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment.",
   "network": "Base mainnet",
   "chainId": 8453,
   "token": {
@@ -20,13 +20,11 @@
     "usdc": "1.00",
     "atomic": "1000000"
   },
-  "paymentUri": "ethereum:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913@8453/transfer?address=0xc356556Bc6025aA3536df188BD72A5F4E0fE214f&uint256=1000000",
   "qrCodeUrl": "https://agent-commerce-guard.vercel.app/qr",
   "canonicalQrCodeUrl": "https://agent-commerce-guard.vercel.app/payment-request.svg",
   "wellKnownQrCodeUrl": "https://agent-commerce-guard.vercel.app/.well-known/payment-request.svg",
   "humanCheckout": "https://agent-commerce-guard.vercel.app/pay",
   "checkoutAlias": "https://agent-commerce-guard.vercel.app/checkout",
-  "verifyPageUrlTemplate": "https://agent-commerce-guard.vercel.app/verify?tx={tx}",
   "canonicalHumanCheckout": "https://agent-commerce-guard.vercel.app/base-pay",
   "shortPaymentRequest": "https://agent-commerce-guard.vercel.app/pay.json",
   "wellKnownShortPaymentRequest": "https://agent-commerce-guard.vercel.app/.well-known/pay.json",
@@ -45,8 +43,6 @@
     "githubPagesStatusUrl": "https://fxjim.github.io/agent-commerce-guard/status.json",
     "githubPagesWellKnownStatusUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/status.json"
   },
-  "verifyUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-payment-status?tx={tx}",
-  "downloadUrlTemplate": "https://agent-commerce-guard.vercel.app/api/base-download?tx={tx}",
   "x402": {
     "download": "https://agent-commerce-guard.vercel.app/api/x402-download",
     "evaluate": "https://agent-commerce-guard.vercel.app/api/x402-evaluate",
@@ -66,7 +62,6 @@
     "githubPagesUrl": "https://fxjim.github.io/agent-commerce-guard/LICENSE.md",
     "githubPagesWellKnownUrl": "https://fxjim.github.io/agent-commerce-guard/.well-known/license.md"
   },
-  "successPageUrlTemplate": "https://agent-commerce-guard.vercel.app/success?tx={tx}",
   "baseAccountCheckout": {
     "available": true,
     "checkoutUrl": "https://agent-commerce-guard.vercel.app/pay",
@@ -75,5 +70,11 @@
     "network": "Base mainnet",
     "requiresUserConfirmation": true,
     "serverSideVerificationRequired": true
-  }
+  },
+  "directOrder": {
+    "checkout": "https://agent-commerce-guard.vercel.app/pay",
+    "requiresPrivateReceipt": true,
+    "instructions": "Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment."
+  },
+  "x402Recovery": "For x402 set X-ACG-Recovery-Key to a new private random 32-byte value encoded as 64 lowercase hex characters on the authorized payment. Save it locally. Within 24 hours repeat the same method and input with X-ACG-Lookup and this key only, without any payment or signature headers. If the result is uncertain stop for reconciliation."
 }

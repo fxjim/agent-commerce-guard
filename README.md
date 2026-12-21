@@ -43,9 +43,9 @@ Expect `catalog-1` allow, `print-1` review and `print-2` deny. Confirm the IDs. 
 
 **Check before spending.** The caller verifies permission and enforces the decision. x402 availability is unverified. A 402 only quotes terms. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. A later independent request can check availability again.
 
-Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.
+Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. Only for a direct Base transfer use /verify or /success. Keep transaction details private.
 
-> **Toolkit 0.1.5 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Use the separate reconcile command to compare purchase rows. Receipt Replay remains a free example.
+> **Toolkit 0.1.6 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Use the separate reconcile command to compare purchase rows. Receipt Replay remains a free example.
 
 **Already own 0.1.1?** [Get the free input fix](https://fxjim.github.io/agent-commerce-guard/sample/#input-fix) for your original `agent-commerce-guard-0.1.1.tgz`. If you used x402, skip the payment command. No wallet or receipt is needed. The [ZIP](https://fxjim.github.io/agent-commerce-guard/sample/input-fix-0.1.1.zip) prepares a separate local copy. Toolkit 0.1.2 and later already include this check.
 
@@ -78,12 +78,12 @@ API evaluates submitted actions. Neither route monitors orders or blocks checkou
 | Execution | Hosted evaluator, up to 5 actions / 20 KB | Local commands, HTTP evaluator, policy engine, skill and templates |
 | Price | Free | 1 USDC on Base |
 
-The checkout links to the full sample report, Base MCP purchase recipe, and
+The checkout links to the full sample report, wallet checkout handoff, and
 support before payment, then verifies the Base USDC transaction server-side.
-For a direct Base toolkit purchase, confirm the order and choose Verify. Refreshing preserves the supplied transaction hash in the URL. Keep it private. A comparison result never unlocks a download.
+Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment.
 
 The public package proof shows the exact CLI report format and file inventory
-before payment. Regression tests compare the samples to the released 0.1.5
+before payment. Regression tests compare the samples to the released 0.1.6
 evaluator and the current engine and verify each advertised file against the paid tarball:
 
 - https://agent-commerce-guard.vercel.app/sample-report
@@ -92,7 +92,7 @@ evaluator and the current engine and verify each advertised file against the pai
 
 ## Financial approval and migration
 
-For the hosted evaluator or toolkit 0.1.5, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
+For the hosted evaluator or toolkit 0.1.6, supply the boolean `approved: true` only after confirming the exact action, target and terms. For spending, an omitted value, a refusal, quoted text and a sentence like “previous order approved” all lack a positive decision. A true field is a caller assertion. The operator must verify the evidence. Explicit false also takes priority over text for nonfinancial work. A real denial and a missing decision are different facts. Retain their source records.
 
 Keep actual commitments in top-level `amountUsd` and `budgetUsd`. Either positive value declares financial exposure even in a mixed task. Keep past figures in a separate `reference` object, which is context only. It cannot approve or offset an actual cost. Financial action words can also trigger review. Never move a real expense into history.
 
@@ -107,9 +107,9 @@ The first is read-only history. The second requires denial. Check your manifests
 
 ## First offline report
 
-Unpack `agent-commerce-guard-0.1.5.tgz` in a fresh folder. Open a terminal
+Unpack `agent-commerce-guard-0.1.6.tgz` in a fresh folder. Open a terminal
 in the extracted `package` folder containing `bin` and `examples`.
-With Node.js 20 or newer, run this sample offline without installing dependencies.
+With Node.js 24 LTS, run this sample offline without installing dependencies.
 
 ```sh
 node bin/agent-commerce-guard.js evaluate examples/actions.json --format md
@@ -122,7 +122,7 @@ x402 handlers need additional packages.
 
 ### Compare intended purchases with received rows
 
-[Try the free two-row comparison](https://agent-commerce-guard.vercel.app/landing/compare) in your browser. Toolkit 0.1.5 adds the same check as a separate offline command. From the extracted folder, with Node.js 20 or later, run these fictional examples individually.
+[Try the free two-row comparison](https://agent-commerce-guard.vercel.app/landing/compare) in your browser. Toolkit 0.1.6 adds the same check as a separate offline command. From the extracted folder, with Node.js 24 LTS, run these fictional examples individually.
 
 ```sh
 node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json
@@ -139,7 +139,7 @@ Exit 1 means no usable comparison. Exit 2 means stop or pause for review. Check 
 
 ### Which purchase did Guard assess?
 
-In 0.1.5 the local Markdown report shows supplied purchase fields beside each decision. Try these fictional rows in `prints.json`. The first two have the same price and different merchants. The third omits the payee.
+In 0.1.6 the local Markdown report shows supplied purchase fields beside each decision. Try these fictional rows in `prints.json`. The first two have the same price and different merchants. The third omits the payee.
 
 ```json
 [
@@ -167,7 +167,7 @@ The local CLI expects one action or a plain array. Try this fictional input in a
 {"actions":[{"id":"draft","action":"Draft a note"}]}
 ```
 
-Run `node bin/agent-commerce-guard.js evaluate draft.json --format json`. In 0.1.5 the CLI reports an API wrapper on stderr, exits 1 and prints no report. Replace the file contents with the plain array below and rerun the same command. Expect exit 0 and one `allow` for `draft`.
+Run `node bin/agent-commerce-guard.js evaluate draft.json --format json`. In 0.1.6 the CLI reports an API wrapper on stderr, exits 1 and prints no report. Replace the file contents with the plain array below and rerun the same command. Expect exit 0 and one `allow` for `draft`.
 
 ```json
 [{"id":"draft","action":"Draft a note"}]
@@ -248,7 +248,7 @@ output. MCP `1.2.1` also exposes one public JSON resource,
 `https://agent-commerce-guard.vercel.app/offer.json`, so clients can discover
 the exact 1 USDC Base offer without mixing purchase data into policy-tool
 results. Server initialization points clients to that resource, requires
-explicit approval before payment, and reserves the transaction verifier for direct Base transfers. The `review-before-purchase` prompt joins policy review, offer
+explicit approval before payment, and requires the private receipt for direct orders. The `review-before-purchase` prompt joins policy review, offer
 inspection, explicit approval, and receipt verification without initiating a
 payment. Registry metadata is available in [`server.json`](./server.json).
 The official Registry lists
@@ -271,7 +271,7 @@ npx skills add https://agent-commerce-guard.vercel.app --skill buy-agent-commerc
 ```
 
 The skill preflights the public offer and requires explicit approval before any
-Base Account, Base MCP, x402, browser-wallet, or manual payment. Its source is available at
+Base Account, x402 or browser wallet through the order page. Its source is available at
 [`skills/buy-agent-commerce-guard/SKILL.md`](./skills/buy-agent-commerce-guard/SKILL.md).
 Its indexed directory page is available on
 [skills.sh](https://www.skills.sh/fxjim/agent-commerce-guard/buy-agent-commerce-guard).
@@ -280,58 +280,21 @@ payment.
 
 ## GitHub Action
 
-For **Production deploy**, put this step after checkout in an
-`ubuntu-latest` job. It sends the manifest to a public evaluator.
-Keep private data local. Save a non-sensitive manifest as
-`agent-commerce-actions.json` in your repository root.
-
-```yaml
-- uses: fxjim/agent-commerce-guard@v1
-  with:
-    manifest: agent-commerce-actions.json
-    fail-on: review
-```
-
-- `review` fails the step on **review** or **deny**. The deployment example
-  returns **review** even with `approved: true`.
-- `deny` fails on **deny** and lets **review** pass. This is the default
-  and the [example workflow](./examples/github-actions/workflow.yml) setting.
-- `never` reports all three decisions without failing on them.
-
-Invalid input or an evaluator outage can still fail any mode. Require this
-check to pass before deployment. A release owner must verify permission
-for the exact change and target and handle exceptions separately.
-The local `evaluate` command only prints a report.
-
-The manifest may be a single action, an action array, or an object with an
-`actions` array. The Action sends at most five actions and 20 KB to the public
-hosted evaluator, prints sanitized decisions, and can fail on denied actions or
-actions requiring review. It rejects obvious secret-bearing JSON keys before
-the request.
-
-The Action exposes `checkout-url` for the private local package,
-`x402-evaluate-url` for the paid workflow API, `sample-report-url` for the full
-CLI example, `package-metadata-url` for the machine-readable inventory, and
-`base-mcp-recipe-url` for an authorized Base MCP assistant. The job summary
-links to the proof and purchase paths after every completed evaluation.
-
-Do not submit secrets, private source, credentials, or sensitive customer data.
-Use the paid local package when an action manifest cannot leave the runner.
-See [`examples/github-actions/`](./examples/github-actions/) for a complete
-workflow and harmless example manifest.
+Run the fixed public smoke test with `fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428` and `manifest: examples/github-actions/actions.json`. Only the exact [public sample](examples/github-actions/actions.json) can be sent. Use the local CLI for your own files. See the [pinned workflow example](examples/github-actions/workflow.yml).
 
 ## Launch Pass
+
 
 The launch pass is available for `1 USDC` on Base.
 
 - Product page: https://agent-commerce-guard.vercel.app
 - GitHub Pages launch page: https://fxjim.github.io/agent-commerce-guard/
-- Public Gist buyer brief: https://gist.github.com/fxjim/869cada8014dc52f520cccbce655f0eb
+
 - Short Base checkout: https://agent-commerce-guard.vercel.app/pay
-- One-tap Base Account checkout: the official `/pay` page leads with a user-confirmed 1 USDC Base Account payment, automatically waits for a pending receipt, preserves the returned transaction hash across refreshes, and verifies it server-side before unlock.
+Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment.
 - Checkout alias: https://agent-commerce-guard.vercel.app/checkout
-- Short payment verifier: https://agent-commerce-guard.vercel.app/verify?tx={tx}
-- Success unlock page: https://agent-commerce-guard.vercel.app/success?tx={tx} keeps the transfer ID after refresh. Confirm your order and choose Verify to resume.
+- Short payment verifier: https://agent-commerce-guard.vercel.app/verify
+- Recover an existing Guard order at https://agent-commerce-guard.vercel.app/verify with your private receipt. Do not repay.
 - Policy-only review API: https://agent-commerce-guard.vercel.app/api/policy-review
 - Agent x402 download: https://agent-commerce-guard.vercel.app/api/x402-download
 - Agent x402 evaluation API: https://agent-commerce-guard.vercel.app/api/x402-evaluate
@@ -363,19 +326,19 @@ The launch pass is available for `1 USDC` on Base.
 - Machine-readable purchase guide: https://agent-commerce-guard.vercel.app/purchase.json
 - Short Base USDC payment request: https://agent-commerce-guard.vercel.app/pay.json
 - Well-known short payment request: https://agent-commerce-guard.vercel.app/.well-known/pay.json
-- Base MCP purchase recipe: https://agent-commerce-guard.vercel.app/base-mcp.json
-- Well-known Base MCP purchase recipe: https://agent-commerce-guard.vercel.app/.well-known/base-mcp.json
-- GitHub Pages Base MCP purchase recipe: https://fxjim.github.io/agent-commerce-guard/base-mcp.json
-- GitHub Pages well-known Base MCP purchase recipe: https://fxjim.github.io/agent-commerce-guard/.well-known/base-mcp.json
+- wallet checkout handoff: https://agent-commerce-guard.vercel.app/base-mcp.json
+- Well-known wallet checkout handoff: https://agent-commerce-guard.vercel.app/.well-known/base-mcp.json
+- GitHub Pages wallet checkout handoff: https://fxjim.github.io/agent-commerce-guard/base-mcp.json
+- GitHub Pages well-known wallet checkout handoff: https://fxjim.github.io/agent-commerce-guard/.well-known/base-mcp.json
 - Public free evaluator skill: https://github.com/fxjim/agent-commerce-guard/tree/main/skills/try-agent-commerce-guard
 - Public buyer skill: https://github.com/fxjim/agent-commerce-guard/tree/main/skills/buy-agent-commerce-guard
 - Canonical buyer-skill index: https://agent-commerce-guard.vercel.app/.well-known/skills/index.json
 - GitHub Pages buyer-skill index: https://fxjim.github.io/agent-commerce-guard/.well-known/skills/index.json
 - Canonical Base USDC payment request: https://agent-commerce-guard.vercel.app/payment-request.json
 - Well-known payment request: https://agent-commerce-guard.vercel.app/.well-known/payment-request.json
-- Short scan-to-pay QR: https://agent-commerce-guard.vercel.app/qr
-- Canonical scan-to-pay QR: https://agent-commerce-guard.vercel.app/payment-request.svg
-- Well-known scan-to-pay QR: https://agent-commerce-guard.vercel.app/.well-known/payment-request.svg
+- Short checkout page QR: https://agent-commerce-guard.vercel.app/qr
+- Canonical checkout page QR: https://agent-commerce-guard.vercel.app/payment-request.svg
+- Well-known checkout page QR: https://agent-commerce-guard.vercel.app/.well-known/payment-request.svg
 - Mirrored GitHub purchase guide: ./BUY.md
 - Mirrored GitHub pay page: ./pay/
 - Mirrored GitHub purchase JSON: ./purchase.json
@@ -413,12 +376,12 @@ The launch pass is available for `1 USDC` on Base.
 - Free GitHub Action: ./action.yml
 - Pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1
 - Public launch discussion: https://github.com/fxjim/agent-commerce-guard/discussions/2
-- Package unlock: pay with Base Account or a browser wallet, or paste the Base transaction hash after manual payment.
-- Current paid package shasum: `c584d39cddd7307c6aec80d22e49a5a1d2a7c112`
+Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment.
+- Current paid package shasum: `c4ada54b93efad97cb2525bf7248cd91ea9134a8`
 
 ## What It Includes
 
-**Local download · v0.1.5** (Node.js 20 or newer, one-machine evaluation license)
+**Local download · v0.1.6** (Node.js 24 LTS, one-machine evaluation license)
 
 - `acg reconcile` compares intended purchase rows with a second list or local JSON report.
 - `acg evaluate` checks proposed actions, `acg scan` flags matching text in files and `acg init` copies starter files.
@@ -436,10 +399,10 @@ The launch pass is available for `1 USDC` on Base.
 - Free GitHub Action for CI policy preflight with local secret-key rejection and configurable failure behavior.
 - Demo responses include paid purchase metadata and exact x402 next-action commands.
 - Agent/plugin manifests for coding-agent, OpenAPI, x402, and LLM discovery.
-- Copy-paste purchase guides for x402 agents and manual Base buyers.
+- Copy-paste purchase guides for x402 agents and direct checkout buyers.
 - Machine-readable Base USDC payment request with an EIP-681 transfer URI.
-- Machine-readable payment metadata advertises both `/verify?tx={tx}` and `/success?tx={tx}` as post-payment unlock pages.
-- Product-specific Base MCP purchase recipe with exact chain, token, receiver, amount, and explicit approval constraints.
+- Machine-readable payment metadata advertises both `/verify` and `/success` as post-payment unlock pages.
+- Product-specific wallet checkout handoff with exact chain, token, receiver, amount, and explicit approval constraints.
 - Free installable buyer skill with preflight, approval, verification, and unlock steps.
 - Scan-to-pay SVG QR for mobile wallet payment.
 - Homepage buyer-command section with exact x402 inspect/pay commands and copy buttons.
@@ -461,20 +424,12 @@ The launch pass is available for `1 USDC` on Base.
 
 A policy report lists evidence to check. An approval field alone cannot prove a person agreed. You can configure the GitHub Action to fail a check. Your release workflow decides whether that failure stops deployment.
 
-## Agent Buyer Flow
+## Secure checkout and recovery
 
-1. Read `https://agent-commerce-guard.vercel.app/offer.json`.
-2. Open `https://agent-commerce-guard.vercel.app/pay` and use the official Base Account control to review and confirm `1 USDC` on Base mainnet.
-3. Or load `https://agent-commerce-guard.vercel.app/base-mcp.json` in an authorized Base MCP assistant, read `https://agent-commerce-guard.vercel.app/pay.json` for the exact manual Base payment request, or scan `https://agent-commerce-guard.vercel.app/qr`.
-4. Verify the transaction at `/verify?tx={tx}`, `/success?tx={tx}`, or `/api/base-payment-status?tx={tx}`. Both pages wait for your order confirmation and Verify click before checking the receipt, including after a refresh.
-5. Download the package from `/success?tx={tx}` or `/api/base-download?tx={tx}`.
+Choose only one authorized route. The free public policy review needs no payment. The local toolkit is a one-machine commercial evaluation for 1 USDC on Base. The separate hosted evaluation also costs 1 USDC. Neither product includes the integration SDK.
 
-The configured x402 download route is `https://agent-commerce-guard.vercel.app/api/x402-download`.
-
-The separate paid report route is `POST https://agent-commerce-guard.vercel.app/api/x402-evaluate`.
-
-When available, the x402 endpoints quote Base-mainnet `exact` payment requirements for `1000000` atomic USDC and include route-level Bazaar metadata for agent discovery.
-
-Purchase questions, wallet-flow issues, and x402 integration notes can go in the pinned launch/support issue: https://github.com/fxjim/agent-commerce-guard/issues/1.
-
-Launch context and buyer discovery thread: https://github.com/fxjim/agent-commerce-guard/discussions/2.
+- Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment.
+- For direct Guard orders use https://agent-commerce-guard.vercel.app/verify on the same device or restore the private receipt there. The QR opens checkout. Keep the receipt confidential. Before approving confirm Base chain 8453, the intended USDC token, recipient, amount, item and order. Older bare transfers require private assistance through the original purchase channel.
+- For x402 set X-ACG-Recovery-Key to a new private random 32-byte value encoded as 64 lowercase hex characters on the authorized payment. Save it locally. Within 24 hours repeat the same method and input with X-ACG-Lookup and this key only, without any payment or signature headers. If the result is uncertain stop for reconciliation.
+- An unsigned quote is informational. Stop if the quote is missing or the service is unavailable. Never switch payment routes automatically.
+- Verify the downloaded archive before extraction with `shasum -a 256 agent-commerce-guard-0.1.6.tgz`. Expected SHA-256 is `731febde71a2850739a79f5e6974a1c1bcaa848f53d4e1807b39d227a7b22a66`. See the [release manifest](https://fxjim.github.io/agent-commerce-guard/release.json) and [private reporting instructions](https://github.com/fxjim/agent-commerce-guard/security/policy).
