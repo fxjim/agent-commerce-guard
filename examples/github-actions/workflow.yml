@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-      - uses: fxjim/agent-commerce-guard@ad9a2b798fb2f9b9484a279a2f2df139543268a9
+      - uses: fxjim/agent-commerce-guard@0cf976de16d62eae35f1093686b1c6426b92b428
         with:
           manifest: examples/github-actions/actions.json
           fail-on: deny

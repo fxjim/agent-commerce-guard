@@ -78,4 +78,4 @@ installable local guardrail skill.
 - Buyer skill: `buy-agent-commerce-guard`
 
 Do not initiate a purchase automatically. The buyer skill requires explicit
-approval for one route. Stop if its availability is unverified. Only direct Base transfers use the transaction-hash verifier.
+Open https://agent-commerce-guard.vercel.app/pay and use the wallet order only after approval. Save the private receipt. Never send a bare transfer, post a receipt, put it in a URL or repeat an uncertain payment.

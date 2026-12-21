@@ -201,7 +201,7 @@
 
       <p>
         Server initialization points clients to the public offer, requires
-        explicit approval before payment, and reserves the hash verifier for direct Base transfers. The guided prompt joins those steps without
+        explicit approval before payment, and requires a private receipt for direct orders. The guided prompt joins those steps without
         initiating or authorizing a payment.
       </p>
 
@@ -232,7 +232,7 @@
         <p>
           The tool is read-only and non-destructive. It returns sanitized
           policy decisions and cannot sign, send, swap, deploy, publish, or
-          purchase. For x402 check the original response and expected result. Only for a direct Base transfer use /verify?tx={tx} or /success?tx={tx}. Keep transaction details private.
+          purchase. For x402 check the original response and expected result. Only for a direct Base transfer use /verify or /success. Keep transaction details private.
         </p>
         <div class="actions">
           <a class="button primary" href="https://agent-commerce-guard.vercel.app/mcp">Open Canonical Guide</a>

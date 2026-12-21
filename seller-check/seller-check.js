@@ -1,7 +1,7 @@
 // This module has no transport. Scope comes from the order, never a search hit.
 const result = (action, message) => ({
   action,
-  tool: action === "describe" ? "GET /api/base-payment-status" : null,
+  tool: action === "describe" ? "POST /api/base-payment-status" : null,
   message,
   lookupPerformed: false,
 });
@@ -33,5 +33,5 @@ export function checkSeller(order = {}) {
   if (!product || !channel) {
     return result("ask", "Was this a direct Base USDC transfer for the Agent Commerce Guard toolkit?");
   }
-  return result("describe", "The Guard lookup can check for a transfer of at least 1 USDC to Guard’s receiver. No lookup ran. Payment and delivery remain unconfirmed.");
+  return result("describe", "Use /verify with your private order receipt for the exact 1 USDC order. No transaction IDs in links. No lookup ran. Payment and delivery remain unconfirmed.");
 }
