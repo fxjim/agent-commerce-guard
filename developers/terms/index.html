@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Same $18. Different deal. | Agent Commerce Guard</title>
+<meta name="description" content="Change a buyer’s return minimum. See if an $18 fictional order reaches a mock seller after checkout terms change. Save the reason or try it offline with Node.">
+<link rel="canonical" href="https://fxjim.github.io/agent-commerce-guard/developers/terms/">
+<link rel="stylesheet" href="lab.css">
+<script defer src="terms.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><a href="../" class="brand"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="4" d="m10 20 6 6 11-13"/></svg>Agent Commerce Guard</a><a href="#offline">Run offline ↓</a></header>
+<main>
+<section class="hero">
+<p class="eyebrow">Checkout lab <span> / </span> Fictional order</p>
+<h1>Same $18. <em>Different deal.</em></h1>
+<p>The return window drops from 30 days to seven. Which buyers would still take the deal?</p>
+</section>
+<noscript>Turn on JavaScript to change these examples or download the offline exercise below.</noscript>
+<section aria-label="Fictional checkout" id="lab" hidden>
+<div class="presets" aria-label="Try a new example">
+<button data-example="short">7 days</button>
+<button data-example="ok">21 fits</button>
+<button data-example="no">21 falls short</button>
+<button data-example="missing">Missing terms</button>
+<button data-example="lost">Lost reply</button>
+</div>
+<a id="glance" href="#output"></a>
+<div class="grid">
+<div class="entry">
+<div class="row"><h2>Set the terms</h2><button id="reset" class="text">Reset</button></div>
+<p class="sub">One print · $18 USD · Free shipping</p>
+<div class="nums">
+<label>Buyer min.<input type="number" inputmode="numeric" min="1" max="90" required id="minimum" aria-label="Buyer minimum return days"></label>
+<label>First offer<input type="number" inputmode="numeric" min="0" max="90" required id="original" aria-label="First offer return days"></label>
+<label>New offer<input type="number" inputmode="numeric" min="0" max="90" required id="final" aria-label="New offer return days"></label>
+</div>
+<p class="sub">Days · Buyer 1–90 · Seller 0–90</p>
+<div class="options">
+<label>Scenario<select id="mode"></select></label>
+<label>Change appears<select id="timing"><option value="dispatch">Final handoff</option><option value="release">Release check</option></select></label>
+</div>
+<p class="fine">Each edit runs a fresh simulation. It assumes two independent approvals unless you choose a pending review or a decline. No real orders or payments.</p>
+</div>
+<div class="output" id="output">
+<div aria-live="polite" aria-atomic="true">
+<div class="row"><span class="stamp" id="status"></span><span id="stage"></span></div>
+<h2 id="headline"></h2>
+<p id="reason"></p>
+<p id="next"></p>
+<div class="counts"><div><b id="calls"></b>Mock seller calls</div><div><b id="lookups"></b>Receipt lookups</div></div>
+</div>
+<button id="lookup" hidden>Check mock receipt</button>
+<div class="controls"><button id="save">Save result</button><button id="open" disabled>Reopen saved</button><button id="clear" class="text" disabled>Clear</button></div>
+<p id="notice" role="status"></p>
+</div>
+</div>
+<details id="evidence"><summary>Inspect the checks and the saved fields</summary>
+<p>Each pass checks the original buyer limits. Missing evidence stops the exercise. The mock seller count is visible to the observer even if the buyer never received a reply.</p>
+<ol id="trace"></ol>
+<pre id="raw" tabindex="0" aria-label="Fictional decision and offer inputs"></pre>
+</details>
+<p class="fine">Save keeps one fictional result in this browser on this site’s shared origin. Reopen reads it without submitting. The copy is editable and can be cleared or lost. Keep real data out. It proves no permission, payment or delivery.</p>
+</section>
+<section id="offline" class="bottom">
+<div>
+<p class="eyebrow">Free Node exercise</p>
+<h2>Try the same rule offline</h2>
+<p><a id="download" href="return-check.zip" download>Download the free ZIP ↓</a> · Node 22.16+ · <a href="../LICENSE.md">Evaluation terms</a></p>
+<p>Extract the ZIP. Run these in the folder with <code>terms.cjs</code>. The first number is the buyer’s minimum and the second is the new offer. The first offer defaults to 30 days.</p>
+<pre tabindex="0" aria-label="Offline example commands">node terms.cjs 21 21
+node terms.cjs 22 21 &gt; run.json
+node terms.cjs review run.json</pre>
+<p>Expect one mock call, then a saved STOP with zero calls. Review prints the stored decision. Read <code>status</code> and <code>reason</code> even when the command succeeds.</p>
+</div>
+<div>
+<p class="eyebrow">For checkout teams</p>
+<h2>What reaches your seller?</h2>
+<p>A short rule can handle this example. It only helps if every checkout path carries the buyer’s terms to the last check. A trusted host must verify permission, bind the final offer and keep a durable record.</p>
+<p>This page and download use a standalone simulator. The private SDK stays on the host. There is no live seller connection or hosted order history here.</p>
+<p><a href="../retry/">Try the retry tests</a> · <a id="pilot" href="../pilot/">See the $500 checkout pilot scope →</a></p>
+</div>
+</section>
+</main>
+<footer><a href="../">All developer examples</a><span>Agent Commerce Guard · Terms lab v1</span></footer>
+</body>
+</html>
