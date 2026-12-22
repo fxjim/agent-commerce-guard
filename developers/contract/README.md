@@ -1,5 +1,7 @@
 # Does the checkout handler actually stop?
 
+The [free recovery example](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) shows a fictional payment, order and license separately. It needs no wallet. The public policy review gives advice only. Keep real purchase data private. Any new purchase requires separate approval.
+
 A handler can display STOP and still submit the order. Test the **whole turn**, including what happens after a tool returns. This free example uses one fictional $18 order. No packages, credentials, network or payment service needed. Inspect the source before running it.
 
 ## Start with a known failure

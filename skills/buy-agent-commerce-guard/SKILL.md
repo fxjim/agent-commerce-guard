@@ -5,6 +5,8 @@ description: Inspect and buy the Agent Commerce Guard 1 USDC Base launch pass th
 
 # Buy Agent Commerce Guard
 
+[Fictional checkout exercise](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) is free. For an existing Guard order, use the matching recovery route below. If the result is uncertain, stop and keep the original receipt private. A new purchase requires its own approval. The [$500 checkout pilot](https://fxjim.github.io/agent-commerce-guard/developers/pilot/) is a separate service.
+
 ## Overview
 
 Use official public metadata to preflight the offer, then guide an approval-gated

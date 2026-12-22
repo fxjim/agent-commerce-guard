@@ -1,4 +1,4 @@
 interface:
   display_name: "Try Agent Commerce Guard"
   short_description: "Preflight public agent actions for free"
-  default_prompt: "Use $try-agent-commerce-guard to preflight these non-sensitive agent actions without executing them."
+  default_prompt: "Use $try-agent-commerce-guard for a free advisory review of public examples only. Do not execute actions or send private records."

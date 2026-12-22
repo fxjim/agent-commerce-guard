@@ -1,5 +1,7 @@
 # Agent Commerce Guard Plugin
 
+The [free recovery example](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) shows a fictional payment, order and license separately. It needs no wallet. The public policy review gives advice only. Keep real purchase data private. Any new purchase requires separate approval.
+
 This self-contained GitHub Copilot plugin reviews proposed AI-agent actions
 before execution. It uses a local, evidence-first rubric and makes no network
 requests.

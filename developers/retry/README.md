@@ -1,5 +1,7 @@
 # Can a second session buy the same order again?
 
+The [free recovery example](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) shows a fictional payment, order and license separately. It needs no wallet. The public policy review gives advice only. Keep real purchase data private. Any new purchase requires separate approval.
+
 Run `node compare.mjs` in this folder with Node 22.16 or later. No install, secret, service or card is needed. Use only disconnected mock code with live checkout routes and credentials removed.
 
 Read the two columns side by side. Both use the same deliberately incomplete handler. Only its memory key changes. One uses the checkout order ID and the other uses the original buyer request. Expect 6 then 10 of 13 scenarios to pass. Both still fail three billing tests. The set in example.mjs lasts only for this process. It cannot protect a deployment across restarts or multiple workers.

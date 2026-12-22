@@ -1,5 +1,19 @@
 # Catch a checkout change before a purchasing agent orders
 
+[Follow one fictional purchase after a missing reply](https://fxjim.github.io/agent-commerce-guard/developers/recovery/). An $8 payment can match a seller order while the license is still missing. [Download the single offline file](https://fxjim.github.io/agent-commerce-guard/developers/recovery/outcomes.mjs) and run `node outcomes.mjs paid`, then `node outcomes.mjs issued` with Node 22.16 or later. The amount spent stays at $8. These examples cannot authorize, submit or block an order.
+
+[Try the free retry tests](https://fxjim.github.io/agent-commerce-guard/developers/retry/) or [review the $500 pilot](https://fxjim.github.io/agent-commerce-guard/developers/pilot/) for two paths through one disconnected checkout. The [investor brief](https://fxjim.github.io/agent-commerce-guard/investors/) separates private tests from the public tools.
+
+## What the private tests showed
+
+We hid a reply and tried the same purchase through a cart in our temporary Creem test store. The checker restarted with the original record available. One test payment matched one order and one issued license. Zero activations. An abandoned checkout stayed pending.
+
+In a separate payment test with a fictional seller, two provider test systems supported different parts of a 10 PLN budget exercise. One expired attempt left funds reserved. Neither test involved live money or adoption by a retailer.
+
+The public examples show outcomes only. Your app must enforce the buyer’s approval, including across handoffs. A path outside your controls can still place an order.
+
+## Other checkout exercises
+
 **[Same $18. Different deal.](https://fxjim.github.io/agent-commerce-guard/developers/terms/)** A 30-day return window falls to 21 at handoff. Try a buyer minimum of 21, then 22. Inspect the reason, save a fictional result in your browser or download the free Node exercise. The standalone simulation cannot authorize or place orders.
 
 **[Can a retry buy the same item twice?](https://fxjim.github.io/agent-commerce-guard/developers/retry/)** Run 13 mock checkout tests in your browser. Compare a lost reply, a second checkout path and a genuine repeat purchase. [Download the free Node kit](https://fxjim.github.io/agent-commerce-guard/developers/checkout-retry-test.zip), extract it and run `node compare.mjs` with Node 22.16+. No wallet, dependencies or live orders.

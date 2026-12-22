@@ -1,5 +1,15 @@
 # Agent Commerce Guard
 
+**One approved purchase. No duplicate order.** We deliberately hid a checkout reply in our temporary Creem test store and tried again through a cart. Our private integration stopped the repeat. The checker restarted with access to the original record and matched one test payment to one order and one issued license. Zero activations. No real funds or independent retailer.
+
+- [Developers](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) can compare eight fictional outcomes. In this repository, run `node developers/recovery/outcomes.mjs issued` with Node 22.16 or later. Try `paid` instead to see a payment without proof of fulfillment.
+- [Agents](https://agent-commerce-guard.vercel.app/llms.txt) can ask for a free advisory review of up to five public proposals. The caller verifies permission and enforces the result. Keep private material local.
+- [Investors](https://fxjim.github.io/agent-commerce-guard/investors/) can read the [seven-page brief](https://fxjim.github.io/agent-commerce-guard/investors/guard-brief.pdf). The goal is one shared limit across managed checkout paths. Platform licensing and robotics are future possibilities.
+
+The [1 USDC toolkit](https://agent-commerce-guard.vercel.app/BUY.md) evaluates actions locally. Checkout protection stays private. The [$500 pilot](https://fxjim.github.io/agent-commerce-guard/developers/pilot/) covers two paths through one disconnected checkout. Other credentials or unmanaged paths can still place orders.
+
+## More examples
+
 **[Check your own checkout handler in Python or Node](https://fxjim.github.io/agent-commerce-guard/developers/#test).** A test handler logs all 12 decisions correctly and still makes nine mock submissions. [Download both tests](https://fxjim.github.io/agent-commerce-guard/developers/guard-checkout-test.zip) and run `python3 check.py` or `node check.mjs` offline. [Connect your own handler](./developers/contract/README.md).
 
 [Compare batches in a local workflow](https://fxjim.github.io/agent-commerce-guard/developers/#toolkit). The optional [1 USDC Base toolkit](https://agent-commerce-guard.vercel.app/pay) checks a separate purchase list against returned rows and gives your app an exit code to enforce. [Try the comparison free](https://fxjim.github.io/agent-commerce-guard/compare/). The private checkout SDK is separate.
@@ -33,7 +43,7 @@ Expect `catalog-1` allow, `print-1` review and `print-2` deny. Confirm the IDs. 
 
 **Check before spending.** The caller verifies permission and enforces the decision. x402 availability is unverified. A 402 only quotes terms. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. A later independent request can check availability again.
 
-Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. Only for a direct Base transfer use /verify or /success. Keep transaction details private.
+Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. For a direct Guard wallet order, use /verify with its private receipt. Keep transaction details private.
 
 > **Toolkit 0.1.6 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Use the separate reconcile command to compare purchase rows. Receipt Replay remains a free example.
 
