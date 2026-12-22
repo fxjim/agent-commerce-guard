@@ -221,6 +221,7 @@
       .first dl div{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #538176;padding:11px 0}
       .first dt{font-weight:400;color:#e3f4f0}
       .first dd{font-weight:650;margin:0;text-align:right;color:#fff}
+      .first .pairing + .limit{margin:0 0 22px;max-width:960px}
       .first .paths{display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px;border-top:1px solid #b9cdc5;border-bottom:1px solid #b9cdc5;padding:23px 0}
       .first .paths p{margin:5px 0 0;font-size:15px}
       .first .limit{margin:15px 0 0;font-size:15px;max-width:1000px}
@@ -243,11 +244,11 @@ Agent Commerce Guard</a><nav aria-label="Start here"><a href="https://fxjim.gith
         <div class="pairing">
           <div>
             <h1 id="question">One approved purchase.<br>No duplicate order.</h1>
-            <p>In a test, we hid the first checkout reply and tried again through a fresh cart. Guard’s private integration stopped the repeat. The checker restarted with access to the original record and matched the payment to one issued license.</p>
+            <p>In three retailer tests, we hid each checkout reply and tried the same purchase twice from a fresh cart. Guard’s private integration stopped all six repeats before submission.</p>
             <a class="go" href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/">Explore eight fictional outcomes</a>
           </div>
           <div class="slip">
-            <strong>Our Creem test store</strong>
+            <strong>Separate test in our Creem store</strong>
             <dl>
               <div><dt>Buyer approved</dt><dd>One license</dd></div>
               <div><dt>Payment</dt><dd>One test payment</dd></div>
@@ -255,9 +256,10 @@ Agent Commerce Guard</a><nav aria-label="Start here"><a href="https://fxjim.gith
               <div><dt>Fulfillment</dt><dd>One license issued</dd></div>
               <div><dt>Activations</dt><dd>Zero</dd></div>
             </dl>
-            <small>We used a temporary store and a fictional product. No real funds, outside retailer or customer adoption.</small>
+            <small>The checker restarted with the original record and matched the payment to one license. Temporary test store, fictional product, no real funds.</small>
           </div>
         </div>
+        <p class="limit"><strong>Why the amounts stayed reserved.</strong> Two retailers returned test items. The third checkout stayed pending. None showed a verified charge for the order. <a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#evidence">See what each test proved</a>.</p>
         <div class="paths">
           <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline">Run the offline example</a><p>See what changes when a license arrives late. Run one file with Node.</p></div>
           <div><a href="https://agent-commerce-guard.vercel.app/#demo">Try a free policy review</a><p>Use public examples only. Your app checks permission and enforces the result.</p></div>

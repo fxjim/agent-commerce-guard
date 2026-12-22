@@ -2,7 +2,9 @@
 
 **Start free.** Send only public examples to `POST https://agent-commerce-guard.vercel.app/api/policy-review` (1 to 5 actions, 20,000 bytes maximum). The result is advisory. The caller checks permission and enforces the decision. Keep private records local.
 
-[Review a lost checkout reply](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) with fixed fictional outcomes. After a restart, check the original purchase. Keep an uncertain amount reserved. A changed deal needs review. One expired attempt cannot settle the whole order. A payment alone cannot prove delivery. A new purchase requires its own approval.
+[Review a lost checkout reply](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) with fixed fictional outcomes. After a restart, check the original purchase. Keep an uncertain amount reserved. A changed deal needs review. One expired attempt cannot settle the whole order. A payment alone cannot prove delivery. An issued item alone cannot prove a charge. A new purchase requires its own approval.
+
+In [three retailer tests](https://fxjim.github.io/agent-commerce-guard/developers/recovery/#evidence), our private integration stopped six of six repeat attempts. Two test items appeared. A third checkout stayed pending. No charge was verified, so all three amounts stayed reserved. These are test results only.
 
 [Developer example](https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline) · [Investor brief](https://fxjim.github.io/agent-commerce-guard/investors/) · [$500 pilot for two disconnected paths](https://fxjim.github.io/agent-commerce-guard/developers/pilot/). The optional local evaluation toolkit costs 1 USDC on Base. Checkout protection stays private.
 
