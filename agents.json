@@ -4,6 +4,24 @@
   "image": "https://agent-commerce-guard.vercel.app/og-image.png",
   "description": "Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.",
   "version": "0.1.6",
+  "startHere": {
+    "freePolicyReview": {
+      "url": "https://agent-commerce-guard.vercel.app/api/policy-review",
+      "method": "POST",
+      "maxActions": 5,
+      "maxBytes": 20000,
+      "publicExamplesOnly": true,
+      "advisoryOnly": true,
+      "executesActions": false
+    },
+    "fictionalOutcomes": "https://fxjim.github.io/agent-commerce-guard/developers/recovery/",
+    "offlineExample": "https://fxjim.github.io/agent-commerce-guard/developers/recovery/outcomes.mjs",
+    "developerTests": "https://fxjim.github.io/agent-commerce-guard/developers/retry/",
+    "investors": "https://fxjim.github.io/agent-commerce-guard/investors/",
+    "pilot": "https://fxjim.github.io/agent-commerce-guard/developers/pilot/",
+    "scope": "The $500 pilot covers two paths in one disconnected checkout. The 1 USDC toolkit is separate. Checkout protection stays private.",
+    "missingReply": "Check the original order. Keep uncertain spending reserved. Verify payment and fulfillment separately. Do not resubmit or switch routes."
+  },
   "githubPages": "https://fxjim.github.io/agent-commerce-guard/",
   "publicGist": "https://gist.github.com/fxjim/869cada8014dc52f520cccbce655f0eb",
   "support": "https://github.com/fxjim/agent-commerce-guard/issues/1",

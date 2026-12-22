@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Purchase approval review for AI agents | Agent Commerce Guard</title>
+    <title>Did the agent buy twice? | Agent Commerce Guard</title>
     <link rel="api-catalog" type="application/linkset+json" href="https://agent-commerce-guard.vercel.app/.well-known/api-catalog">
     <link rel="service-desc" type="application/json" href="https://agent-commerce-guard.vercel.app/openapi.json">
-    <meta name="description" content="Check a purchase by hand or run a free purchase approval review for AI agents. Try three fictional actions over HTTP or MCP. Your app enforces the decision.">
+    <meta name="description" content="In a deliberate test, Guard stopped a duplicate and matched one payment to one order and one unused license. Explore fictional cases or run the free advisory review.">
     <link rel="canonical" href="https://fxjim.github.io/agent-commerce-guard/">
     <script type="application/ld+json">
       {
@@ -200,13 +200,74 @@
       .input-recovery { display:block; margin:16px 0; padding:12px 15px; border-radius:9px; background:#e5f4ec; border:1px solid #b1d8c3; color:#143d33; font-size:16px; line-height:1.45; overflow-wrap:anywhere; }
       .input-recovery a { color:#085342; font-weight:700; text-underline-offset:3px; }
       .input-recovery a:focus-visible { outline:3px solid #633091; outline-offset:3px; }
+
+      .first {max-width:1120px;margin:0 auto 26px;font:17px/1.5 system-ui,sans-serif;color:#12352e}
+      .first a{color:#075849;text-decoration:underline;text-underline-offset:4px;font-weight:660}
+      .first a:focus-visible{outline:3px solid #bd591e;outline-offset:4px}
+      .first .g-brand{display:inline-flex;gap:9px;align-items:center;text-decoration:none;color:#132a23;font-size:18px;line-height:1.2}
+      .first svg{flex:none}
+      .first header,.first nav{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:18px}
+      .first header{padding-bottom:22px;border-bottom:1px solid #bacfc5}
+      .first nav{font-size:15px}
+      .first .pairing{display:grid;align-items:center;grid-template-columns:minmax(0,1.46fr) minmax(300px,1fr);gap:5%;padding:54px 0 32px}
+      .first h1{font:clamp(42px,4.15vw,55px)/1.03 Georgia,serif;letter-spacing:-.038em;margin:0 0 18px;color:#102c26}
+      .first p{font:18px/1.52 system-ui,sans-serif;margin:0 0 22px;color:#324f47;max-width:610px}
+      .first .go{display:inline-block;padding:13px 19px;color:white;background:#055649;border-radius:7px;text-decoration:none;font-size:17px}
+      .first .go:hover{background:#053e36}
+      .first .slip{color:white;background:#073e35;border-radius:14px;padding:26px 28px}
+      .first .slip small{font-size:13px;line-height:1.45;display:block;color:#dbefdf}
+      .first .slip strong{display:block;font-size:21px;font-weight:650;line-height:1.3;color:#dcf8ad}
+      .first dl{margin:16px 0}
+      .first dl div{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #538176;padding:11px 0}
+      .first dt{font-weight:400;color:#e3f4f0}
+      .first dd{font-weight:650;margin:0;text-align:right;color:#fff}
+      .first .paths{display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px;border-top:1px solid #b9cdc5;border-bottom:1px solid #b9cdc5;padding:23px 0}
+      .first .paths p{margin:5px 0 0;font-size:15px}
+      .first .limit{margin:15px 0 0;font-size:15px;max-width:1000px}
+      .hero{align-items:start;min-height:0}
+      .hero .more{font-size:30px;line-height:1.15;letter-spacing:-.03em;margin:0 0 16px}
+      @media(max-width:760px){.first .pairing,.first .paths{grid-template-columns:1fr;gap:19px}.first .pairing{padding:28px 0 20px}.first .slip{padding:22px}.first h1{font-size:clamp(37px,9vw,56px)}.first .slip div{gap:6px 12px}.first nav{gap:14px;font-size:14px}.first .slip{font-size:16px}.first .g-brand{font-size:17px}}
+      main{padding-top:28px}
     </style>
   </head>
   <body>
     <main>
+      <section class="first" aria-labelledby="question">
+        <header><a class="g-brand" href="https://fxjim.github.io/agent-commerce-guard/"><svg viewBox="0 0 256 256" width="42" height="42" aria-hidden="true"><rect width="256" height="256" rx="48" fill="#f7f5ef"/>
+  <path d="M128 28 52 58v58c0 50 31 91 76 112 45-21 76-62 76-112V58l-76-30Z" fill="#16201f"/>
+  <path d="M128 52 75 73v43c0 37 21 68 53 86 32-18 53-49 53-86V73l-53-21Z" fill="#ffffff"/>
+  <path d="M118 155c-4 0-8-2-11-5l-24-24 15-15 20 20 44-51 16 14-48 56c-3 3-7 5-12 5Z" fill="#067a68"/>
+  <path d="M128 52v150c32-18 53-49 53-86V73l-53-21Z" fill="#e8f2ef" opacity=".55"/>
+</svg>
+Agent Commerce Guard</a><nav aria-label="Start here"><a href="https://fxjim.github.io/agent-commerce-guard/developers/">Developers</a><a href="https://agent-commerce-guard.vercel.app/llms.txt">Agents</a><a href="https://fxjim.github.io/agent-commerce-guard/investors/">Investors</a></nav></header>
+        <div class="pairing">
+          <div>
+            <h1 id="question">One approved purchase.<br>No duplicate order.</h1>
+            <p>In a test, we hid the first checkout reply and tried again through a fresh cart. Guard’s private integration stopped the repeat. The checker restarted with access to the original record and matched the payment to one issued license.</p>
+            <a class="go" href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/">Explore eight fictional outcomes</a>
+          </div>
+          <div class="slip">
+            <strong>Our Creem test store</strong>
+            <dl>
+              <div><dt>Buyer approved</dt><dd>One license</dd></div>
+              <div><dt>Payment</dt><dd>One test payment</dd></div>
+              <div><dt>Seller</dt><dd>One paid order</dd></div>
+              <div><dt>Fulfillment</dt><dd>One license issued</dd></div>
+              <div><dt>Activations</dt><dd>Zero</dd></div>
+            </dl>
+            <small>We used a temporary store and a fictional product. No real funds, outside retailer or customer adoption.</small>
+          </div>
+        </div>
+        <div class="paths">
+          <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline">Run the offline example</a><p>See what changes when a license arrives late. Run one file with Node.</p></div>
+          <div><a href="https://agent-commerce-guard.vercel.app/#demo">Try a free policy review</a><p>Use public examples only. Your app checks permission and enforces the result.</p></div>
+          <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/pilot/">Explore the $500 pilot</a><p>Test two paths in one disconnected checkout. Keep a test you can rerun.</p></div>
+        </div>
+        <p class="limit">For purchasing platforms, the goal is one approval per purchase and one shared limit across managed paths. Changed terms need review. The 1 USDC toolkit checks actions locally. Checkout protection stays private. <a href="https://fxjim.github.io/agent-commerce-guard/investors/">See the longer-term direction for platforms and robots</a>.</p>
+      </section>
       <div class="hero">
         <div>
-          <h1>Agent Commerce Guard</h1>
+          <h2 class="more">More ways to check a purchase</h2>
           <p class="examples"><a href="./developers/"><strong>Building a purchasing agent? Try a free checkout check →</strong></a> Catch $18 once changing to $18 monthly. Test your own handler offline in Python or Node. <a href="./developers/terms/">What if the return window shrinks?</a></p>
           <a class="replayLink" href="./replay/">
             <strong>Did the agent pay twice?</strong>
@@ -219,7 +280,7 @@
           <p class="examples"><a href="https://fxjim.github.io/agent-commerce-guard/checkout-review/">Try a $23 checkout with changed rewards →</a> See why the same total can still trigger STOP.</p>
           <p class="examples"><a href="./seller-check/">Check the seller before a payment lookup →</a></p>
           <p><strong>$20 once became $20 every month.</strong> Try the free shopper comparison in your browser or <a href="./sample/#switch">run Spot the Switch with Node</a>.</p>
-          <p>Use your own cart or receipt. If the store hasn’t replied, check its order history before trying again.</p>
+          <p>Keep receipts private. If the store hasn’t replied, check the original order and payment. Leave the purchase on hold while its outcome is unknown.</p>
           <div class="agency">
             <h2>The read succeeded. Was it allowed?</h2>
             <p>An agency had permission to read a work order. When the viewer denied access, its agent used the archive. Compare the client’s approval with the receipt, then fix the retry rule and check a fresh request.</p>

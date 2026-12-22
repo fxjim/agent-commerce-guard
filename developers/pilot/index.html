@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Shared spending limits for purchasing agents · $500 checkout pilot</title>
+<title>Lost replies and shared budgets | $500 checkout pilot</title>
 <meta name="description" content="Test one disconnected checkout for concurrent orders, retries and legitimate repeat purchases. Get the observed order history and a regression test your team can rerun.">
 <style>
 *{box-sizing:border-box}html{color:#122e28;background:#fbfcf7;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -18,18 +18,19 @@ figure{background:#102f28;color:white;border-radius:17px;padding:clamp(1rem,2.6v
 @media(max-width:800px){.hero,.cards,.terms{grid-template-columns:1fr}.cards{gap:1.2rem}figure{max-width:535px}.head{margin-bottom:.85rem}.terms{gap:.8rem}}
 @media(max-width:430px){html{font-size:16px}header{gap:.6rem}h1{font-size:2.18rem}.row{gap:.25rem}.bar span{font-size:.85rem}.head{gap:.3rem}}
 @media print{figure{print-color-adjust:exact}section{padding:1rem 0}.cta{background:white;color:#00634e;padding:0}section,figure{break-inside:avoid}}
-</style></head>
+</style><style>.guard-related{box-sizing:border-box;width:100%;max-width:1080px;margin:24px auto;padding:16px 20px;border-left:4px solid #076554;background:#e5f1e8;color:#103c31;font:16px/1.52 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;grid-column:1/-1}.guard-related strong{color:#103c31;font-size:16px}.guard-related div{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:6px}.guard-related div a{font:600 15px/1.55 system-ui,sans-serif;color:#075849;text-decoration:underline;text-underline-offset:3px}</style>
+</head>
 <body>
 <header><a href="../"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="4" d="m10 20 6 6 11-13"/></svg>Agent Commerce Guard</a><a href="../retry/">Free retry kit ↗</a></header>
 <main>
 <section class="hero">
 <div><div class="eyebrow">Checkout pilot · $500 fixed</div>
-<h1>Can two agents spend $12 from one $10 budget?</h1>
-<p class="intro">Each agent sees an affordable $6 order. We test what reaches your mock seller when both try to buy at once.</p>
+<h1>Can a fresh cart repeat an order?</h1>
+<p class="intro">We test two paths in one disconnected checkout. When the reply goes missing, can the second agent check the first purchase without ordering again?</p>
 <a class="cta" href="#scope">See what the pilot covers ↓</a>
 <p class="dim">One checkout · Fictional orders · No payment credentials</p></div>
 <figure aria-label="Recorded test of two separate orders">
-<div class="head"><small>Mock seller log</small><b>$10 limit</b></div>
+<div class="head"><small>Two $6 orders in a mock checkout</small><b>$10 limit</b></div>
 <div class="row"><span>Limit per request</span><strong class="warn">$12 spent</strong></div>
 <div class="bar"><span>$6 sent</span><span class="over">$6 sent</span></div>
 <p>Two distinct orders passed separate checks. Together they went $2 over budget.</p>
@@ -39,8 +40,10 @@ figure{background:#102f28;color:white;border-radius:17px;padding:clamp(1rem,2.6v
 <figcaption>Recorded in a local Guard prototype with two processes on one computer and simulated approvals. Your checkout may already handle this correctly.</figcaption>
 </figure>
 </section>
+<div class="guard-related"><strong>A new cart can repeat the same purchase. See why a missing reply and a missing license call for different checks.</strong>
+ <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/">Explore the free example</a><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline">Run offline</a><a href="https://fxjim.github.io/agent-commerce-guard/investors/">Investor brief</a><a href="#request">$500 pilot</a></div></div>
 <section id="scope"><h2>Three tests on your checkout</h2>
-<p>For teams with a purchasing agent, a disconnected test environment and a way to count calls at the seller. We compare your current controls with the simplest change needed.</p>
+<p>For teams with a purchasing agent, a disconnected test environment and a way to count calls at the seller. We compare what the buyer approved with the payments, orders and fulfillment your test system can show. We flag any missing evidence.</p>
 <div class="cards">
 <article><h3>01 &nbsp; Race the budget</h3><p>Start both $6 orders together. Check that one reaches the seller and $4 is still available.</p></article>
 <article><h3>02 &nbsp; Lose the reply</h3><p>Let the seller accept an order, then interrupt the reply. Hand the request to the other agent with a fresh cart. Check for a second submission and a premature refund of the budget.</p></article>

@@ -1,10 +1,14 @@
 # Buy Agent Commerce Guard
 
+**Looking for a previous order?** For a direct Guard toolkit order, open [Verify](https://agent-commerce-guard.vercel.app/verify) on the original device or restore the private receipt there. Keep receipts and transaction details out of public posts and URLs. If payment is uncertain, stop. For x402 follow the original route and the [buyer guide](https://agent-commerce-guard.vercel.app/BUY.md). Never pay again to check an earlier payment.
+
+The 1 USDC evaluation toolkit runs locally. A hosted x402 evaluation is a separate 1 USDC offer. Neither includes private checkout protection or the [$500 disconnected pilot](https://fxjim.github.io/agent-commerce-guard/developers/pilot/). The [free recovery example](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) uses fixed fictional outcomes and cannot look up a real order.
+
 [Try the $23 checkout example](https://agent-commerce-guard.vercel.app/landing/checkout-review). Two $23 quotes can spend different rewards. Check fees, discounts, store credit and early submission attempts before an agent orders. Run `node bin/agent-commerce-guard.js checkout examples/checkout/intent.json examples/checkout/reward.json examples/checkout/quiet.json` in the extracted toolkit. Expect STOP (exit 2). Use unchanged.json instead of reward.json for HOLD (exit 3). Treat errors as a stop. Neither result authorizes submission.
 
 **[Try the free purchase comparison](https://fxjim.github.io/agent-commerce-guard/compare/).** Compare intended purchases with a separate list or a full local JSON report. Check unique IDs, merchant, amount and billing frequency. A match grants no authority. Keep reviews paused and denials stopped. In the extracted 0.1.6 folder run `node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json`. Expect a stop because print-a changes from once to monthly. [Guide](https://agent-commerce-guard.vercel.app/landing/compare#guide).
 
-**[Check the seller before a transfer lookup](https://fxjim.github.io/agent-commerce-guard/seller-check/).** Check who sold the order before choosing a transfer lookup. Ask for a missing seller name only. Stop for another seller, x402 or a hosted review. Only a direct Base USDC transfer for the Agent Commerce Guard toolkit fits. Never infer payment or delivery. The browser check stays local. For public examples use POST https://agent-commerce-guard.vercel.app/api/seller-check with seller, product and channel. Do not submit transaction details. Manual verification links wait for you to confirm the order and choose Verify.
+**[Check the seller before a transfer lookup](https://fxjim.github.io/agent-commerce-guard/seller-check/).** Check who sold the order before choosing a transfer lookup. Ask for a missing seller name only. Stop for another seller, x402 or a hosted review. Use this route only for a direct Guard toolkit order through the official Base checkout. Never infer payment or delivery. The browser check stays local. For public examples use POST https://agent-commerce-guard.vercel.app/api/seller-check with seller, product and channel. Do not submit transaction details. Manual verification links wait for you to confirm the order and choose Verify.
 
 ### Try a free review
 
@@ -24,7 +28,7 @@ Expect `catalog-1` allow, `print-1` review and `print-2` deny. Confirm the IDs. 
 
 **Check before spending.** The caller verifies permission and enforces the decision. x402 availability is unverified. A 402 only quotes terms. Use only one explicitly authorized route. The toolkit download and hosted evaluation are separate 1 USDC offers on Base. For x402 require a valid quote for the chosen route. On 503, a missing quote or any uncertainty, stop. Never automatically repay or switch routes. A later independent request can check availability again.
 
-Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. Only for a direct Base transfer use /verify or /success. Keep transaction details private.
+Clients expecting `status: live` should read `status: unverified` and `statusScope: configuration_only` as published configuration. For x402 check the original response and expected result. For a direct Guard wallet order, use /verify with its private receipt. Keep transaction details private.
 
 > **Toolkit 0.1.6 includes the approval fix.** A false approval field takes priority over descriptions. The caller must verify permission and enforce the result. Use the separate reconcile command to compare purchase rows. Receipt Replay remains a free example.
 
