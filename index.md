@@ -1,6 +1,8 @@
 # Agent Commerce Guard
 
-**One approved purchase. No duplicate order.** We deliberately hid a checkout reply in our temporary Creem test store and tried again through a cart. Our private integration stopped the repeat. The checker restarted with access to the original record and matched one test payment to one order and one issued license. Zero activations. No real funds or independent retailer.
+**One approved purchase. No duplicate order.** We deliberately hid a checkout reply in our temporary Creem test store and tried again through a cart. Our private integration stopped the repeat. The checker restarted with access to the original record and matched one test payment to one order and one issued license. Zero activations. No real funds.
+
+In [three separate retailer tests](https://fxjim.github.io/agent-commerce-guard/developers/recovery/#evidence), Guard stopped all six repeat attempts before submission. Two sellers returned test items and the third checkout stayed pending. We could not verify a charge on any of those orders, so all three amounts stayed reserved.
 
 - [Developers](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) can compare eight fictional outcomes. In this repository, run `node developers/recovery/outcomes.mjs issued` with Node 22.16 or later. Try `paid` instead to see a payment without proof of fulfillment.
 - [Agents](https://agent-commerce-guard.vercel.app/llms.txt) can ask for a free advisory review of up to five public proposals. The caller verifies permission and enforces the result. Keep private material local.
