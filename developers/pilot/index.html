@@ -3,32 +3,122 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-5uHQmZitqMTlHKqOdbTK2pLb+osdXVWYnbafGvJavFk='; base-uri 'none'; form-action 'none'">
 <title>Lost replies and shared budgets | $500 checkout pilot</title>
 <meta name="description" content="Test one disconnected checkout for concurrent orders, retries and legitimate repeat purchases. Get the observed order history and a regression test your team can rerun.">
 <style>
 *{box-sizing:border-box}html{color:#122e28;background:#fbfcf7;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{max-width:1150px;margin:auto;padding:0 5% 42px}a{color:#00634e;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid #b94721;outline-offset:4px}header,footer,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}header,footer{padding:1.2rem 0;font-size:.87rem}header a:first-child{display:flex;gap:10px;align-items:center;font-weight:760;text-decoration:none}svg{width:28px}
+body{max-width:1150px;margin:auto;padding:0 clamp(1rem,4vw,2.15rem) 42px}a{color:#00634e;text-underline-offset:4px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #b94721;outline-offset:4px}header,footer,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}header,footer{padding:1.2rem 0;font-size:.87rem}header a:first-child{display:flex;gap:10px;align-items:center;font-weight:760;text-decoration:none}svg{width:28px}
 section,footer{border-top:1px solid #ced9cd}section{padding:clamp(2rem,5vw,4rem) 0}
-.hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:clamp(1.45rem,5vw,3.4rem)}
 .eyebrow,small{font:700 .74rem/1.5 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:#00634e}h1,h2,h3,p{margin:0}h1,h2{font-weight:720;letter-spacing:-.045em;line-height:1.07}h1{font-size:clamp(2.25rem,5.1vw,3.85rem);margin:1.05rem 0}h2{font-size:clamp(1.65rem,3.1vw,2.4rem);margin-bottom:.7rem}h3{font-size:1.1rem;line-height:1.3;margin-bottom:.45rem}
 p{color:#39514b;max-width:66ch}.intro{font-size:1.08rem}.cta{display:inline-block;padding:.8rem 1.1rem;border-radius:8px;background:#00634e;color:white;font-size:.95rem;text-align:center;font-weight:680;text-decoration:none;margin:1.3rem 0 .55rem}.cta:hover{background:#10362f}.dim{font-size:.84rem;line-height:1.5}
 figure{background:#102f28;color:white;border-radius:17px;padding:clamp(1rem,2.6vw,1.8rem);margin:0;min-width:0;font-variant-numeric:tabular-nums}figure small{color:#c8f080}.head{margin-bottom:1.25rem}.head b{font-size:1.5rem}.row{font-size:.9rem;align-items:baseline}.row strong{font-size:1.2rem}.bar{display:flex;gap:3px;margin:.5rem 0}.bar span{display:flex;justify-content:center;align-items:center;flex:1;background:#bced8d;color:#133529;border-radius:4px;height:2.2rem;font-weight:bold}.bar .over{background:#ffbf94}.bar .stop{background:#25483f;border:1px dashed #a0bbad;color:#f1fcf6}.ok{color:#cef994}.warn{color:#ffbf94}figure p,figcaption{color:#d4e5dd;font-size:.83rem}figure p{margin-bottom:1.15rem}figcaption{border-top:1px solid #57726a;padding-top:1rem}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin:1.5rem 0}.cards article{border-top:2px solid #8bb49d;padding-top:.8rem}.cards p{font-size:.94rem}details{padding:1rem 1.1rem;border-radius:9px;background:#edf3e9}summary{cursor:pointer;color:#12463d;font-weight:660}details p{margin:.6rem 0}.terms{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem}.terms .cta{margin-top:.8rem}.terms p+p{margin-top:.8rem}
-@media(max-width:800px){.hero,.cards,.terms{grid-template-columns:1fr}.cards{gap:1.2rem}figure{max-width:535px}.head{margin-bottom:.85rem}.terms{gap:.8rem}}
-@media(max-width:430px){html{font-size:16px}header{gap:.6rem}h1{font-size:2.18rem}.row{gap:.25rem}.bar span{font-size:.85rem}.head{gap:.3rem}}
-@media print{figure{print-color-adjust:exact}section{padding:1rem 0}.cta{background:white;color:#00634e;padding:0}section,figure{break-inside:avoid}}
-</style><style>.guard-related{box-sizing:border-box;width:100%;max-width:1080px;margin:24px auto;padding:16px 20px;border-left:4px solid #076554;background:#e5f1e8;color:#103c31;font:16px/1.52 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;grid-column:1/-1}.guard-related strong{color:#103c31;font-size:16px}.guard-related div{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:6px}.guard-related div a{font:600 15px/1.55 system-ui,sans-serif;color:#075849;text-decoration:underline;text-underline-offset:3px}</style>
+header nav,.actions{display:flex;gap:.65rem 1.15rem;align-items:center;flex-wrap:wrap}header nav a:first-child{font-weight:530;text-decoration:underline}header nav .request,button{border:1px solid #00634e;font:inherit;border-radius:7px;font-weight:670;padding:.55rem .85rem;cursor:pointer;color:#075744;background:transparent;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+button[hidden]{display:none}header nav .request:hover,button:hover{background:#dfead9}header{padding:1rem 0}
+.intro-block{padding:clamp(1.4rem,3.5vw,2.5rem) 0 1.6rem}.intro-block h1{margin:.52rem 0 .85rem}.intro{max-width:76ch}
+.review{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(1.6rem,5vw,3.8rem);align-items:start;padding-bottom:2.4rem}.review>*{min-width:0;scroll-margin-top:1rem}#fit{padding:0;border:0}#fit h2{font-size:clamp(1.5rem,2.7vw,1.95rem);margin:.2rem 0 .5rem}#fit .guide{font-size:.95rem;max-width:53ch;margin-bottom:1rem}
+#fit details{padding:0;border-radius:0;background:none;border-top:1px solid #bacdc2;color:#123e30}
+#fit details:last-of-type{border-bottom:1px solid #bacdc2}
+#fit summary{display:flex;justify-content:space-between;align-items:center;line-height:1.35;font-weight:630;gap:12px;list-style:none;padding:.92rem .35rem .92rem 0}
+#fit summary::-webkit-details-marker{display:none}
+#fit summary:after{content:'+';font-size:1.25rem;font-weight:480;display:grid;place-items:center;flex:0 0 1.4rem;background:#e1eddc;color:#135d4c;border-radius:50%;height:1.4rem;line-height:1}
+#fit details[open] summary:after{content:'−';background:#0d574a;color:#fff}
+#fit summary:hover{color:#007059;text-decoration:underline;text-underline-offset:4px}
+#fit .answer{margin:0 0 .9rem;background:#eaf2e4;padding:1rem;border-radius:9px;font-size:.95rem}#fit .answer p{margin:.3rem 0 .55rem}.answer a,.quick a{font-weight:640}
+#fit .quick{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:.87rem;margin:1.05rem 0 0}
+.sample h2{font-size:clamp(1.5rem,2.5vw,1.92rem);margin:.55rem 0;line-height:1.1;letter-spacing:-.035em}
+.sample p{font-size:.95rem;line-height:1.43;color:#eef7ee;margin:0}
+.sample table{width:100%;text-align:left;border-collapse:collapse;margin:1rem 0;font-size:.95rem;font-variant-numeric:tabular-nums}
+.sample caption{text-align:left;color:#c0d4ce;font-size:.83rem;padding-bottom:.3rem}
+.sample th,.sample td{padding:.35rem 0;border-top:1px solid #52726a;line-height:1.38}
+.sample th{font-weight:570}.sample thead th{font-size:.86rem;padding-left:.25rem;color:#c5d9d3}
+.sample td,.sample th:not(:first-child){text-align:right}.sample td{color:#ffbf94;font-size:1.08rem;font-weight:740}.sample td:last-child{color:#c8f080}
+.sample figcaption{border:0;padding:0}.sample figcaption p{font-size:.92rem}.sample a{color:#ddffb3}.sample .source{font-size:.81rem;color:#c0d4ce;margin-top:.85rem}
+.sample button{background:#ceef9d;color:#123d32;border:0;font-size:.9rem}.sample button:hover{background:#e3ffba}
+.sample :focus-visible{outline-color:#ffbf94}.actions{margin-top:.8rem;gap:.5rem .7rem}.actions span{font-size:.9rem;flex:1 1 6rem}
+.proof,.draft{margin-top:.8rem}.proof figure{max-width:520px;margin:1rem auto .3rem}.draft #draft-text{white-space:pre-wrap;font-size:.94rem}.draft button{font-size:.93rem}
+@media(max-width:840px){.review,.cards,.terms{grid-template-columns:1fr}.review{gap:1.5rem}.cards{gap:1.2rem}.head{margin-bottom:.85rem}.terms{gap:1.9rem}.sample{max-width:620px}#fit .guide{max-width:60ch}}
+@media(max-width:560px){html{font-size:16px}header{gap:.45rem;padding:.75rem 0}header nav{gap:.6rem;width:100%;justify-content:space-between}h1{font-size:2.25rem}.intro{font-size:1rem}.intro-block{padding:1.3rem 0}.row{gap:.25rem}.bar span{font-size:.85rem}.head{gap:.3rem}.actions span{flex-basis:auto}.eyebrow,small{letter-spacing:.045em}.sample small{font-size:.69rem}.sample thead th{font-size:.81rem}.sample table{font-size:.89rem}.draft{padding:.9rem}}
+@media print{figure{print-color-adjust:exact}section{padding:1rem 0}.cta{background:white;color:#00634e;padding:0}article,figure,details{break-inside:avoid}.review{display:block}button,.quick,header nav,.actions{display:none}.sample{margin-top:1rem}}
+</style>
 </head>
 <body>
-<header><a href="../"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="4" d="m10 20 6 6 11-13"/></svg>Agent Commerce Guard</a><a href="../retry/">Free retry kit ↗</a></header>
+<header><a href="../"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="4" d="m10 20 6 6 11-13"/></svg>Agent Commerce Guard</a><nav><a href="../retry/">Free retry kit ↗</a><a class="request" href="#request">Request scope ↓</a></nav></header>
 <main>
-<section class="hero">
-<div><div class="eyebrow">Checkout pilot · $500 fixed</div>
+<section class="intro-block">
+<div class="eyebrow">Checkout pilot · $500 fixed</div>
 <h1>Can a fresh cart repeat an order?</h1>
-<p class="intro">We test two paths in one disconnected checkout. When the reply goes missing, can the second agent check the first purchase without ordering again?</p>
-<a class="cta" href="#scope">See what the pilot covers ↓</a>
-<p class="dim">One checkout · Fictional orders · No payment credentials</p></div>
+<p class="intro">We test two paths into one disconnected checkout. You get a record of calls, a recommendation and a test your team can rerun.</p>
+</section>
+<div class="review">
+<section id="fit" aria-labelledby="fit-title">
+<h2 id="fit-title">Is the pilot a fit?</h2>
+<p class="guide">Pick a fictional case. No sign-in. Your choice stays here.</p>
+<details>
+<summary>We’re starting with one path</summary>
+<div class="answer"><h3>Start with the free retry test.</h3>
+<p>Hide a mock order reply and try the same request again. Expect one payment call and one seller call in total. Give a second purchase its own approval and check that it still works.</p>
+<a href="../retry/">Try the free kit&nbsp;↗</a></div>
+</details>
+<details>
+<summary>We only have a live checkout</summary>
+<div class="answer"><h3>Set up a disconnected test first.</h3>
+<p>Use a fictional item, a mock seller and a simulated payment. Remove live routes and credentials. Start with the example until your team can test both paths safely.</p>
+<a href="../recovery/">Explore the fictional checkout&nbsp;↗</a></div>
+</details>
+<details>
+<summary>We haven’t tried both paths together</summary>
+<div class="answer"><h3>Run one free handoff test.</h3>
+<p>In a disconnected test, hide the first order reply. Try the same purchase from a fresh cart and count calls across both paths. If the cart submits again, save the counts for review.</p>
+<a href="../retry/">Test the handoff for free&nbsp;↗</a></div>
+</details>
+<details>
+<summary>Two paths lack reliable records</summary>
+<div class="answer"><h3>Get the counts before paying for a pilot.</h3>
+<p>For one approval, count payment and seller calls across both test paths, including lost replies. After restart, check the balance. Match the payment, order and issued item separately. Keep unresolved amounts reserved.</p>
+<a href="../retry/#adapter">See where to count calls&nbsp;↗</a></div>
+</details>
+<details>
+<summary>Both paths pass all three checks</summary>
+<div class="answer"><h3>Keep the passing tests. Skip the pilot.</h3>
+<p>Check that the paths share a limit, a lost reply never causes a second submission and a new approval still works after restart. If all three pass, save the counts and rerun after changes.</p>
+<a href="#scope">Review all three tests&nbsp;↓</a></div>
+</details>
+<details>
+<summary>Two paths repeat a call or overspend</summary>
+<div class="answer"><h3>Consider the $500 pilot.</h3>
+<p>If both paths run in one disconnected checkout and you can count seller calls, we can replay the failure, compare results and leave a test your team can rerun. A scope review is free.</p>
+<a href="#request">See the $500 scope&nbsp;↓</a></div>
+</details>
+<p class="guide quick"><a href="#sample">See a sample result&nbsp;↓</a><a href="#scope">View all three tests&nbsp;↓</a></p>
+</section>
+<figure class="sample" id="sample" aria-labelledby="sample-title">
+<small>Sample finding · Fictional checkout</small>
+<h2 id="sample-title">One approval, two order calls</h2>
+<p>A buyer approves one $18 atlas. The item checkout loses the order reply. A new cart tries again.</p>
+<table>
+<caption>Mock calls across both paths</caption>
+<thead><tr><th scope="col">Call</th><th scope="col">By order ID</th><th scope="col">By request</th></tr></thead>
+<tbody><tr><th scope="row">Payment</th><td>2</td><td>1</td></tr>
+<tr><th scope="row">Seller order</th><td>2</td><td>1</td></tr></tbody>
+</table>
+<figcaption>
+<p id="brief">Fictional $18 atlas test. After a lost reply, tracking by order ID allowed two payment calls and two seller calls. Reusing the buyer request across paths cut each count to one. Keep that check. Verify payment and delivery separately.</p>
+<div class="actions"><button type="button" hidden data-copy="brief">Copy team brief</button><span role="status"></span></div>
+<p class="source">Run “Missing order reply” in the <a href="../retry/">free test kit</a>. One process, no real charges.</p>
+</figcaption>
+</figure>
+</div>
+<section id="scope"><h2>Three tests on your checkout</h2>
+<p>For teams with a purchasing agent, a disconnected test environment and a way to count calls at the seller. We compare what the buyer approved with the payments, orders and fulfillment your test system can show. We flag any missing evidence.</p>
+<div class="cards">
+<article><h3>01 &nbsp; Race the budget</h3><p>Start both $6 orders together. Check that one reaches the seller and $4 is still available.</p></article>
+<article><h3>02 &nbsp; Lose the reply</h3><p>Let the seller accept an order, then interrupt the reply. Hand the request to the other agent with a fresh cart. Check for a second submission and a premature refund of the budget.</p></article>
+<article><h3>03 &nbsp; Buy again on purpose</h3><p>Give the next agent a new buyer instruction within the balance. Confirm it can place the new order exactly once after a restart.</p></article>
+</div>
+<details><summary>What if your current controls pass?</summary><p>We document the passes, limits and observed calls. You keep a test to rerun when you change your checkout. A passing result covers the agreed cases only. If you can answer these questions with the <a href="../retry/">free retry kit</a> and your own budget test, start there.</p></details>
+<details class="proof"><summary>See two $6 orders compete for a $10 limit</summary>
 <figure aria-label="Recorded test of two separate orders">
 <div class="head"><small>Two $6 orders in a mock checkout</small><b>$10 limit</b></div>
 <div class="row"><span>Limit per request</span><strong class="warn">$12 spent</strong></div>
@@ -38,25 +128,38 @@ figure{background:#102f28;color:white;border-radius:17px;padding:clamp(1rem,2.6v
 <div class="bar"><span>$6 sent</span><span class="stop">$6 stopped</span></div>
 <p>A fresh process then placed an approved $4 order. The seller received exactly $10 in total.</p>
 <figcaption>Recorded in a local Guard prototype with two processes on one computer and simulated approvals. Your checkout may already handle this correctly.</figcaption>
-</figure>
-</section>
-<div class="guard-related"><strong>A new cart can repeat the same purchase. See why a missing reply and a missing license call for different checks.</strong>
- <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/">Explore the free example</a><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline">Run offline</a><a href="https://fxjim.github.io/agent-commerce-guard/investors/">Investor brief</a><a href="#request">$500 pilot</a></div></div>
-<section id="scope"><h2>Three tests on your checkout</h2>
-<p>For teams with a purchasing agent, a disconnected test environment and a way to count calls at the seller. We compare what the buyer approved with the payments, orders and fulfillment your test system can show. We flag any missing evidence.</p>
-<div class="cards">
-<article><h3>01 &nbsp; Race the budget</h3><p>Start both $6 orders together. Check that one reaches the seller and $4 is still available.</p></article>
-<article><h3>02 &nbsp; Lose the reply</h3><p>Let the seller accept an order, then interrupt the reply. Hand the request to the other agent with a fresh cart. Check for a second submission and a premature refund of the budget.</p></article>
-<article><h3>03 &nbsp; Buy again on purpose</h3><p>Give the next agent a new buyer instruction within the balance. Confirm it can place the new order exactly once after a restart.</p></article>
-</div>
-<details><summary>What if your current controls pass?</summary><p>We document the passes, limits and observed calls. You keep a test to rerun when you change your checkout. A passing result covers the agreed cases only. If you can answer these questions with the <a href="../retry/">free retry kit</a> and your own budget test, start there.</p></details>
+</figure></details>
 </section>
 <section class="terms" id="request"><div><h2>What you keep</h2><p>A runnable regression test for one agreed mock checkout, a before-and-after record of seller calls where a change is needed, and a short recommendation your engineers can use.</p>
 <p class="dim">No live charges, production access, installation, security certification or private SDK license. The separate 1 USDC evaluation toolkit cannot book this service.</p></div>
 <div><h2>$500 per pilot</h2><p>For the scope discussion, bring a fictional buyer limit, like a <a href="../terms/">30-day return window that drops to seven</a>, and consider what evidence each checkout path would retain.</p><p>We agree on scope and timing in writing first. $250 at booking and $250 on delivery. Requesting a scope review is free.</p>
 <a class="cta" id="interest" href="https://github.com/fxjim/agent-commerce-guard/issues/new?title=Checkout+pilot+scope+review&amp;body=I+would+like+to+discuss+the+%24500+checkout+pilot.+Fictional+example%3A+two+agents+share+%2410+and+each+sees+a+%246+order.+Could+we+discuss+what+evidence+both+paths+retain+if+a+30-day+return+window+drops+to+seven%3F+Can+we+check+the+fit+for+one+disconnected+checkout%3F%0A%0APlease+use+this+public+issue+only+for+general+next+steps." rel="noreferrer">Request a scope review on GitHub ↗</a>
-<p class="dim">Opens a public issue draft. GitHub sign-in required. Use the fictional example only. Posting is optional. Leave out code, customer details, credentials and payment information.</p></div>
+<p class="dim">Opens a public issue draft. GitHub sign-in required. Use the fictional example only. Posting is optional. Leave out code, customer details, credentials and payment information.</p>
+<details class="draft"><summary>Read or copy the fictional request</summary>
+<p id="draft-text">I would like to discuss the $500 checkout pilot. Fictional example: two agents share $10 and each sees a $6 order. Could we discuss what evidence both paths retain if a 30-day return window drops to seven? Can we check the fit for one disconnected checkout?
+
+Please use this public issue only for general next steps.</p>
+<div class="actions"><button type="button" hidden data-copy="draft-text">Copy scope request</button><span role="status"></span></div>
+</details></div>
 </section>
 </main>
-<footer><a href="../">Guard for developers</a><a href="../terms/">Check buyer limits for free</a><a href="../retry/">Try the free test kit</a></footer>
+<footer><a href="../">Guard for developers</a><a href="../recovery/">Explore a missing reply</a><a href="../terms/">Check buyer limits for free</a><a href="../retry/">Try the free test kit</a><a href="../recovery/#offline">Run offline</a><a href="https://fxjim.github.io/agent-commerce-guard/investors/">Investor brief</a></footer>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(button => {
+  const text = document.getElementById(button.dataset.copy);
+  const status = button.nextElementSibling;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      status.textContent = 'Copied.';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) selection.selectAllChildren(text);
+      status.textContent = 'Use your device’s Copy command on the text above.';
+    }
+  });
+});
+</script>
 </body></html>
