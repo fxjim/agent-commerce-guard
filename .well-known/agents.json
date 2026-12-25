@@ -5,6 +5,40 @@
   "description": "Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.",
   "version": "0.1.6",
   "startHere": {
+    "offlineSelfTest": {
+      "name": "check-agent-handoff",
+      "description": "Free offline fictional agent or robot handoff test. Distinguish a lost result from a second charge. Inspect a shared limit. No action authority.",
+      "mode": "fictional_self_test",
+      "priceUsd": 0,
+      "requiresAccount": false,
+      "requiresKey": false,
+      "networkDuringRun": false,
+      "executesActions": false,
+      "runtime": "Node.js >=22.16",
+      "skill": "https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/SKILL.md",
+      "script": "https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/scripts/check.cjs",
+      "sha256": "80011acf64da3d1b3d6b1c4aaf3a47c2e295d62b724d4738118d37678972bf2f",
+      "saveAs": "check.cjs",
+      "command": [
+        "node",
+        "check.cjs"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "output": "one JSON line",
+      "success": {
+        "exitCode": 0,
+        "ok": true,
+        "checks": 6,
+        "testedYourAgent": false,
+        "pilotCandidate": false,
+        "next": "run_disconnected_mock"
+      },
+      "instructions": "Inspect the script and verify its SHA-256 before running locally. Stop on errors. Use the skill for mock counters. Keep passing controls and skip paid work."
+    },
     "freePolicyReview": {
       "url": "https://agent-commerce-guard.vercel.app/api/policy-review",
       "method": "POST",

@@ -1,6 +1,14 @@
 {
   "skills": [
     {
+      "name": "check-agent-handoff",
+      "description": "Run a free local self-test for a lost checkout or robot reply. Interpret fictional counters across two paths, test a shared spending limit and distinguish payment from completion. Never authorizes action.",
+      "files": [
+        "SKILL.md",
+        "scripts/check.cjs"
+      ]
+    },
+    {
       "name": "try-agent-commerce-guard",
       "description": "Evaluate non-sensitive AI-agent commerce action manifests with the free Agent Commerce Guard hosted policy endpoint. Use when a user wants to preflight wallet spend, paid API calls, deployments, token launches, marketplace jobs, social actions, destructive commands, billing changes, or credential access before execution. Never send secrets, private source, customer data, or credentials to the hosted demo.",
       "files": [

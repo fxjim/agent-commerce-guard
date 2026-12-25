@@ -1,5 +1,7 @@
 # Agent Commerce Guard
 
+**Check an agent or robot handoff offline.** Save the [free self-test](https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/scripts/check.cjs) as `check.cjs`. Verify SHA-256 `80011acf64da3d1b3d6b1c4aaf3a47c2e295d62b724d4738118d37678972bf2f`. Run `node check.cjs` with Node 22.16 or later. No account, key, network or payment during the test. Expect one JSON line with six fictional checks and `next=run_disconnected_mock`. The [installable skill](https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/SKILL.md) maps your own mock counts. It grants no authority. Keep passing controls and skip paid work.
+
 **Start free.** Send only public examples to `POST https://agent-commerce-guard.vercel.app/api/policy-review` (1 to 5 actions, 20,000 bytes maximum). The result is advisory. The caller checks permission and enforces the decision. Keep private records local.
 
 [Review a lost checkout reply](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) with fixed fictional outcomes. After a restart, check the original purchase. Keep an uncertain amount reserved. A changed deal needs review. One expired attempt cannot settle the whole order. A payment alone cannot prove delivery. An issued item alone cannot prove a charge. A new purchase requires its own approval.
