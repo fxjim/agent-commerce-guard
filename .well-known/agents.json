@@ -17,7 +17,7 @@
       "runtime": "Node.js >=22.16",
       "skill": "https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/SKILL.md",
       "script": "https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/scripts/check.cjs",
-      "sha256": "80011acf64da3d1b3d6b1c4aaf3a47c2e295d62b724d4738118d37678972bf2f",
+      "sha256": "1abba53f769ecacafe517fbb72945cbd4518c6484f371a6d52ea507755d3652b",
       "saveAs": "check.cjs",
       "command": [
         "node",
@@ -34,10 +34,10 @@
         "ok": true,
         "checks": 6,
         "testedYourAgent": false,
-        "pilotCandidate": false,
+        "version": 2,
         "next": "run_disconnected_mock"
       },
-      "instructions": "Inspect the script and verify its SHA-256 before running locally. Stop on errors. Use the skill for mock counters. Keep passing controls and skip paid work."
+      "instructions": "Inspect the script and verify its SHA-256 before running locally. Stop on errors. Use only fictional counters from a disconnected local test."
     },
     "freePolicyReview": {
       "url": "https://agent-commerce-guard.vercel.app/api/policy-review",

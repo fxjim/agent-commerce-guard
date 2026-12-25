@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "check-agent-handoff",
-      "description": "Run a free local self-test for a lost checkout or robot reply. Interpret fictional counters across two paths, test a shared spending limit and distinguish payment from completion. Never authorizes action.",
+      "description": "Check fictional checkout or robot counters after a lost reply. Compare two local paths, distinguish payment from completion and check a shared spending limit.",
       "files": [
         "SKILL.md",
         "scripts/check.cjs"
