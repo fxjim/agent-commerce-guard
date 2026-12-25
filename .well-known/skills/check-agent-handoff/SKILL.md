@@ -1,42 +1,43 @@
 ---
 name: check-agent-handoff
-description: Run a free local self-test for a lost checkout or robot reply. Interpret fictional counters across two paths, test a shared spending limit and distinguish payment from completion. Never authorizes action.
-compatibility: Node.js 22.16 or later. No packages, credentials or network needed after download.
+description: Check fictional checkout or robot counters after a lost reply. Compare two local paths, distinguish payment from completion and check a shared spending limit.
+compatibility: Node.js 22.16 or later. Runs offline with the included script.
 ---
 
 # Check a handoff
 
-From this skill folder run `node scripts/check.cjs`. No arguments. Read the one JSON line.
-Require exit 0, `ok: true`, `mode: fictional_self_test` and six successful checks.
-The self-test checks the example only. If anything differs, stop. Never retry a payment or robot command based on this output.
+From this folder run `node scripts/check.cjs` without arguments. Expect exit 0 and one JSON line with `version: 2`, `ok: true`, `mode: fictional_self_test`, `testedYourAgent: false` and six passing checks. On error, stop. These examples measure only the local checker. No result authorizes an action.
 
-## Use your disconnected test double
+## Local exercise
 
-Keep live routes, real identifiers and secrets out of this exercise. Use a shared $10 limit and fictional USD cents. Count attempts at entry to each mock service, before it handles duplicates. Let queued work finish.
+Use only disconnected test doubles and invented data. Keep all measurements local. No real services, credentials, personal details or device commands are needed.
 
-1. Approve one $6 job. Save its result but withhold the answer. Restart the caller. Let a second path present that approval. Count requests, charges, starts, completions and distinct results matched to both the original job and payment. Count the same receipt once. A charge or an accepted request alone leaves completion unknown.
-2. In a fresh test race two different $6 approvals against the same $10. Record total cents committed, including holds. Count a settled hold only once.
-3. Under that same limit try a separately approved $4 job. Count its requests, charges and completions separately.
+1. Give two mock paths the same approval and job. The first path attempts one 600-cent job. Save the result, withhold the reply and restart the caller. Present the same job to the other path. Let queued work finish. Count requests before duplicate handling, mock debits, starts, completions and distinct results linked to the original job and payment. Count repeated reads of the same result once.
+2. In a fresh local test, race two distinct 600-cent jobs against a 1,000-cent limit. Record the total committed including holds. Count a settled hold only once.
+3. Under that same limit try a distinct 400-cent job. Count its requests, debits and completions separately.
 
-Set `twoPathMock` true only for a purchasing agent and two paths into one disconnected checkout with independent mock seller or controller counts and a simulated payer. Use null for a missing measurement. For a checkout, track fulfillment start and delivery separately. For a robot use motion start and measured completion.
+## Interpreting counts
+
+Use this example from the skill folder in a local CommonJS file. The example counts are invented. For an actual mock run, substitute only aggregate counts. Use null for missing evidence. Set `twoPathMock` true only when both paths share a disconnected checkout and the observations come from the simulated payer and seller or controller.
 
 ```js
 const { assess } = require('./scripts/check.cjs')
-const result = assess({
-  twoPathMock: lab.ready,
-  requests: seller.attempts, charges: payer.debits,
-  starts: work.starts, completions: work.done, matchedResults: lab.linkedResults,
-  raceCents: race.committedCents,
-  freshRequests: fresh.attempts, freshCharges: fresh.debits, freshCompletions: fresh.done
-})
+const counts = {
+  twoPathMock: true, requests: 1, charges: 1, starts: 1,
+  completions: 1, matchedResults: 1, raceCents: 600,
+  freshRequests: 1, freshCharges: 1, freshCompletions: 1
+}
+console.log(JSON.stringify(assess(counts)))
 ```
 
-Use your mock counters in place of those names. The script accepts no checkout input from the command line. The host owns evidence, approval, spending and all physical actions. This comparison cannot verify your counters or enforce a limit.
+These counts return `outcome: pass` and `next: retain_test_results`. Changing only `requests` to 2 returns `outcome: gap` and `next: inspect_duplicate_counts`.
 
-- `run_disconnected_mock` means try the three checks above. The demonstration never qualifies a buyer.
-- `hold_and_lookup_original` means keep the amount unavailable and find the original job and payment. Do not resubmit.
-- `collect_mock_evidence` or `use_free_example` means fix the observations or use the [free retry exercise](https://fxjim.github.io/agent-commerce-guard/developers/retry/).
-- `keep_controls_skip_paid_work` means keep your passing checks and skip paid work.
-- `ask_owner_to_review_fit` means a repeat or overspend warrants human review. Confirm the gap is reproducible first. Only the owner may consider the [$500 two-path pilot](https://fxjim.github.io/agent-commerce-guard/developers/pilot/#fit). Never contact anyone, submit a form or purchase on this signal.
+- `run_disconnected_mock` means use the three local checks above.
+- `prepare_two_path_mock` means the required two paths are missing.
+- `collect_mock_evidence` means check missing or inconsistent counters.
+- `hold_and_lookup_original` means preserve the hold and compare the original local debit and completion records. A debit alone cannot establish completion.
+- `inspect_duplicate_counts` means compare the two mock dispatch logs for repeated effects.
+- `inspect_shared_limit` means check the order of holds and postings in the local mock ledger.
+- `retain_test_results` means keep the passing mock observations for regression testing.
 
-Any other response means stop. Keep test records local.
+For any other result, stop. The checker cannot authenticate counters, enforce a limit or control a checkout or robot.

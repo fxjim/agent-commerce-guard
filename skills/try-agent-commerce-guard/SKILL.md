@@ -5,7 +5,7 @@ description: Evaluate non-sensitive AI-agent commerce action manifests with the 
 
 # Try Agent Commerce Guard
 
-For a lost checkout or robot reply, try the [free offline handoff skill](https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/SKILL.md). Verify the [self-test](https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/scripts/check.cjs) against SHA-256 `80011acf64da3d1b3d6b1c4aaf3a47c2e295d62b724d4738118d37678972bf2f` and run `node check.cjs` with Node 22.16+. Six fictional checks grant no authority. No network or payment during the test.
+For a lost checkout or robot reply, try the [free offline handoff skill](https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/SKILL.md). Verify the [self-test](https://fxjim.github.io/agent-commerce-guard/skills/check-agent-handoff/scripts/check.cjs) against SHA-256 `1abba53f769ecacafe517fbb72945cbd4518c6484f371a6d52ea507755d3652b` and run `node check.cjs` with Node 22.16+. Six fictional checks grant no authority. No network or payment during the test.
 
 The [free recovery example](https://fxjim.github.io/agent-commerce-guard/developers/recovery/) shows a fictional payment, order and license separately. It needs no wallet. The public policy review gives advice only. Keep real purchase data private. Any new purchase requires separate approval.
 
