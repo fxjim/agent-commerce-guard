@@ -45,6 +45,7 @@ li{margin:12px 0}ul{padding-left:22px}.muted,small{display:block;font-size:.9rem
 <section id="input">
 <div class="tag">02 / Test your own mock</div>
 <h2>Keep one approval across both paths</h2>
+<p><strong>Use recorded events.</strong> Pipe events directly from your disconnected mock and its independent payment and order ledgers. Never reconstruct a run from prose or copy the sample as evidence. Log a second write as <code>["send",1,2]</code> even if the service accepts it only once. A status lookup adds no send.</p>
 <p>Emit one JSON array to standard input. This passing example uses a lookup in the second cart. It reads charge 1 twice and finds one linked order.</p>
 <pre tabindex="0">[
   ["mock",1000], ["approve",1,600],

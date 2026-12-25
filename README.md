@@ -2,6 +2,8 @@
 
 **[Checkout idempotency test for AI agents](https://fxjim.github.io/agent-commerce-guard/developers/checkout-idempotency/)** · Did a payment retry after a timeout cause a duplicate charge or order? Check a fictional log from your own disconnected mock. Track one approval across a new cart and compare posted charges against a shared budget.
 
+**Use recorded events.** Pipe events directly from your disconnected mock and its independent payment and order ledgers. Never reconstruct a run from prose or copy the sample as evidence.
+
 With Node 22.16+ in this repository, inspect [the single file](./developers/checkout-idempotency/checkout-retry.cjs), then run the example below. Expect `gap` and exit 1 for two $6 charges on a $10 limit. Replace the example with [your own mock events](https://fxjim.github.io/agent-commerce-guard/developers/checkout-idempotency/#input). A complete pass exits 0. Unknown or conflicting evidence exits 2. No dependencies, network calls or authority to place orders.
 
 ```sh
