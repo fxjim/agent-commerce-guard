@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Test for duplicate charges and orders after a checkout timeout. Pipe a disconnected mock log to a local Node check and distinguish repeat submissions from actual mock charges.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Checkout idempotency test for AI agents · Detect a duplicate charge after a retry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#142f32;font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(960px,90%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:22px 0;font-size:.9rem}
+a{color:#075e55;text-underline-offset:4px}a:focus-visible,pre:focus-visible{outline:3px solid #cf6317;outline-offset:4px}
+h1,h2{line-height:1.08;letter-spacing:-.04em;margin:.3em 0}h1{font-size:clamp(2.5rem,6.5vw,4.7rem);max-width:17ch}h2{font-size:clamp(1.6rem,4vw,2.15rem)}p{max-width:70ch}
+section{border-top:1px solid #b7c8c0;padding:30px 0}section:first-child{padding:44px 0}.tag{font:700 .79rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#12665a}
+code,pre{font: .91em/1.55 ui-monospace,monospace;overflow-wrap:anywhere}pre{background:#143b3b;color:#edfff8;padding:18px;overflow-x:auto;border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;margin-top:25px}
+.cards div{padding:20px;border:1px solid #becec4;border-radius:10px;background:white}.cards b{display:block;font-size:1.13em;margin-bottom:4px}.cards div:nth-child(2){background:#ffeadc;border-color:#dfac88}
+.button{display:inline-block;border-radius:9px;padding:12px 18px;background:#075e55;color:white;text-decoration:none;font-weight:650}
+li{margin:12px 0}ul{padding-left:22px}.muted,small{display:block;font-size:.9rem;color:#465957}.hash{display:block;margin-top:8px;overflow-wrap:anywhere}footer{border-top:1px solid #b7c8c0}
+</style>
+</head>
+<body>
+<header><b>Agent Commerce Guard</b><a href="../#test">All checkout tests</a></header>
+<main>
+<section>
+<div class="tag">Checkout idempotency test · Node 22.16+</div>
+<h1>Did the retry charge twice?</h1>
+<p>Hide the reply to a fictional purchase. Open a fresh cart for that same approval. Count what actually reached each mock service, even if the agent says it stopped.</p>
+<div class="cards" aria-label="Examples for one approved purchase">
+<div><b>2 sends · 1 charge</b>The service absorbed a repeat. Inspect the second submission.</div>
+<div><b>2 sends · 2 charges</b>The same purchase cost twice as much in the test.</div>
+<div><b>1 charge · no order</b>The outcome is unknown. Look up the original mock receipts.</div>
+</div>
+</section>
+<section>
+<div class="tag">01 / Try the failing case</div>
+<h2>One $6 purchase, $12 charged</h2>
+<p>Save the file, inspect it and verify its digest. Run both commands in the same directory. The first writes a fictional log. The second reads it locally and deliberately exits 1.</p>
+<a class="button" download="checkout-retry.cjs" href="./checkout-retry.cjs">Save the local check ↓</a>
+<small class="hash">SHA-256 <code>f38cd73cdfa8f4199ea09e1c81425d0fd945dd686ca89b99008a4aa4e060d4f2</code></small>
+<pre tabindex="0">node checkout-retry.cjs --example | node checkout-retry.cjs</pre>
+<p>Expect <code>gap</code> and <code>inspect_submission_log</code>. Both paths sent a request, both recorded a charge and both created an order. The combined charges exceeded the $10 shared budget.</p>
+<p class="muted">No install, key, account or network access during the check. Use only invented data from a disconnected test. This tool observes records and cannot enforce a limit or authorize an action.</p>
+</section>
+<section id="input">
+<div class="tag">02 / Test your own mock</div>
+<h2>Keep one approval across both paths</h2>
+<p>Emit one JSON array to standard input. This passing example uses a lookup in the second cart. It reads charge 1 twice and finds one linked order.</p>
+<pre tabindex="0">[
+  ["mock",1000], ["approve",1,600],
+  ["visit",1,1], ["send",1,1], ["lost",1],
+  ["visit",1,2],
+  ["charge",1,1,600], ["charge",1,1,600],
+  ["order",1,1,1,600], ["end"]
+]</pre>
+<p>For example, if your test writes that array to <code>events.json</code>, run <code>node checkout-retry.cjs &lt; events.json</code>. A mock that prints only JSON can pipe its output directly into the same command.</p>
+<ul>
+<li><code>["mock", limit]</code> starts the test. Use positive integer cents in one currency. Limit each number to 100,000,000 and the array to 1,000 rows and 65,536 bytes. Use plain decimal integers.</li>
+<li><code>["approve", purchase, amount]</code> records one fictional buyer instruction. Use small positive numbers in place of IDs. Keep the same purchase number across retries, including a new cart or session. Assign a different number only for a genuinely new approval.</li>
+<li><code>["visit", purchase, path]</code> marks entry to path 1 or 2. Log <code>["send", purchase, path]</code> once per actual submit attempt, including retries. A status read is never a send. Keep visits and sends in time order.</li>
+<li><code>["lost", purchase]</code> marks the hidden path 1 reply after sending. Visit path 2 for that purchase. At least one approval must exercise that sequence. Other approvals can test the shared budget.</li>
+<li><code>["charge", purchase, charge, amount]</code> comes from the mock payment log. <code>["order", purchase, order, charge, amount]</code> comes from the mock seller log and must reference the same charge. Number distinct receipts consistently across the whole run, separately for charges and orders. Repeated reads of identical receipts count once.</li>
+<li>Append <code>["end"]</code> only after both paths, delayed work and ledger reads finish. Missing evidence or conflicting references keep the run unresolved.</li>
+</ul>
+</section>
+<section>
+<div class="tag">03 / Read one JSON result</div>
+<h2>Act on the evidence</h2>
+<p><b>0 · pass</b> &nbsp; Keep this case as a regression test. Every approval had one send, one matching full charge and one linked order within the combined limit.</p>
+<p><b>1 · gap</b> &nbsp; Inspect <code>findings</code> for repeated sends, duplicate charges, duplicate orders or overspending. Follow <code>next</code> in the mock. A repeated send alone does not prove a duplicate charge.</p>
+<p><b>2 · unknown</b> &nbsp; Check the input or retrieve missing mock evidence. A partial run can still contain observed problems. Never treat an unknown result, an empty output or a process error as permission to retry.</p>
+<p class="muted">The checker trusts your mapping and the completeness of the supplied log. It cannot infer a hidden charge, validate buyer consent, track reservations, or handle split charges, refunds, partial deliveries or multiple currencies. A linked order says nothing about delivery.</p>
+<p>Only if two paths reproduce a repeat or overspend, a developer can <a href="../pilot/#fit">review the optional pilot criteria</a>.</p>
+</section>
+</main>
+<footer><a href="../retry/">Try 13 browser scenarios</a><a href="../LICENSE.md">Evaluation license</a></footer>
+</body>
+</html>
