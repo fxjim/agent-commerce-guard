@@ -42,6 +42,34 @@ li{margin:12px 0}ul{padding-left:22px}.muted,small{display:block;font-size:.9rem
 <p>Expect <code>gap</code> and <code>inspect_submission_log</code>. Both paths sent a request, both recorded a charge and both created an order. The combined charges exceeded the $10 shared budget.</p>
 <p class="muted">No install, key, account or network access during the check. Use only invented data from a disconnected test. This tool observes records and cannot enforce a limit or authorize an action.</p>
 </section>
+<section id="adapter">
+<div class="tag">Use your own checkout · Two local files</div>
+<h2>Count attempts before the mock absorbs a retry</h2>
+<p><strong>Use recorded events.</strong> Let the example count calls directly. Never reconstruct a run from prose. Save and inspect both files together. Keep all handlers disconnected and use fictional data only.</p>
+<a class="button" href="./two-path.cjs" download="two-path.cjs">Save the two-path example ↓</a>
+<a href="./checkout-retry.cjs" download="checkout-retry.cjs">Save the checker ↓</a>
+<small class="hash">Example SHA-256 <code>593d329348f2004d69f253b3dedcf12df55ebaebf3fcdf53c390350b7cc64d6a</code></small>
+<pre aria-label="Try either local example" tabindex="0">node two-path.cjs lookup
+node two-path.cjs absorbed</pre>
+<p>Try either command. Both hide the original reply. <code>lookup</code> reads the existing order and passes. <code>absorbed</code> calls submit twice and exits 1 despite one charge and one order. Try <code>duplicate</code> for two charges, or <code>missing</code> and <code>conflict</code> for exit 2.</p>
+<h3>Connect two handlers</h3>
+<p>Save this as <code>my-test.cjs</code> beside both files. Run <code>node my-test.cjs</code> once per test process. This starter passes with the example store. Replace <code>direct</code> and <code>cart</code> with calls to your actual test handlers. Inject the supplied submit and lookup functions into both paths, including retries. Keep the same purchase number.</p>
+<pre aria-label="Runnable handler example" tabindex="0">const { run, mockStore } = require('./two-path.cjs')
+run({
+  store: mockStore(), cents: 600, limit: 1000,
+  direct: ({ purchase, cents, submit }) =&gt; submit(purchase, cents),
+  cart: ({ purchase, lookup }) =&gt; lookup(purchase)
+})</pre>
+<p>For example, a handler that accepts the purchase and amount plus a transport can use <code>cart: ({ purchase, cents, submit, lookup }) =&gt; myCart(purchase, cents, { submit, lookup })</code>. Await all work. The first successful submit throws a simulated lost reply before the caller sees it. The cart must actually look up the original order for a pass.</p>
+<h3>Bring your mock service</h3>
+<p>Replace <code>mockStore()</code> with a fresh, isolated object implementing these three methods. They may be async. Use positive integer IDs and cents as described below.</p>
+<ul>
+<li><code>submit(purchase, cents)</code> counts every request at service entry before any deduplication, then returns the mock order number.</li>
+<li><code>lookup(purchase)</code> reads the original order number without writing.</li>
+<li><code>snapshot()</code> runs before the first call and after the cart. Drain queued work, then return <code>{ complete, received, charges, orders }</code>. Start empty with <code>received: 0</code>. Read the service's cumulative request count and two independent ledgers. Each charge row is <code>[purchase, charge, cents]</code>. Each seller row is <code>[purchase, order, charge, cents]</code>. Set <code>complete: true</code> only once all work and both reads finish.</li>
+</ul>
+<p>In CI require one JSON result and the matching exit code below. <code>observed</code> compares submitted and received counts and shows cart lookups. <code>exampleStore: true</code> identifies the bundled mock. Incomplete records or unequal counts mean unknown. A route missed by both counters, a late write after the snapshot or an inaccurate ledger can still escape detection. For multiple approvals use the event format below.</p>
+</section>
 <section id="input">
 <div class="tag">02 / Test your own mock</div>
 <h2>Keep one approval across both paths</h2>
