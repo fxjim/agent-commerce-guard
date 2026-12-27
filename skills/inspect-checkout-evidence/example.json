@@ -1,0 +1,1 @@
+{"version":1,"source":"example","events":[["mock",1000],["approve",1,600],["visit",1,1],["send",1,1,1],["lost",1,201],["visit",1,2],["send",1,2,2],["end"]],"intake":[[1,1,1],[1,2,2]],"charges":[[1,101,600]],"orders":[[1,201,101,600]],"receipts":[[1,2,201,101,600]],"closed":[2,1,1,1]}

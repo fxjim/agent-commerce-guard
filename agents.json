@@ -5,6 +5,39 @@
   "description": "Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.",
   "version": "0.1.6",
   "startHere": {
+    "offlineCheckoutEvidence": {
+      "name": "inspect-checkout-evidence",
+      "description": "Check a lost checkout reply for duplicate submissions, charges or orders using a preselected disconnected snapshot. The agent calls one local read-only tool with no arguments and receives aggregate evidence.",
+      "skill": "https://fxjim.github.io/agent-commerce-guard/.well-known/skills/inspect-checkout-evidence/SKILL.md",
+      "catalog": "https://fxjim.github.io/agent-commerce-guard/.well-known/skills/index.json",
+      "script": "https://fxjim.github.io/agent-commerce-guard/.well-known/skills/inspect-checkout-evidence/scripts/checkout.cjs",
+      "scriptSha256": "d0968aff8e85b2f548b78938e1b21b9aec768c53e3297b6b012333c6ff307871",
+      "mode": "local_mcp_stdio",
+      "tool": "inspect_bound_checkout",
+      "arguments": {},
+      "readOnly": true,
+      "authorizesAction": false,
+      "networkDuringRun": false,
+      "requiresKey": false,
+      "requiresAccount": false,
+      "runtime": "Node.js >=22.16 on local POSIX",
+      "instructions": "Only use the local tool already bound by the developer. Never supply a file or copy rows into chat. If unavailable, report unknown. The host verifies the receipt. A pass applies only to the selected fictional export.",
+      "developerKit": {
+        "download": "https://fxjim.github.io/agent-commerce-guard/developers/agent-checkout-test.zip",
+        "sha256": "6c4439b7b03156e8eb108cd74fbe97a14ca7c520e2d14266614f1fa1cbcbaf5e",
+        "developerOnly": true,
+        "exampleCommand": [
+          "node",
+          "kit/demo.cjs"
+        ],
+        "exampleStatus": "gap",
+        "exampleExitCode": 1,
+        "exampleSends": 2,
+        "exampleCharges": 1,
+        "guide": "kit/EXPORT.md",
+        "license": "kit/LICENSE.md"
+      }
+    },
     "offlineSelfTest": {
       "name": "check-agent-handoff",
       "description": "Free offline fictional agent or robot handoff test. Distinguish a lost result from a second charge. Inspect a shared limit. No action authority.",
