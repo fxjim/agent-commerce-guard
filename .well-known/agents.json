@@ -24,7 +24,7 @@
       "instructions": "Only use the local tool already bound by the developer. Never supply a file or copy rows into chat. If unavailable, report unknown. The host verifies the receipt. A pass applies only to the selected fictional export.",
       "developerKit": {
         "download": "https://fxjim.github.io/agent-commerce-guard/developers/agent-checkout-test.zip",
-        "sha256": "6c4439b7b03156e8eb108cd74fbe97a14ca7c520e2d14266614f1fa1cbcbaf5e",
+        "sha256": "d07a7da507169ac5c9046ab07c4905afdaba81184fca455853e3d682049fe054",
         "developerOnly": true,
         "exampleCommand": [
           "node",
