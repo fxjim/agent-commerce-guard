@@ -214,6 +214,8 @@
       .first p{font:18px/1.52 system-ui,sans-serif;margin:0 0 22px;color:#324f47;max-width:610px}
       .first .go{display:inline-block;padding:13px 19px;color:white;background:#055649;border-radius:7px;text-decoration:none;font-size:17px}
       .first .go:hover{background:#053e36}
+      .first .kit-link{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+      .first .kit-note{margin:18px 0 0;font-size:15px;overflow-wrap:anywhere}
       .first .slip{color:white;background:#073e35;border-radius:14px;padding:26px 28px}
       .first .slip small{font-size:13px;line-height:1.45;display:block;color:#dbefdf}
       .first .slip strong{display:block;font-size:21px;font-weight:650;line-height:1.3;color:#dcf8ad}
@@ -246,6 +248,7 @@ Agent Commerce Guard</a><nav aria-label="Start here"><a href="https://fxjim.gith
             <h1 id="question">One approved purchase.<br>No duplicate order.</h1>
             <p>In three retailer tests, we hid each checkout reply and tried the same purchase twice from a fresh cart. Guard’s private integration stopped all six repeats before submission.</p>
             <a class="go" href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/">Explore eight fictional outcomes</a>
+            <p class="kit-note"><a class="kit-link" href="./developers/agent-checkout-test.zip" download>Download the free agent test kit (ZIP)</a><br>Unzip and run <code>node kit/demo.cjs</code> offline with Node.js 22.16+ on macOS or Linux. Expect <strong>GAP (exit 1)</strong> for two submissions and one charge. Fictional data only.</p>
           </div>
           <div class="slip">
             <strong>Separate test in our Creem store</strong>

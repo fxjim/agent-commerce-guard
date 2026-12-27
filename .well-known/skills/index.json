@@ -1,6 +1,16 @@
 {
   "skills": [
     {
+      "name": "inspect-checkout-evidence",
+      "description": "Check a lost checkout reply for duplicate submissions, charges or orders using a preselected disconnected snapshot. The agent calls one local read-only tool with no arguments and receives aggregate evidence.",
+      "files": [
+        "LICENSE.md",
+        "SKILL.md",
+        "example.json",
+        "scripts/checkout.cjs"
+      ]
+    },
+    {
       "name": "check-agent-handoff",
       "description": "Check fictional checkout or robot counters after a lost reply. Compare two local paths, distinguish payment from completion and check a shared spending limit.",
       "files": [

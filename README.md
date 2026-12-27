@@ -1,5 +1,7 @@
 # Agent Commerce Guard
 
+**[Download the free agent test kit (ZIP)](https://fxjim.github.io/agent-commerce-guard/developers/agent-checkout-test.zip).** Unzip and run `node kit/demo.cjs` with Node.js 22.16+ on macOS or Linux. Expect **GAP (exit 1)** for two submissions and one charge. Use `kit/EXPORT.md` for a closed fictional export or [set up the read-only MCP tool](./skills/inspect-checkout-evidence/SKILL.md). The host verifies the result. No live checkout or payment.
+
 **[Checkout idempotency test for AI agents](https://fxjim.github.io/agent-commerce-guard/developers/checkout-idempotency/)** · Did a payment retry after a timeout cause a duplicate charge or order? Check a fictional log from your own disconnected mock. Track one approval across a new cart and compare posted charges against a shared budget.
 
 **Use recorded events.** Pipe events directly from your disconnected mock and its independent payment and order ledgers. Never reconstruct a run from prose or copy the sample as evidence.
