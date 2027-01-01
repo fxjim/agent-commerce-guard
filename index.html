@@ -232,6 +232,18 @@
       @media(max-width:760px){.first .pairing,.first .paths{grid-template-columns:1fr;gap:19px}.first .pairing{padding:28px 0 20px}.first .slip{padding:22px}.first h1{font-size:clamp(37px,9vw,56px)}.first .slip div{gap:6px 12px}.first nav{gap:14px;font-size:14px}.first .slip{font-size:16px}.first .g-brand{font-size:17px}}
       main{padding-top:28px}
     </style>
+  <style>
+      .joint-test{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 30px;align-items:center;margin:22px 0;padding:20px 22px;border:1px solid #b7d4c6;border-radius:14px;background:#eaf4ed;color:#103d34;overflow-wrap:anywhere}
+      .joint-test .joint-title{font:650 21px/1.25 system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 6px;color:#103d34}
+      .joint-test .joint-copy{font:15px/1.5 system-ui,sans-serif;max-width:650px;margin:0;color:#2c4c43}
+      .joint-test .joint-links{display:grid;gap:8px;justify-items:start;font:600 14px/1.45 system-ui,sans-serif}
+      .joint-test a.joint-get{display:inline-block;background:#055649;color:white;padding:12px 15px;border-radius:7px;text-decoration:none}
+      .joint-test a.joint-get:hover{background:#053e36}
+      .joint-test a.joint-sha{color:#075849;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+      .joint-test a:focus-visible{outline:3px solid #9a4718;outline-offset:3px}
+      .joint-test code{font:14px/1.5 ui-monospace,monospace;white-space:normal;background:transparent;color:inherit;padding:0;overflow-wrap:anywhere}
+      @media(max-width:760px){.joint-test{grid-template-columns:minmax(0,1fr);padding:17px;gap:12px}}
+    </style>
   </head>
   <body>
     <main>
@@ -263,6 +275,14 @@ Agent Commerce Guard</a><nav aria-label="Start here"><a href="https://fxjim.gith
           </div>
         </div>
         <p class="limit"><strong>Why the amounts stayed reserved.</strong> Two retailers returned test items. The third checkout stayed pending. None showed a verified charge for the order. <a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#evidence">See what each test proved</a>.</p>
+        <section class="joint-test" id="shared-budget" aria-labelledby="joint-title">
+          <div>
+            <h2 class="joint-title" id="joint-title">Did two approvals exceed one budget?</h2>
+            <p class="joint-copy">The final hold is $6.00. The two paths reserved $8.00 together against a $7.99 limit. Catch the extra cent with a free offline simulation.</p>
+            <p class="joint-copy">Unzip and run <code>python3 -IBS check.py examples/admission.json</code> for <strong>GAP (exit 1)</strong>. Python 3.11 on macOS or Linux. No orders or enforcement.</p>
+          </div>
+          <div class="joint-links"><a class="joint-get" href="./developers/shared-budget-test.zip" download>Download shared budget test (ZIP)</a><a class="joint-sha" href="./developers/shared-budget-test.zip.sha256.txt">Verify SHA-256 checksum</a></div>
+        </section>
         <div class="paths">
           <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline">Run the offline example</a><p>See what changes when a license arrives late. Run one file with Node.</p></div>
           <div><a href="https://agent-commerce-guard.vercel.app/#demo">Try a free policy review</a><p>Use public examples only. Your app checks permission and enforces the result.</p></div>
