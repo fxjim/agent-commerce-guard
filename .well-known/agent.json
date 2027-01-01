@@ -400,6 +400,31 @@
       "channel": "direct Base USDC"
     }
   },
+  "sharedBudgetTest": {
+    "download": "https://fxjim.github.io/agent-commerce-guard/developers/shared-budget-test.zip",
+    "sha256": "c782a81a1a88bc150f61802b36439433e35b7499c1969505ac3128c920b3c8be",
+    "checksum": "https://fxjim.github.io/agent-commerce-guard/developers/shared-budget-test.zip.sha256.txt",
+    "free": true,
+    "simulationOnly": true,
+    "authorizesAction": false,
+    "scope": "Two approvals known to have been reserved together under one USD limit. Use independent send, intake and order counts. Skip sequential or uncertain overlap.",
+    "requirements": "Python 3.11 on POSIX (macOS or Linux). Standard library only.",
+    "exampleCommand": [
+      "python3",
+      "-IBS",
+      "check.py",
+      "examples/admission.json",
+      "--json"
+    ],
+    "exampleExit": 1,
+    "exitCodes": {
+      "0": "clear within scope",
+      "1": "gap",
+      "2": "unknown"
+    },
+    "evidence": "Use timing null for interrupted reservations. Terminal pairs require complete timing and fills. Comparing outage claims is optional.",
+    "effects": "Local read only. No orders, payments or enforcement."
+  },
   "localComparison": {
     "browser": "https://agent-commerce-guard.vercel.app/landing/compare",
     "example": "node bin/agent-commerce-guard.js reconcile examples/intended.json examples/received.json",
