@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Checkout review for purchasing agents · Agent Commerce Guard</title>
-<meta name="description" content="Run 12 fictional checkouts in your browser. See how an agent can report STOP and still try to order. Test your own handler offline in Python or Node.">
+<title>Shared budget overruns and duplicate checkout attempts | Agent Commerce Guard</title>
+<meta name="description" content="Test a shared spending limit when the final spend looks low. Check a lost reply for duplicate attempts, charges or orders. Free offline simulation checker.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#142f32;font:16px/1.54 system-ui,-apple-system,sans-serif}main,header,footer{width:min(1100px,91%);margin:auto}
 header,footer,.line,.buttons,.steps{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
@@ -53,7 +53,7 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 <header><span><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#00634e" d="M18 2 34 8v10Q34 31 18 39 2 31 2 18V8Z"/><path fill="none" stroke="#e7f8ad" stroke-width="3.5" d="m10 19 6 6 11-12"/></svg>Agent Commerce Guard</span><a href="#test">Test your handler ↓</a></header>
 <main>
 <div class="guard-related"><strong>Lost a checkout reply? Compare eight fictional outcomes in your browser or with one Node file.</strong>
- <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/">Explore the free example</a><a href="./agent-checkout-test.zip" download>Download agent test kit (ZIP)</a><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline">Run offline</a><a href="https://fxjim.github.io/agent-commerce-guard/investors/">Investor brief</a><a href="https://fxjim.github.io/agent-commerce-guard/developers/pilot/">$500 pilot</a></div></div>
+ <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/">Explore the free example</a><a href="./agent-checkout-test.zip" download>Checkout retry only (ZIP)</a><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline">Run offline</a><a href="https://fxjim.github.io/agent-commerce-guard/investors/">Investor brief</a><a href="https://fxjim.github.io/agent-commerce-guard/developers/pilot/">$500 pilot</a></div></div>
 <section class="cols">
 <div><div class="eyebrow">For purchasing-agent developers</div>
 <h1>Same $18.<br>Now it’s monthly.</h1>
@@ -73,11 +73,14 @@ small,.small{display:block;color:#536665;font-size:13px;margin-top:12px}.box{pad
 </section>
         <section class="joint-test" id="shared-budget" aria-labelledby="joint-title">
           <div>
-            <h2 class="joint-title" id="joint-title">Did two approvals exceed one budget?</h2>
-            <p class="joint-copy">The final hold is $6.00. The two paths reserved $8.00 together against a $7.99 limit. Catch the extra cent with a free offline simulation.</p>
-            <p class="joint-copy">Unzip and run <code>python3 -IBS check.py examples/admission.json</code> for <strong>GAP (exit 1)</strong>. Python 3.11 on macOS or Linux. No orders or enforcement.</p>
+            <h2 class="joint-title" id="joint-title">Did two reservations exceed one budget?</h2>
+            <p class="joint-copy">A low final spend can hide an earlier overrun. Test two approvals reserved together under one USD cap, or check a lost checkout reply for duplicate attempts, charges and orders. Missing evidence stays unknown.</p>
+            <p class="joint-copy">Unzip, put your closed fictional export in the folder as <code>closed.json</code> and run</p>
+            <p class="joint-copy"><code>python3.11 -IBS review.py "$PWD/closed.json"</code></p>
+            <p class="joint-copy">One command checks either format. The host matches the file and rejects mixed records. Python 3.11 on macOS or Linux, plus Node 22.16+ for checkout. No orders or enforcement.</p>
           </div>
-          <div class="joint-links"><a class="joint-get" href="./shared-budget-test.zip" download>Download shared budget test (ZIP)</a><a class="joint-sha" href="./shared-budget-test.zip.sha256.txt">Verify SHA-256 checksum</a></div>
+          <div class="joint-links"><a class="joint-get" href="./simulation-review.zip" download>Check my export (free ZIP)</a><a class="joint-sha" href="./simulation-review.zip.sha256.txt">Verify ZIP checksum</a>
+            <a class="joint-sha" href="./shared-budget-test.zip" download>Shared budget only (ZIP)</a><a class="joint-sha" href="./shared-budget-test.zip.sha256.txt">Budget ZIP checksum</a></div>
         </section>
 <section id="test" class="cut" aria-labelledby="labTitle">
     <p class="small"><a href="./checkout-idempotency/">Check your own mock log for duplicate charges and orders →</a></p>
