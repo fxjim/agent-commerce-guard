@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Did the agent buy twice? | Agent Commerce Guard</title>
+    <title>Shared budget overruns and duplicate checkout attempts | Agent Commerce Guard</title>
     <link rel="api-catalog" type="application/linkset+json" href="https://agent-commerce-guard.vercel.app/.well-known/api-catalog">
     <link rel="service-desc" type="application/json" href="https://agent-commerce-guard.vercel.app/openapi.json">
-    <meta name="description" content="In a deliberate test, Guard stopped a duplicate and matched one payment to one order and one unused license. Explore fictional cases or run the free advisory review.">
+    <meta name="description" content="Test a shared spending limit when the final spend looks low. Check a lost reply for duplicate attempts, charges or orders. Free offline simulation checker.">
     <link rel="canonical" href="https://fxjim.github.io/agent-commerce-guard/">
     <script type="application/ld+json">
       {
@@ -260,7 +260,7 @@ Agent Commerce Guard</a><nav aria-label="Start here"><a href="https://fxjim.gith
             <h1 id="question">One approved purchase.<br>No duplicate order.</h1>
             <p>In three retailer tests, we hid each checkout reply and tried the same purchase twice from a fresh cart. Guard’s private integration stopped all six repeats before submission.</p>
             <a class="go" href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/">Explore eight fictional outcomes</a>
-            <p class="kit-note"><a class="kit-link" href="./developers/agent-checkout-test.zip" download>Download the free agent test kit (ZIP)</a><br>Unzip and run <code>node kit/demo.cjs</code> offline with Node.js 22.16+ on macOS or Linux. Expect <strong>GAP (exit 1)</strong> for two submissions and one charge. Fictional data only.</p>
+            <p class="kit-note"><a class="kit-link" href="#shared-budget">Check your own simulation export</a> · <a href="./developers/agent-checkout-test.zip" download>Checkout retry only (ZIP)</a></p>
           </div>
           <div class="slip">
             <strong>Separate test in our Creem store</strong>
@@ -277,11 +277,14 @@ Agent Commerce Guard</a><nav aria-label="Start here"><a href="https://fxjim.gith
         <p class="limit"><strong>Why the amounts stayed reserved.</strong> Two retailers returned test items. The third checkout stayed pending. None showed a verified charge for the order. <a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#evidence">See what each test proved</a>.</p>
         <section class="joint-test" id="shared-budget" aria-labelledby="joint-title">
           <div>
-            <h2 class="joint-title" id="joint-title">Did two approvals exceed one budget?</h2>
-            <p class="joint-copy">The final hold is $6.00. The two paths reserved $8.00 together against a $7.99 limit. Catch the extra cent with a free offline simulation.</p>
-            <p class="joint-copy">Unzip and run <code>python3 -IBS check.py examples/admission.json</code> for <strong>GAP (exit 1)</strong>. Python 3.11 on macOS or Linux. No orders or enforcement.</p>
+            <h2 class="joint-title" id="joint-title">Did two reservations exceed one budget?</h2>
+            <p class="joint-copy">A low final spend can hide an earlier overrun. Test two approvals reserved together under one USD cap, or check a lost checkout reply for duplicate attempts, charges and orders. Missing evidence stays unknown.</p>
+            <p class="joint-copy">Unzip, put your closed fictional export in the folder as <code>closed.json</code> and run</p>
+            <p class="joint-copy"><code>python3.11 -IBS review.py "$PWD/closed.json"</code></p>
+            <p class="joint-copy">One command checks either format. The host matches the file and rejects mixed records. Python 3.11 on macOS or Linux, plus Node 22.16+ for checkout. No orders or enforcement.</p>
           </div>
-          <div class="joint-links"><a class="joint-get" href="./developers/shared-budget-test.zip" download>Download shared budget test (ZIP)</a><a class="joint-sha" href="./developers/shared-budget-test.zip.sha256.txt">Verify SHA-256 checksum</a></div>
+          <div class="joint-links"><a class="joint-get" href="./developers/simulation-review.zip" download>Check my export (free ZIP)</a><a class="joint-sha" href="./developers/simulation-review.zip.sha256.txt">Verify ZIP checksum</a>
+            <a class="joint-sha" href="./developers/shared-budget-test.zip" download>Shared budget only (ZIP)</a><a class="joint-sha" href="./developers/shared-budget-test.zip.sha256.txt">Budget ZIP checksum</a></div>
         </section>
         <div class="paths">
           <div><a href="https://fxjim.github.io/agent-commerce-guard/developers/recovery/#offline">Run the offline example</a><p>See what changes when a license arrives late. Run one file with Node.</p></div>

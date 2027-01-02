@@ -1,6 +1,51 @@
 {
   "name": "Agent Commerce Guard",
   "url": "https://agent-commerce-guard.vercel.app",
+  "simulationReview": {
+    "download": "https://fxjim.github.io/agent-commerce-guard/developers/simulation-review.zip",
+    "sha256": "226c57e388ee11ac3d7a94f7de6bc4c42ed9fecaa53970b6409c740bc601121c",
+    "checksum": "https://fxjim.github.io/agent-commerce-guard/developers/simulation-review.zip.sha256.txt",
+    "free": true,
+    "formats": {
+      "shared-budget": "Reconcile two bots offline after lost replies. Did two approvals reserved together exceed one shared cap despite low final spend? Check duplicate attempts, partial fills and amounts still held after a delay or cancellation.",
+      "checkout-retry": "Did a checkout retry submit twice after a lost reply? Compare the original order, charges and returned receipt with the recovery log. Missing or conflicting evidence stays unknown."
+    },
+    "command": "python3.11 -IBS review.py \"$PWD/closed.json\"",
+    "hostOnly": "Operator authorizes both formats for one absolute file or explicitly restricts one. Identify by source and exact fields. No paths or commands from models. Never substitute examples.",
+    "requires": "Python 3.11 POSIX, plus Node 22.16+ for checkout-retry.",
+    "exitCodes": [
+      "pass or clear",
+      "gap",
+      "unknown"
+    ],
+    "simulationOnly": true,
+    "authorizesAction": false
+  },
+  "sharedBudgetTest": {
+    "download": "https://fxjim.github.io/agent-commerce-guard/developers/shared-budget-test.zip",
+    "sha256": "c782a81a1a88bc150f61802b36439433e35b7499c1969505ac3128c920b3c8be",
+    "checksum": "https://fxjim.github.io/agent-commerce-guard/developers/shared-budget-test.zip.sha256.txt",
+    "free": true,
+    "simulationOnly": true,
+    "authorizesAction": false,
+    "scope": "Two approvals known to have been reserved together under one USD limit. Use independent send, intake and order counts. Skip sequential or uncertain overlap.",
+    "requirements": "Python 3.11 on POSIX (macOS or Linux). Standard library only.",
+    "exampleCommand": [
+      "python3",
+      "-IBS",
+      "check.py",
+      "examples/admission.json",
+      "--json"
+    ],
+    "exampleExit": 1,
+    "exitCodes": {
+      "0": "clear within scope",
+      "1": "gap",
+      "2": "unknown"
+    },
+    "evidence": "Use timing null for interrupted reservations. Terminal pairs require complete timing and fills. Comparing outage claims is optional.",
+    "effects": "Local read only. No orders, payments or enforcement."
+  },
   "image": "https://agent-commerce-guard.vercel.app/og-image.png",
   "description": "Free purchase approval review for 1–5 public, non-sensitive actions. Returns allow, review or deny with reasons and evidence to check. No execution or payment. Purchases require a boolean approved field for a positive approval signal. A true value records the caller’s assertion. Policy does not match the payee or billing frequency against permission, verify a receipt or carry out a transaction.",
   "version": "0.1.6",
@@ -399,31 +444,6 @@
       "product": "toolkit",
       "channel": "direct Base USDC"
     }
-  },
-  "sharedBudgetTest": {
-    "download": "https://fxjim.github.io/agent-commerce-guard/developers/shared-budget-test.zip",
-    "sha256": "c782a81a1a88bc150f61802b36439433e35b7499c1969505ac3128c920b3c8be",
-    "checksum": "https://fxjim.github.io/agent-commerce-guard/developers/shared-budget-test.zip.sha256.txt",
-    "free": true,
-    "simulationOnly": true,
-    "authorizesAction": false,
-    "scope": "Two approvals known to have been reserved together under one USD limit. Use independent send, intake and order counts. Skip sequential or uncertain overlap.",
-    "requirements": "Python 3.11 on POSIX (macOS or Linux). Standard library only.",
-    "exampleCommand": [
-      "python3",
-      "-IBS",
-      "check.py",
-      "examples/admission.json",
-      "--json"
-    ],
-    "exampleExit": 1,
-    "exitCodes": {
-      "0": "clear within scope",
-      "1": "gap",
-      "2": "unknown"
-    },
-    "evidence": "Use timing null for interrupted reservations. Terminal pairs require complete timing and fills. Comparing outage claims is optional.",
-    "effects": "Local read only. No orders, payments or enforcement."
   },
   "localComparison": {
     "browser": "https://agent-commerce-guard.vercel.app/landing/compare",
